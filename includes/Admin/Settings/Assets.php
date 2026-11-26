@@ -108,6 +108,8 @@ class Assets
         wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION);
         wp_enqueue_style(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/css/dashboard.css', array('wpsp-inter-font'), $dep['version']);
         wp_enqueue_script(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/js/dashboard.js', $dep['dependencies'], $dep['version']);
+        // The page's strings come from the language pack (translate.wordpress.org) as JSON, which WordPress only reads once this is called.
+        wp_set_script_translations(WPSP_PLUGIN_SLUG . '-dashboard', 'wp-scheduled-posts');
         wp_localize_script(WPSP_PLUGIN_SLUG . '-dashboard', 'wpspDashboardGlobal', apply_filters('wpsp_dashboard_global', array(
             'rest_path'    => '/' . WPSP_PLUGIN_SLUG . '/v1/dashboard',
             'is_pro'       => defined('WPSP_PRO_VERSION'),
