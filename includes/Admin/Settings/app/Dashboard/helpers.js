@@ -5,14 +5,20 @@ import { dateI18n } from '@wordpress/date';
 export function span(ms) {
     const mins = Math.max(1, Math.round(ms / 60000));
     if (mins < 60) {
+        /* translators: %d: minutes, short form (45m) */
         return sprintf(__('%dm', 'wp-scheduled-posts'), mins);
     }
     if (mins < 1440) {
         const h = Math.floor(mins / 60);
         const m = mins % 60;
-        return m ? sprintf(__('%1$dh %2$dm', 'wp-scheduled-posts'), h, m) : sprintf(__('%dh', 'wp-scheduled-posts'), h);
+        /* translators: 1: hours, 2: minutes, short form (3h 12m) */
+        const hm = __('%1$dh %2$dm', 'wp-scheduled-posts');
+        /* translators: %d: hours, short form (3h) */
+        const hOnly = __('%dh', 'wp-scheduled-posts');
+        return m ? sprintf(hm, h, m) : sprintf(hOnly, h);
     }
     const d = Math.floor(mins / 1440);
+    /* translators: %d: number of days */
     return sprintf(_n('%d day', '%d days', d, 'wp-scheduled-posts'), d);
 }
 
@@ -22,9 +28,12 @@ export function relative(dateGmt, now = Date.now()) {
     if (Math.abs(diff) < 60000) {
         return __('Due now', 'wp-scheduled-posts');
     }
-    return diff > 0
-        ? sprintf(__('in %s', 'wp-scheduled-posts'), span(diff))
-        : sprintf(__('%s ago', 'wp-scheduled-posts'), span(-diff));
+    if (diff > 0) {
+        /* translators: %s: a length of time, for example 3h 12m or 2 days */
+        return sprintf(__('in %s', 'wp-scheduled-posts'), span(diff));
+    }
+    /* translators: %s: a length of time, for example 3h 12m or 2 days */
+    return sprintf(__('%s ago', 'wp-scheduled-posts'), span(-diff));
 }
 
 /** "May 20, 2026 · 9:00 AM" in the site's timezone and language. */

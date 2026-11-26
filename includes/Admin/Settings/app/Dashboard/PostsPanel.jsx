@@ -23,7 +23,10 @@ const Row = ({ post, missed }) => (
         </td>
         <td className="col-act">
             {post.edit_url && (
-                <a className="wpsp-d-icon-btn" href={post.edit_url} aria-label={sprintf(__('Edit “%s”', 'wp-scheduled-posts'), post.title)} title={__('Edit', 'wp-scheduled-posts')}><EditIcon /></a>
+                <a className="wpsp-d-icon-btn" href={post.edit_url} aria-label={
+                    /* translators: %s: post title */
+                    sprintf(__('Edit “%s”', 'wp-scheduled-posts'), post.title)
+                } title={__('Edit', 'wp-scheduled-posts')}><EditIcon /></a>
             )}
         </td>
     </tr>
@@ -104,7 +107,12 @@ const PostsPanel = ({ data, loading, calendarUrl, newPostUrl }) => {
                 )}
                 {!loading && total > rows.length && (
                     <footer className="wpsp-d-panel-foot">
-                        <span>{sprintf(_n('Showing %1$d of %2$d post.', 'Showing %1$d of %2$d posts.', total, 'wp-scheduled-posts'), rows.length, total)}</span>
+                        <span>
+                            {
+                                /* translators: 1: posts shown in the table, 2: all posts in this tab */
+                                sprintf(_n('Showing %1$d of %2$d post.', 'Showing %1$d of %2$d posts.', total, 'wp-scheduled-posts'), rows.length, total)
+                            }
+                        </span>
                         <a href={calendarUrl}>{__('Open Calendar', 'wp-scheduled-posts')}</a>
                     </footer>
                 )}

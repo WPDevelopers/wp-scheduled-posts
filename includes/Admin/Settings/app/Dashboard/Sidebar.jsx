@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { GridIcon, GearIcon, CalendarSmallIcon, MailIcon, UserIcon, TemplateIcon, SparkIcon, HubIcon, LockLargeIcon } from './icons';
 
 const ICONS = {
@@ -21,8 +21,21 @@ const Sidebar = ({ nav = [], logo, freeVersion, proVersion }) => (
             <div className="wpsp-d-brand-info">
                 <strong>SchedulePress</strong>
                 <span>
-                    {freeVersion ? <>{__('Core', 'wp-scheduled-posts')} {freeVersion}</> : null}
-                    {proVersion ? <> · <b>{__('Pro', 'wp-scheduled-posts')} {proVersion}</b></> : null}
+                    {freeVersion ? (
+                        /* translators: %s: version of the free SchedulePress plugin */
+                        sprintf(__('Core %s', 'wp-scheduled-posts'), freeVersion)
+                    ) : null}
+                    {proVersion ? (
+                        <>
+                            {' · '}
+                            <b>
+                                {
+                                    /* translators: %s: version of SchedulePress Pro */
+                                    sprintf(__('Pro %s', 'wp-scheduled-posts'), proVersion)
+                                }
+                            </b>
+                        </>
+                    ) : null}
                 </span>
             </div>
         </div>
