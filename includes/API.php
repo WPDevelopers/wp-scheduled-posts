@@ -16,5 +16,6 @@ class API
         API\CustomSocialTemplates::get_instance();
         API\PostPanel::get_instance();
         API\AICaption::get_instance();
+        API\Dashboard::get_instance();
     }
 }
