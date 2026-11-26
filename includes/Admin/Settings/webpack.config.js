@@ -13,6 +13,7 @@ module.exports = {
         entry: {
             'admin': path.resolve(__dirname, 'app/admin.jsx'),
             'calendar': path.resolve(__dirname, 'app/Calendar.jsx'),
+            'dashboard': path.resolve(__dirname, 'app/Dashboard.jsx'),
         },
 
         output: {
