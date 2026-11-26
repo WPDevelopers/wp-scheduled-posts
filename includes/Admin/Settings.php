@@ -135,7 +135,7 @@ class Settings
         $wpsp_option = get_option($this->option_name);
         $wpsp_option = json_decode($wpsp_option);
 
-        return $this->normalize($this->apply_platform_filters([
+        $settings = $this->normalize($this->apply_platform_filters([
             'id' => 'tab-sidebar-layout',
             'name' => 'tab_sidebar_layout',
             'label' => __('Layout', 'wp-scheduled-posts'),
@@ -2052,6 +2052,27 @@ class Settings
                 ],
             ])
         ]));
+
+        return $this->open_requested_tab($settings);
+    }
+
+    /**
+     * `?page=schedulepress&tab=layout_email_notify` opens that tab (the Dashboard sidebar links use it).
+     * Only a tab that exists in this build is accepted; anything else keeps the default.
+     */
+    private function open_requested_tab($settings)
+    {
+        $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+        if ('' === $tab || empty($settings['tabs'])) {
+            return $settings;
+        }
+        foreach ($settings['tabs'] as $item) {
+            if (isset($item['id']) && $item['id'] === $tab) {
+                $settings['config']['active'] = $tab;
+                break;
+            }
+        }
+        return $settings;
     }
 
     /**
