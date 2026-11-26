@@ -34,10 +34,35 @@ class Menu
     public function admin_menu()
     {
         add_menu_page(__('SchedulePress', 'wp-scheduled-posts'), __('SchedulePress', 'wp-scheduled-posts'), 'manage_options', WPSP_SETTINGS_SLUG, [$this, 'load_settings_template'], esc_url(WPSP_ASSETS_URI . 'images/wpsp-icon.png'), 80);
+        // First submenu = where the top-level link opens. Settings keeps the slug `schedulepress`: the admin bar, notices and docs link to it.
+        add_submenu_page(WPSP_SETTINGS_SLUG, __('Dashboard', 'wp-scheduled-posts'), __('Dashboard', 'wp-scheduled-posts'), 'manage_options', WPSP_SETTINGS_SLUG . '-dashboard', [$this, 'load_dashboard_template']);
         add_submenu_page(WPSP_SETTINGS_SLUG, __('Settings', 'wp-scheduled-posts'), __('Settings', 'wp-scheduled-posts'), 'manage_options', WPSP_SETTINGS_SLUG, [$this, 'load_settings_template']);
         add_submenu_page(WPSP_SETTINGS_SLUG, 'Calendar', 'Calendar', 'manage_options', WPSP_SETTINGS_SLUG . '-calendar', array($this, 'load_settings_template'));
+        $this->remove_duplicate_top_level_submenu();
         if( Helper::is_user_allow() ) {
             $this->add_sub_menu_for_calendar_supported_post_type();
+        }
+    }
+
+    /**
+     * With Dashboard first, WordPress adds a copy of the top-level item ("SchedulePress", same slug as Settings)
+     * as the first submenu, unless another plugin item (Pro's Advanced Schedules) was registered earlier.
+     * Two entries share the slug only in that case; drop the first, keep the real Settings one.
+     */
+    private function remove_duplicate_top_level_submenu()
+    {
+        global $submenu;
+        if (empty($submenu[WPSP_SETTINGS_SLUG])) {
+            return;
+        }
+        $same = array();
+        foreach ($submenu[WPSP_SETTINGS_SLUG] as $i => $item) {
+            if (isset($item[2]) && $item[2] === WPSP_SETTINGS_SLUG) {
+                $same[] = $i;
+            }
+        }
+        if (count($same) > 1) {
+            unset($submenu[WPSP_SETTINGS_SLUG][$same[0]]);
         }
     }
 
@@ -70,6 +95,11 @@ class Menu
     public function load_settings_template()
     {
         echo '<div id="wpsp-dashboard-body" class="wpsp-dashboard-body"></div>';
+    }
+
+    public function load_dashboard_template()
+    {
+        echo '<div id="wpsp-dashboard-page" class="wpsp-dash"></div>';
     }
 
 

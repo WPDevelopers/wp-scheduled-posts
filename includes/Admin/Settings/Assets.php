@@ -46,6 +46,11 @@ class Assets
             }
         }, 1);
 
+        if ($this->is_dashboard_hook($hook)) {
+            $this->dashboard_scripts();
+            return;
+        }
+
         if ($hook === 'toplevel_page_' . WPSP_SETTINGS_SLUG || WPSP_SETTINGS_SLUG . '_page_' . WPSP_SETTINGS_SLUG . '-calendar' === $hook){            // Load admin style sheet and JavaScript
             $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/admin.asset.php';
             wp_enqueue_style(WPSP_PLUGIN_SLUG.'-icon', WPSP_ADMIN_URL . 'Settings/assets/icon/style.css', array(), $dep['version']);
@@ -89,5 +94,54 @@ class Assets
                 'post_types'    => array_values(Settings::normalize_options(\WPSP\Helper::get_allow_post_types())),
             )));
         }
+    }
+
+    private function is_dashboard_hook($hook)
+    {
+        $suffix = '_page_' . WPSP_SETTINGS_SLUG . '-dashboard';
+        return substr($hook, -strlen($suffix)) === $suffix;
+    }
+
+    private function dashboard_scripts()
+    {
+        $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/dashboard.asset.php';
+        wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION);
+        wp_enqueue_style(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/css/dashboard.css', array('wpsp-inter-font'), $dep['version']);
+        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/js/dashboard.js', $dep['dependencies'], $dep['version']);
+        wp_localize_script(WPSP_PLUGIN_SLUG . '-dashboard', 'wpspDashboardGlobal', apply_filters('wpsp_dashboard_global', array(
+            'rest_path'    => '/' . WPSP_PLUGIN_SLUG . '/v1/dashboard',
+            'is_pro'       => defined('WPSP_PRO_VERSION'),
+            'settings_url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG),
+            'calendar_url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-calendar'),
+            'new_post_url' => admin_url('post-new.php'),
+            'upgrade_url'  => 'https://schedulepress.com/#pricing',
+            'free_version' => WPSP_VERSION,
+            'pro_version'  => (defined('WPSP_PRO_VERSION') ? WPSP_PRO_VERSION : ''),
+            'logo'         => WPSP_ASSETS_URI . 'images/wpsp-logo.png',
+            'nav'          => $this->dashboard_nav(),
+        )));
+    }
+
+    /**
+     * Sidebar links of the Dashboard page: the real pages and Settings tabs, nothing that does not exist
+     * (Rasel bhai's "Popup Design" is the post panel, not a page; License is a Pro tab).
+     */
+    private function dashboard_nav()
+    {
+        $settings = admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG);
+        $nav = array(
+            array('key' => 'dashboard',        'label' => __('Dashboard', 'wp-scheduled-posts'),        'url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-dashboard')),
+            array('key' => 'general',          'label' => __('General', 'wp-scheduled-posts'),          'url' => add_query_arg('tab', 'layout_general', $settings)),
+            array('key' => 'calendar',         'label' => __('Calendar', 'wp-scheduled-posts'),         'url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-calendar')),
+            array('key' => 'email-notify',     'label' => __('Email Notify', 'wp-scheduled-posts'),     'url' => add_query_arg('tab', 'layout_email_notify', $settings)),
+            array('key' => 'social-profile',   'label' => __('Social Profile', 'wp-scheduled-posts'),   'url' => add_query_arg('tab', 'layout_social_profile', $settings)),
+            array('key' => 'social-templates', 'label' => __('Social Templates', 'wp-scheduled-posts'), 'url' => add_query_arg('tab', 'layout_social_template', $settings)),
+            array('key' => 'ai',               'label' => __('Write With AI', 'wp-scheduled-posts'),    'url' => add_query_arg('tab', 'layout_ai', $settings)),
+            array('key' => 'scheduling-hub',   'label' => __('Scheduling Hub', 'wp-scheduled-posts'),   'url' => add_query_arg('tab', 'layout_scheduling_hub', $settings)),
+        );
+        if (defined('WPSP_PRO_VERSION')) {
+            $nav[] = array('key' => 'license', 'label' => __('License', 'wp-scheduled-posts'), 'url' => add_query_arg('tab', 'layout_license', $settings));
+        }
+        return $nav;
     }
 }
