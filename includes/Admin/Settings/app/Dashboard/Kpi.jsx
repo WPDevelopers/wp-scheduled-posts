@@ -2,7 +2,6 @@ import { __ } from '@wordpress/i18n';
 import { CalendarIcon, CalendarCheckIcon, CheckIcon, ClockIcon, AlertIcon, RefreshIcon, BellOffIcon, LockIcon } from './icons';
 import { relative } from './helpers';
 
-// Four numbers come from SchedulePress itself; the other four exist only with Pro.
 const Cell = ({ icon, tone, value, label, chip, chipTone, locked, loading }) => (
     <div className={'wpsp-d-stat' + (locked ? ' is-locked' : '')}>
         <div className={'wpsp-d-stat-icon' + (tone ? ' is-' + tone : '')}>{icon}</div>
@@ -12,6 +11,8 @@ const Cell = ({ icon, tone, value, label, chip, chipTone, locked, loading }) => 
     </div>
 );
 
+// Four numbers come from SchedulePress itself; the next three exist only with Pro and count what is waiting
+// (Pro keeps no record of runs that already happened, so there is no "republished" total).
 const Kpi = ({ data, loading, isPro }) => {
     const kpi = data ? data.kpi : {};
     const pro = data ? data.pro_kpi : null;
@@ -25,10 +26,9 @@ const Kpi = ({ data, loading, isPro }) => {
             <Cell loading={loading} icon={<CheckIcon />} value={kpi.published_this_month} label={__('Published This Month', 'wp-scheduled-posts')} />
             <Cell loading={loading} icon={<ClockIcon />} value={kpi.going_live_today} label={__('Going Live Today', 'wp-scheduled-posts')} chip={kpi.going_live_today > 0 && next ? relative(next.date_gmt) : ''} />
             <Cell loading={loading} icon={<AlertIcon />} tone="miss" value={kpi.missed} label={__('Missed Schedule', 'wp-scheduled-posts')} chip={kpi.missed > 0 ? __('Needs review', 'wp-scheduled-posts') : ''} chipTone="miss" />
-            <Cell loading={loading} locked={locked} icon={<RefreshIcon />} value={locked ? '–' : proValue('auto_republished')} label={__('Auto-Republished', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
-            <Cell loading={loading} locked={locked} icon={<CalendarCheckIcon />} value={locked ? '–' : proValue('advanced_scheduled')} label={__('Advanced Scheduled Posts', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
-            <Cell loading={loading} locked={locked} icon={<BellOffIcon />} value={locked ? '–' : proValue('unpublished')} label={__('Unpublished Posts', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
-            <Cell loading={loading} locked={locked} icon={<RefreshIcon />} value={locked ? '–' : proValue('republished')} label={__('Republished Posts', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
+            <Cell loading={loading} locked={locked} icon={<CalendarCheckIcon />} value={locked ? '–' : proValue('advanced_scheduled')} label={__('Advanced Schedules', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
+            <Cell loading={loading} locked={locked} icon={<BellOffIcon />} value={locked ? '–' : proValue('unpublish_pending')} label={__('Scheduled to Unpublish', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
+            <Cell loading={loading} locked={locked} icon={<RefreshIcon />} value={locked ? '–' : proValue('republish_pending')} label={__('Scheduled to Republish', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
         </section>
     );
 };
