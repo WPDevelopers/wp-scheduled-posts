@@ -117,6 +117,7 @@ const CheckboxSelect = (props) => {
       >
         <div className="wprf-control-label">
           <label htmlFor={`${props.id}`}>{props.label}</label>
+          {props?.help && <p className="wprf-help">{props.help}</p>}
           <div className="selected-options">
             <ul>
             {optionSelected &&

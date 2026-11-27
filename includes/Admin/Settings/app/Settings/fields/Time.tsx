@@ -26,6 +26,7 @@ const Time = (props) => {
       <div className={classNames('wprf-control', 'wprf-time', `wprf-${props.name}-time`)}>
           <div className="wprf-control-label">
               <label htmlFor={`${props?.id}`}>{props?.label}</label>
+              {props?.help && <p className="wprf-help">{props.help}</p>}
           </div>
           <div className="wprf-control-field">
               <div className="wprf-time-select-wrap wprf-checked wprf-label-position-right">
