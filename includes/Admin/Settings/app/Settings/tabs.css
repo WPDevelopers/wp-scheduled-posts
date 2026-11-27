@@ -1,0 +1,436 @@
+/* Settings tabs in the new design: each section with `classes => wpsp-group` is a card (icon, title, one line),
+   its fields are cells in a two-column grid, and each cell shows its label, a hint (`help`) and the control.
+   The old tab styles (_content.scss) skip these tabs, so these rules start from quickbuilder's own CSS. */
+
+/* ---- group card ---- */
+.wpsp-dash .wprf-control-section.wpsp-group {
+    margin: 0 0 18px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-group > .wprf-section-title {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    margin: 0;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--d-line-2);
+    background: linear-gradient(180deg, var(--d-bg-2) 0%, var(--d-card) 100%);
+}
+
+/* the icon: an SVG set per group below (--wpsp-group-icon) */
+.wpsp-dash .wpsp-group > .wprf-section-title::before {
+    content: "";
+    grid-row: 1 / span 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--d-brand-50) var(--wpsp-group-icon, none) center / 18px 18px no-repeat;
+}
+
+.wpsp-dash .wpsp-group .wprf-section-title h4 {
+    background: transparent;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.wpsp-dash .wpsp-group > .wprf-section-title h4 {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+}
+
+.wpsp-dash .wpsp-group > .wprf-section-title p {
+    grid-column: 2;
+    margin: 2px 0 0;
+    color: var(--d-muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+/* a group without a description: the title sits in the middle of the icon */
+.wpsp-dash .wpsp-group > .wprf-section-title h4:last-child {
+    grid-row: 1 / span 2;
+}
+
+.wpsp-dash .wpsp-group > .wprf-section-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 18px 22px 22px;
+}
+
+/* ---- cells ---- */
+.wpsp-dash .wpsp-group :is(.wprf-control-wrapper, .wprf-control) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "label control"
+        "help control";
+    align-items: center;
+    column-gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+    transition: border-color 0.15s;
+}
+
+.wpsp-dash .wpsp-group :is(.wprf-control-wrapper, .wprf-control):hover {
+    border-color: var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-group :is(.wprf-control-wrapper, .wprf-control) > .wprf-control-label,
+.wpsp-dash .wpsp-group :is(.wprf-control-wrapper, .wprf-control) > .wprf-control-field {
+    display: contents;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-label > label {
+    grid-area: label;
+    align-self: end;
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-group .wprf-help {
+    grid-area: help;
+    align-self: start;
+    font-weight: 400;
+    margin: 2px 0 0;
+    padding: 0;
+    color: var(--d-muted);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-field > :not(.wprf-help):not(.wprf-description) {
+    grid-area: control;
+}
+
+/* "Upgrade to Premium" under Pro toggles in Free: the Pro mark says it already */
+.wpsp-dash .wpsp-group .wprf-description {
+    display: none;
+}
+
+/* the old (i) tooltip next to labels: the hint replaces it */
+.wpsp-dash .wpsp-group .wprf-info {
+    display: none;
+}
+
+/* ---- toggle (brand colour) ---- */
+.wpsp-dash .wpsp-group .wprf-toggle-wrap {
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-group .wprf-type-toggle > div:not(.pro-deactivated) .wprf-toggle-wrap.wprf-checked label.wprf-input-label::before {
+    background: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-group .wprf-toggle-wrap input:focus-visible + label.wprf-input-label::before {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* Pro options in Free: quickbuilder wraps label + toggle and the hint in two .wprf-badge-wrapper boxes and adds
+   a "Pro" <sup> under the label; flatten the boxes into the cell and show one small mark after the label instead */
+.wpsp-dash .wpsp-group .wprf-badge-wrapper {
+    display: contents;
+}
+
+.wpsp-dash .wpsp-group .wprf-badge-wrapper .wprf-control-label,
+.wpsp-dash .wpsp-group .wprf-badge-wrapper .wprf-control-field {
+    display: contents;
+}
+
+.wpsp-dash .wpsp-group .wprf-badge {
+    display: none;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-wrapper:has(.pro-deactivated) .wprf-control-label > label::after {
+    content: "Pro";
+    display: inline-flex;
+    margin-inline-start: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 5px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    vertical-align: 2px;
+}
+
+/* ---- stacked cells: lists of choices, time, text ---- */
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-checkbox-select,
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-type-text,
+.wpsp-dash .wpsp-group .wprf-control.wprf-time {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "label"
+        "help"
+        "chips"
+        "control";
+    align-items: stretch;
+    align-content: start;
+    row-gap: 0;
+}
+
+.wpsp-dash .wpsp-group :is(.wprf-checkbox-select, .wprf-type-text, .wprf-time) :is(.wprf-control-label > label, .wprf-help) {
+    align-self: auto;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options {
+    grid-area: chips;
+    margin: 10px 0 0;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 3px 4px 3px 9px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 6px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options li button {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options li button:hover {
+    background: var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select .selected-options li button i {
+    font-size: 8px;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-checkbox-select > :not(.wprf-control-label),
+.wpsp-dash .wpsp-group .wprf-time-select-wrap,
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-type-text input {
+    margin-top: 10px;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-checkbox-select > :not(.wprf-control-label) {
+    grid-area: control;
+    width: 100%;
+    max-width: none;
+}
+
+.wpsp-dash .wpsp-group .wprf-checkbox-select-wrap .d-inline-block,
+.wpsp-dash .wpsp-group .wprf-checkbox-select-wrap .checkbox-select {
+    display: block;
+    width: 100%;
+}
+
+.wpsp-dash .wpsp-group .checkbox-select__control,
+.wpsp-dash .wpsp-group .wprf-time-select-wrap [class*="-control"] {
+    min-height: 38px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-type-text input {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-wrapper.wprf-type-text input:focus {
+    border-color: var(--d-brand);
+    outline: 2px solid var(--d-brand-100);
+}
+
+/* full-width cells */
+.wpsp-dash .wpsp-group .wprf-section-fields > .wprf-control-section,
+.wpsp-dash .wpsp-group .wprf-section-fields > .wprf-allow_categories-checkbox-select,
+.wpsp-dash .wpsp-group .wpsp-subgroup .wprf-checkbox-select {
+    grid-column: 1 / -1;
+}
+
+/* ---- collapsible box inside a group (Custom Item Template) ---- */
+.wpsp-dash .wpsp-group .wpsp-collapsible {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 16px;
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-title h4 {
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-title button {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--d-muted);
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-title button:hover {
+    background: var(--d-card);
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 10px;
+    padding: 0 16px 16px;
+}
+
+.wpsp-dash .wpsp-group .wpsp-collapsible.wprf-section-collapsed > .wprf-section-fields {
+    display: none;
+}
+
+/* ---- sub-group with a divider title (Enhanced Post Publishing & Sharing) ---- */
+.wpsp-dash .wpsp-group .wpsp-subgroup {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-group .wpsp-subgroup > .wprf-section-title {
+    margin: 0 0 10px;
+    padding: 12px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-group .wpsp-subgroup > .wprf-section-title h4 {
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-group .wpsp-subgroup > .wprf-section-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- group icons (Feather, from the design) ---- */
+.wpsp-dash #general_visibility {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cline x1='9' y1='9' x2='15' y2='9'/%3E%3Cline x1='9' y1='13' x2='15' y2='13'/%3E%3Cline x1='9' y1='17' x2='13' y2='17'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #general_content {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #general_elementor {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='13 2 3 14 12 14 11 22 21 10 12 10 13 2'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #general_publishing {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #general_defaults {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpolyline points='12 6 12 12 16 14'/%3E%3C/svg%3E");
+}
+
+/* ---- narrower plugin area: one column ---- */
+@container wpsp-main (max-width: 760px) {
+    .wpsp-dash .wpsp-group > .wprf-section-fields,
+    .wpsp-dash .wpsp-group .wpsp-subgroup > .wprf-section-fields,
+    .wpsp-dash .wpsp-group .wpsp-collapsible > .wprf-section-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wpsp-dash .wpsp-group > .wprf-section-fields {
+        padding: 14px 16px 16px;
+    }
+
+    .wpsp-dash .wpsp-group > .wprf-section-title {
+        padding: 14px 16px;
+    }
+}
+
+/* react-select's search box is an <input>: WordPress gives every text input min-height 40px */
+.wpsp-dash .wpsp-group [class*="__input-container"] input {
+    min-height: 0;
+    line-height: 1.4;
+}

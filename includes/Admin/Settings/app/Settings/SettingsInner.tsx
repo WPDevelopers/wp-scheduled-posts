@@ -27,6 +27,8 @@ const stable = (value) => JSON.stringify(normalize(value));
 const SettingsInner = (props) => {
   const builderContext = useBuilderContext();
   const [ isProAlertModal, setProAlertModal] = useState(false);
+  // Changes save on their own; the frame shows whether the last one went through.
+  const [ saveState, setSaveState ] = useState('');
   const onChange = (event) => {
     builderContext.setActiveTab(event?.target?.value);
   };
@@ -67,13 +69,15 @@ const SettingsInner = (props) => {
       return;
     }
     const timer = setTimeout(() => {
+      setSaveState('saving');
       apiFetch( {
           path  : 'wp-scheduled-posts/v1/settings',
           method: 'POST',
           data  : changed.reduce((out, key) => ({ ...out, [key]: values[key] }), {}),
       } ).then( () => {
           changed.forEach((key) => { saved.current[key] = current[key]; });
-      } );
+          setSaveState('saved');
+      } ).catch( () => setSaveState('error') );
     }, 100);
     return () => clearTimeout(timer);
   }, [builderContext.values]);
@@ -124,6 +128,7 @@ const SettingsInner = (props) => {
       shell={props.shell}
       freeVersion={props.free_version}
       proVersion={props.pro_version}
+      saveState={saveState}
     >
       <div className="wpsp-admin-wrapper">
         <Content>

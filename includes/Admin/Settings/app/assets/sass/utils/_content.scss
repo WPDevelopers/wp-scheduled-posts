@@ -450,7 +450,8 @@
               max-width: 100%;
             }
           }
-          .wprf-tab-content {
+          // Tabs already in the new design (Settings/tabs.css) are left out; add each one as it is redone.
+          .wprf-tab-content:not(#layout_general) {
             .wprf-control-section {
               border: none !important;
               border-radius: 6px;

@@ -2,9 +2,28 @@ import { useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import Shell from '../Shell/Shell';
 import PageHeader from '../Shell/PageHeader';
-import { ArrowLeftIcon } from '../Shell/icons';
+import { ArrowLeftIcon, CheckIcon } from '../Shell/icons';
 import { pageInfo } from '../Shell/pages';
 import './settings-shell.css';
+import './tabs.css';
+
+// Shown once something was changed: settings save on their own, this says whether the last save went through.
+const SaveStatus = ({ state }) => {
+    if (!state) {
+        return null;
+    }
+    const text = {
+        saving: __('Saving…', 'wp-scheduled-posts'),
+        saved: __('All changes are saved to your site database.', 'wp-scheduled-posts'),
+        error: __('The last change could not be saved. Check your connection and change it again.', 'wp-scheduled-posts'),
+    }[state];
+    return (
+        <div className={'wpsp-d-savebar is-' + state} role="status" aria-live="polite">
+            <span className="wpsp-d-savebar-ic" aria-hidden="true">{state === 'error' ? '!' : <CheckIcon />}</span>
+            {text}
+        </div>
+    );
+};
 
 const tabUrl = (shell, id) => (id === 'layout_calendar' ? shell.calendar_url : shell.settings_url + '&tab=' + id);
 
@@ -12,7 +31,7 @@ const tabUrl = (shell, id) => (id === 'layout_calendar' ? shell.calendar_url : s
  * The Dashboard's frame around the Settings app. Its tabs become the sidebar links and switch in place
  * (the address bar follows, so a reload or the Back button keeps the tab).
  */
-const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, proVersion, children }) => {
+const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, proVersion, saveState, children }) => {
     const ids = tabs.map((t) => t.id);
     const nav = [
         { key: 'dashboard', label: __('Dashboard', 'wp-scheduled-posts'), url: shell.dashboard_url },
@@ -53,6 +72,7 @@ const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, pr
                 actions={shell.dashboard_url ? <a className="wpsp-d-btn" href={shell.dashboard_url}><ArrowLeftIcon /> {__('Back to Dashboard', 'wp-scheduled-posts')}</a> : null}
             />
             {children}
+            <SaveStatus state={saveState} />
         </Shell>
     );
 };

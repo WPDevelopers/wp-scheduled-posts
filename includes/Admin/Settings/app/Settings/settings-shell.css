@@ -10,14 +10,69 @@
     display: none;
 }
 
-.wpsp-dash .wpsp-admin-content {
+/* the old rules start with #wpsp-dashboard-body, so these do too */
+#wpsp-dashboard-body .wpsp-dash .wpsp-admin-content {
     background: transparent;
 }
 
-.wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper {
+#wpsp-dashboard-body .wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper {
     padding: 0;
 }
 
-.wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper .wprf-tab-flex {
+#wpsp-dashboard-body .wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper .wprf-tab-flex {
     display: block;
+}
+
+/* A tab in the new design brings its own cards (tabs.css): no white box or padding around it. */
+.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active#layout_general) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* save status (SettingsShell): sits above the footer bar while the page scrolls */
+.wpsp-dash .wpsp-d-savebar {
+    position: sticky;
+    bottom: calc(var(--d-foot) + 10px);
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 12px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow-md);
+    color: var(--d-muted);
+    font-size: 13px;
+}
+
+.wpsp-dash .wpsp-d-savebar-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--d-bg-2);
+    color: var(--d-ink-2);
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-d-savebar-ic svg {
+    width: 12px;
+    height: 12px;
+}
+
+.wpsp-dash .wpsp-d-savebar.is-error {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+    color: var(--d-danger-dark);
+}
+
+.wpsp-dash .wpsp-d-savebar.is-error .wpsp-d-savebar-ic {
+    background: var(--d-danger);
+    color: #fff;
 }
