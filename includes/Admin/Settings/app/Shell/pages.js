@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 
-/** Title and one-line description of each Settings tab, from Rasel bhai's pages. Unknown tabs use their own label. */
+/** Title and one-line description of each Settings tab, from the new design. Unknown tabs use their own label. */
 export const pageInfo = (id, label) => {
     const pages = {
         layout_general: [__('General Settings', 'wp-scheduled-posts'), __('Configure the core behavior of SchedulePress across your site.', 'wp-scheduled-posts')],

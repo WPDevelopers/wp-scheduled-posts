@@ -8,7 +8,7 @@ const LINKS = [
     { url: 'https://wordpress.org/support/plugin/wp-scheduled-posts/reviews/', icon: HeartIcon, label: () => __('Show Your Love', 'wp-scheduled-posts') },
 ];
 
-// Rasel bhai's footer bar: stays at the bottom of the window while the page scrolls.
+// The footer bar: stays at the bottom of the window while the page scrolls.
 const Footer = () => (
     <footer className="wpsp-d-foot">
         <div className="wpsp-d-foot-copy">© <b>SchedulePress</b> · WPDeveloper</div>

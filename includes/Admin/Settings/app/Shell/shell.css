@@ -1,5 +1,5 @@
 /* SchedulePress page frame (sidebar, header, footer bar), shared by the Dashboard, Settings and Calendar pages.
-   Layout and sizes follow Rasel bhai's design; colours are ours (Dashboard v13 tokens).
+   Layout and sizes follow the new design; colours are ours (Dashboard v13 tokens).
    Everything is scoped to .wpsp-dash so nothing leaks into wp-admin. Breakpoints are container queries on the
    plugin's own width, not the window, because the WP menu takes 160px (or 36px, or none). */
 .wpsp-dash {
@@ -62,7 +62,7 @@
     padding-bottom: 0;
 }
 
-/* flush with the WP menu, as in Rasel bhai's design (two ids: beats WP's `.auto-fold #wpcontent`) */
+/* flush with the WP menu, as in the new design (two ids: beats WP's `.auto-fold #wpcontent`) */
 #wpwrap #wpcontent {
     padding-inline-start: 0;
 }
@@ -399,7 +399,7 @@
 }
 
 
-/* ---- footer bar (Rasel bhai's): sticks to the bottom of the window ---- */
+/* ---- footer bar: sticks to the bottom of the window ---- */
 .wpsp-dash .wpsp-d-foot {
     grid-column: 1 / -1;
     position: sticky;
