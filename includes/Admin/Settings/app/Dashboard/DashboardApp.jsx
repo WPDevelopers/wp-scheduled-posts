@@ -6,6 +6,7 @@ import Header from './Header';
 import ProPromo from './ProPromo';
 import Kpi from './Kpi';
 import PostsPanel from './PostsPanel';
+import Footer from './Footer';
 
 const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_url, upgrade_url, nav, logo, free_version, pro_version }) => {
     const [data, setData] = useState(null);
@@ -23,6 +24,9 @@ const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_
 
     useEffect(load, [load]);
 
+    const hub = nav ? nav.find((item) => item.key === 'scheduling-hub') : null;
+    const hubUrl = hub ? hub.url : '';
+
     return (
         <div className="wpsp-d-shell">
             <Sidebar nav={nav} logo={logo} freeVersion={free_version} proVersion={pro_version} />
@@ -36,8 +40,9 @@ const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_
                 )}
                 {!is_pro && <ProPromo upgradeUrl={upgrade_url} />}
                 <Kpi data={data} loading={loading && !data} isPro={is_pro} />
-                <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} />
+                <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} restPath={rest_path} isPro={is_pro} hubUrl={hubUrl} />
             </div>
+            <Footer />
         </div>
     );
 };

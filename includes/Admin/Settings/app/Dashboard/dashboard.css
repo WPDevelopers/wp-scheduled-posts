@@ -21,12 +21,16 @@
     --d-danger-border: #f5b5b5;
     --d-shadow: 0 1px 2px rgba(20, 26, 36, 0.07);
     --d-shadow-md: 0 4px 14px rgba(20, 26, 36, 0.08), 0 1px 3px rgba(20, 26, 36, 0.05);
+    --d-bar: 32px; /* WP admin bar */
+    --d-foot: 45px; /* our footer bar */
+    --d-canvas: #f7f8fb;
 
     container-type: inline-size;
     container-name: wpsp-dash;
-    margin-block: 20px 40px;
-    margin-inline: 0 20px;
-    max-width: 1280px;
+    /* flush with the WP menu, as in Rasel bhai's design: cancel #wpcontent's left padding */
+    margin: 0;
+    margin-inline-start: -20px;
+    background: var(--d-canvas);
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
     line-height: 1.5;
@@ -50,28 +54,48 @@
     outline-offset: 2px;
 }
 
-/* ---- shell: sidebar + main ---- */
+/* Our footer replaces WP's "Thank you for creating with WordPress" line on this page (this file loads only here). */
+#wpfooter {
+    display: none;
+}
+
+#wpbody-content {
+    padding-bottom: 0;
+}
+
+@media (max-width: 782px) {
+    .wpsp-dash {
+        --d-bar: 46px;
+        margin-inline-start: -10px; /* #wpcontent's padding is 10px here */
+    }
+}
+
+/* ---- shell: sidebar + main, footer bar under both ---- */
 .wpsp-d-shell {
     display: grid;
     grid-template-columns: 220px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-rows: 1fr auto;
     align-items: start;
+    min-height: calc(100vh - var(--d-bar));
 }
 
 .wpsp-d-main {
     container-type: inline-size;
     container-name: wpsp-main;
     min-width: 0;
+    padding-block: 20px 24px;
+    padding-inline: 24px 20px;
 }
 
 .wpsp-d-side {
     position: sticky;
-    top: 44px;
-    padding: 16px 12px 14px;
-    border: 1px solid var(--d-line);
-    border-radius: 14px;
+    top: var(--d-bar);
+    align-self: stretch;
+    max-height: calc(100vh - var(--d-bar) - var(--d-foot));
+    overflow-y: auto;
+    padding: 20px 12px 14px;
+    border-inline-end: 1px solid var(--d-line);
     background: var(--d-card);
-    box-shadow: var(--d-shadow);
 }
 
 .wpsp-d-brand {
@@ -177,7 +201,7 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
 }
 
 .wpsp-d-crumbs {
@@ -234,6 +258,20 @@
 .wpsp-d-btn:hover {
     background: #fafbfd;
     color: var(--d-ink);
+}
+
+.wpsp-d-btn.is-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.wpsp-d-btn svg {
+    flex: none;
+}
+
+.wpsp-d-btn.is-small svg {
+    width: 14px;
+    height: 14px;
 }
 
 .wpsp-d-btn.is-primary {
@@ -334,6 +372,21 @@
     text-transform: uppercase;
 }
 
+.wpsp-d-protag svg {
+    width: 9px;
+    height: 9px;
+    flex: none;
+}
+
+.wpsp-d-tab .wpsp-d-protag {
+    align-items: center;
+    gap: 3px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 9.5px;
+    line-height: 1.4;
+}
+
 .wpsp-d-promo-link {
     display: inline-flex;
     align-items: center;
@@ -395,7 +448,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .wpsp-d-stat {
@@ -510,8 +563,44 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 22px;
+    padding: 12px 22px;
     border-bottom: 1px solid var(--d-line-2);
+}
+
+.wpsp-d-panel-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpsp-d-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.wpsp-d-pill {
+    padding: 6px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 6px;
+    background: var(--d-line-2);
+    color: var(--d-muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.wpsp-d-pill:hover {
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+}
+
+.wpsp-d-pill.is-active {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
 }
 
 .wpsp-d-tabs {
@@ -527,7 +616,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 8px 16px;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -586,7 +675,7 @@
 }
 
 .wpsp-d-table thead th {
-    padding: 12px 22px;
+    padding: 10px 22px;
     border-bottom: 1px solid var(--d-line-2);
     background: var(--d-bg-2);
     color: var(--d-muted);
@@ -599,7 +688,7 @@
 }
 
 .wpsp-d-table tbody td {
-    padding: 14px 22px;
+    padding: 10px 22px;
     border-bottom: 1px solid var(--d-line-2);
     color: var(--d-ink-2);
     vertical-align: middle;
@@ -642,12 +731,12 @@
     display: grid;
     place-items: center;
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
     background: var(--d-bg-2);
     color: var(--d-ink-2);
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -751,6 +840,70 @@
     font-weight: 600;
 }
 
+/* ---- footer bar (Rasel bhai's): sticks to the bottom of the window ---- */
+.wpsp-d-foot {
+    grid-column: 1 / -1;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    min-height: var(--d-foot);
+    padding-block: 8px;
+    padding-inline: 0 20px;
+    border-top: 1px solid var(--d-line);
+    background: var(--d-card);
+    box-shadow: 0 -2px 14px rgba(15, 23, 42, 0.04);
+}
+
+.wpsp-d-foot-copy {
+    padding-inline-start: 22px;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-d-foot-copy b {
+    color: var(--d-ink-2);
+    font-weight: 600;
+}
+
+.wpsp-d-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 18px;
+}
+
+.wpsp-d-foot-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.wpsp-d-foot-links a:hover {
+    color: var(--d-brand-hover);
+}
+
+.wpsp-d-foot-links a + a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -10px;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--d-muted-2);
+    transform: translateY(-50%);
+}
+
 /* arrows point the other way in right-to-left languages */
 [dir='rtl'] .wpsp-d-promo-link svg {
     transform: scaleX(-1);
@@ -835,9 +988,35 @@
         gap: 16px;
     }
 
+    .wpsp-d-shell {
+        grid-template-rows: auto 1fr auto;
+    }
+
     .wpsp-d-side {
         position: static;
+        max-height: none;
         padding: 6px;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--d-line);
+    }
+
+    .wpsp-d-main {
+        padding: 16px;
+    }
+
+    .wpsp-d-foot {
+        position: static;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        padding: 10px 16px;
+    }
+
+    .wpsp-d-foot-copy {
+        padding-inline-start: 0;
+    }
+
+    .wpsp-d-foot-links {
+        justify-content: flex-start;
     }
 
     .wpsp-d-brand,
