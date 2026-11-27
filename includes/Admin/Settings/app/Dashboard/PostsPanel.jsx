@@ -1,6 +1,7 @@
-import { useState } from '@wordpress/element';
+import { useState, useEffect, useRef } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { EditIcon } from './icons';
+import { EditIcon, CrownIcon, SettingsIcon } from './icons';
 import { relative, whenLabel, tile, initials } from './helpers';
 
 const Row = ({ post, missed }) => (
@@ -39,21 +40,48 @@ const Empty = ({ missed, newPostUrl }) => (
     </div>
 );
 
-const PostsPanel = ({ data, loading, calendarUrl, newPostUrl }) => {
+const PostsPanel = ({ data, loading, calendarUrl, newPostUrl, restPath, isPro, hubUrl }) => {
     const [tab, setTab] = useState('upcoming');
+    const [type, setType] = useState('');
+    const [filtered, setFiltered] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const [failed, setFailed] = useState('');
+    const request = useRef(0);
     const missed = tab === 'missed';
-    const rows = data ? (missed ? data.missed : data.upcoming) : [];
-    const total = data ? (missed ? data.kpi.missed : data.kpi.scheduled) : 0;
+
+    // "All" uses the lists that came with the page; a post-type pill asks the server for that type only.
+    useEffect(() => {
+        setFiltered(null);
+        setFailed('');
+        if (!type) {
+            return;
+        }
+        const id = ++request.current;
+        setBusy(true);
+        apiFetch({ path: restPath + '/posts?list=' + tab + '&type=' + encodeURIComponent(type) })
+            .then((res) => id === request.current && setFiltered(res))
+            .catch((e) => id === request.current && setFailed(e && e.message ? e.message : __('The list could not be loaded.', 'wp-scheduled-posts')))
+            .then(() => id === request.current && setBusy(false));
+    }, [tab, type, restPath]);
+
+    const all = data ? { rows: missed ? data.missed : data.upcoming, total: missed ? data.kpi.missed : data.kpi.scheduled } : { rows: [], total: 0 };
+    const { rows, total } = type && filtered ? filtered : all;
+    const types = data && data.types ? data.types.filter((t) => t[tab] > 0) : [];
+    const showPills = types.length > 1; // one type: nothing to filter
 
     const tabs = [
         { id: 'upcoming', label: __('Upcoming Scheduled', 'wp-scheduled-posts'), count: data ? data.kpi.scheduled : '' },
         { id: 'missed', label: __('Missed Scheduled', 'wp-scheduled-posts'), count: data ? data.kpi.missed : '' },
     ];
+    const choose = (id) => {
+        setTab(id);
+        setType('');
+    };
     // Left/Right move between the two tabs, as WAI-ARIA tabs do.
     const onKey = (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
             const next = tab === 'upcoming' ? 'missed' : 'upcoming';
-            setTab(next);
+            choose(next);
             const el = document.getElementById('wpsp-d-tab-' + next);
             if (el) {
                 el.focus();
@@ -75,16 +103,36 @@ const PostsPanel = ({ data, loading, calendarUrl, newPostUrl }) => {
                             aria-controls="wpsp-d-tabpanel"
                             tabIndex={tab === t.id ? 0 : -1}
                             className={'wpsp-d-tab' + (tab === t.id ? ' is-active' : '') + (t.id === 'missed' ? ' is-miss' : '')}
-                            onClick={() => setTab(t.id)}
+                            onClick={() => choose(t.id)}
                         >
-                            {t.label}<span className="wpsp-d-tab-count">{t.count}</span>
+                            {t.label}
+                            {t.id === 'missed' && !isPro && (
+                                <span className="wpsp-d-protag" title={__('Missed Schedule Handler is a Pro feature', 'wp-scheduled-posts')}><CrownIcon />{__('Pro', 'wp-scheduled-posts')}</span>
+                            )}
+                            <span className="wpsp-d-tab-count">{t.count}</span>
                         </button>
                     ))}
                 </div>
+                <div className="wpsp-d-panel-tools">
+                    {showPills ? (
+                        <div className="wpsp-d-pills" role="group" aria-label={__('Post type', 'wp-scheduled-posts')}>
+                            {[{ type: '', label: __('All', 'wp-scheduled-posts') }, ...types].map((t) => (
+                                <button key={t.type || 'all'} type="button" className={'wpsp-d-pill' + (type === t.type ? ' is-active' : '')} aria-pressed={type === t.type} onClick={() => setType(t.type)}>
+                                    {t.label}
+                                </button>
+                            ))}
+                        </div>
+                    ) : null}
+                    {missed && hubUrl && (
+                        <a className="wpsp-d-btn is-small" href={hubUrl}><SettingsIcon /> {__('Recovery settings', 'wp-scheduled-posts')}</a>
+                    )}
+                </div>
             </header>
             <div id="wpsp-d-tabpanel" role="tabpanel" aria-labelledby={'wpsp-d-tab-' + tab}>
-                {loading ? (
+                {loading || busy ? (
                     <div className="wpsp-d-empty"><p>{__('Loading…', 'wp-scheduled-posts')}</p></div>
+                ) : failed ? (
+                    <div className="wpsp-d-empty" role="alert"><p>{failed}</p></div>
                 ) : !rows.length ? (
                     <Empty missed={missed} newPostUrl={newPostUrl} />
                 ) : (
@@ -96,7 +144,7 @@ const PostsPanel = ({ data, loading, calendarUrl, newPostUrl }) => {
                                     <th className="col-type">{__('Post type', 'wp-scheduled-posts')}</th>
                                     <th className="col-author">{__('Author', 'wp-scheduled-posts')}</th>
                                     <th>{missed ? __('Was scheduled for', 'wp-scheduled-posts') : __('Scheduled time', 'wp-scheduled-posts')}</th>
-                                    <th className="col-act"><span className="screen-reader-text">{__('Action', 'wp-scheduled-posts')}</span></th>
+                                    <th className="col-act">{__('Action', 'wp-scheduled-posts')}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -105,7 +153,7 @@ const PostsPanel = ({ data, loading, calendarUrl, newPostUrl }) => {
                         </table>
                     </div>
                 )}
-                {!loading && total > rows.length && (
+                {!loading && !busy && !failed && total > rows.length && (
                     <footer className="wpsp-d-panel-foot">
                         <span>
                             {
