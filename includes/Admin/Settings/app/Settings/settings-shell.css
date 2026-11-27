@@ -1,0 +1,23 @@
+/* wpscp-admin.css (loaded on every admin page) pads the old wrapper on the right. */
+#wpsp-dashboard-body {
+    padding-right: 0;
+}
+
+/* The old Settings layout inside the new frame: the sidebar replaces the tab bar and the header,
+   so those go, and the content loses the padding the old full-width layout needed. */
+/* only the top-level tab bar: Scheduling Hub and Social Profile keep their own inner tabs */
+.wpsp-dash .wpsp-admin-content > .wprf-tabs-wrapper > .wprf-tab-menu-wrapper {
+    display: none;
+}
+
+.wpsp-dash .wpsp-admin-content {
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper {
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-admin-content .wprf-tabs-wrapper .wprf-tab-content-wrapper .wprf-tab-flex {
+    display: block;
+}

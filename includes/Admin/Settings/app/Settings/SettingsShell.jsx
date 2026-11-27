@@ -1,0 +1,60 @@
+import { useEffect } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
+import Shell from '../Shell/Shell';
+import PageHeader from '../Shell/PageHeader';
+import { ArrowLeftIcon } from '../Shell/icons';
+import { pageInfo } from '../Shell/pages';
+import './settings-shell.css';
+
+const tabUrl = (shell, id) => (id === 'layout_calendar' ? shell.calendar_url : shell.settings_url + '&tab=' + id);
+
+/**
+ * The Dashboard's frame around the Settings app. Its tabs become the sidebar links and switch in place
+ * (the address bar follows, so a reload or the Back button keeps the tab).
+ */
+const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, proVersion, children }) => {
+    const ids = tabs.map((t) => t.id);
+    const nav = [
+        { key: 'dashboard', label: __('Dashboard', 'wp-scheduled-posts'), url: shell.dashboard_url },
+        ...tabs.map((t) => ({ key: t.id, label: t.label, url: tabUrl(shell, t.id) })),
+    ];
+
+    const onNavigate = (item, e) => {
+        if (!ids.includes(item.key) || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) {
+            return; // the Dashboard, or a new tab/window: a normal link
+        }
+        e.preventDefault();
+        setActiveTab(item.key);
+        window.history.pushState({ wpspTab: item.key }, '', item.url);
+        window.scrollTo(0, 0);
+    };
+
+    useEffect(() => {
+        const onPop = () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('page') === 'schedulepress-calendar' ? 'layout_calendar' : params.get('tab') || 'layout_general';
+            if (ids.includes(id)) {
+                setActiveTab(id);
+            }
+        };
+        window.addEventListener('popstate', onPop);
+        return () => window.removeEventListener('popstate', onPop);
+    }, [ids.join()]);
+
+    const current = tabs.find((t) => t.id === active);
+    const { title, sub } = pageInfo(active, current ? current.label : '');
+
+    return (
+        <Shell nav={nav} current={active} onNavigate={onNavigate} logo={shell.logo} freeVersion={freeVersion} proVersion={proVersion} isPro={shell.is_pro} upgradeUrl={shell.upgrade_url}>
+            <PageHeader
+                title={title}
+                sub={sub}
+                dashboardUrl={shell.dashboard_url}
+                actions={shell.dashboard_url ? <a className="wpsp-d-btn" href={shell.dashboard_url}><ArrowLeftIcon /> {__('Back to Dashboard', 'wp-scheduled-posts')}</a> : null}
+            />
+            {children}
+        </Shell>
+    );
+};
+
+export default SettingsShell;

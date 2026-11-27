@@ -11,7 +11,6 @@ import "quickbuilder/dist/fields/RadioCard";
 
 import SettingsInner from './SettingsInner';
 import 'quickbuilder/dist/index.css';
-import Header from './Header';
 import '../assets/sass/index.scss';
 import { ToastContainer } from "react-toastify";
 
@@ -20,7 +19,6 @@ const SettingsWrapper = ({wpspObject}) => {
 
     return (
         <>
-            <Header image_path={wpspObject?.image_path} />
             <BuilderProvider value={builder}>
                 <SettingsInner {...wpspObject} />
                 <ToastContainer />

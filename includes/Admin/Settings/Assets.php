@@ -73,7 +73,10 @@ class Assets
                 'social_profile_limit' => \WPSP\Helper::social_profile_limit(),
                 'social_platforms' => \WPSP\Social\Platforms::for_js(),
                 'locked_platforms' => \WPSP\Social\Platforms::locked_for_js(),
+                // The page frame (sidebar, header, footer) shared with the Dashboard; the tab links come from `settings.tabs`.
+                'shell'            => $this->shell_data(),
             )));
+            wp_set_script_translations(WPSP_PLUGIN_SLUG, 'wp-scheduled-posts');
         }
         else if (strpos($hook, '_page_' . WPSP_SETTINGS_SLUG) !== false){
             $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/calendar.asset.php';
@@ -125,24 +128,49 @@ class Assets
     }
 
     /**
-     * Sidebar links of the Dashboard page: the real pages and Settings tabs, nothing that does not exist
-     * (Rasel bhai's "Popup Design" is the post panel, not a page; License is a Pro tab).
+     * What the Settings page needs to draw the same frame as the Dashboard.
+     */
+    private function shell_data()
+    {
+        return array(
+            'dashboard_url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-dashboard'),
+            'settings_url'  => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG),
+            'calendar_url'  => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-calendar'),
+            'upgrade_url'   => 'https://schedulepress.com/#pricing',
+            'is_pro'        => defined('WPSP_PRO_VERSION'),
+            'logo'          => WPSP_ASSETS_URI . 'images/wpsp-logo.png',
+        );
+    }
+
+    /**
+     * Sidebar links of the Dashboard page, keyed by Settings tab id (same keys the Settings page uses).
+     * The Settings page builds its list from its own tabs, so a tab added there by a filter shows up there.
      */
     private function dashboard_nav()
     {
         $settings = admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG);
-        $nav = array(
-            array('key' => 'dashboard',        'label' => __('Dashboard', 'wp-scheduled-posts'),        'url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-dashboard')),
-            array('key' => 'general',          'label' => __('General', 'wp-scheduled-posts'),          'url' => add_query_arg('tab', 'layout_general', $settings)),
-            array('key' => 'calendar',         'label' => __('Calendar', 'wp-scheduled-posts'),         'url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-calendar')),
-            array('key' => 'email-notify',     'label' => __('Email Notify', 'wp-scheduled-posts'),     'url' => add_query_arg('tab', 'layout_email_notify', $settings)),
-            array('key' => 'social-profile',   'label' => __('Social Profile', 'wp-scheduled-posts'),   'url' => add_query_arg('tab', 'layout_social_profile', $settings)),
-            array('key' => 'social-templates', 'label' => __('Social Templates', 'wp-scheduled-posts'), 'url' => add_query_arg('tab', 'layout_social_template', $settings)),
-            array('key' => 'ai',               'label' => __('Write With AI', 'wp-scheduled-posts'),    'url' => add_query_arg('tab', 'layout_ai', $settings)),
-            array('key' => 'scheduling-hub',   'label' => __('Scheduling Hub', 'wp-scheduled-posts'),   'url' => add_query_arg('tab', 'layout_scheduling_hub', $settings)),
+        $tabs = array(
+            'layout_general'         => __('General', 'wp-scheduled-posts'),
+            'layout_calendar'        => __('Calendar', 'wp-scheduled-posts'),
+            'layout_email_notify'    => __('Email Notify', 'wp-scheduled-posts'),
+            'layout_mcp'             => __('AI (MCP)', 'wp-scheduled-posts'),
+            'layout_social_profile'  => __('Social Profile', 'wp-scheduled-posts'),
+            'layout_social_template' => __('Social Templates', 'wp-scheduled-posts'),
+            'layout_ai'              => __('Write With AI', 'wp-scheduled-posts'),
+            'layout_scheduling_hub'  => __('Scheduling Hub', 'wp-scheduled-posts'),
         );
+        if (!class_exists('\\WPSP\\MCP\\Manager')) {
+            unset($tabs['layout_mcp']);
+        }
         if (defined('WPSP_PRO_VERSION')) {
-            $nav[] = array('key' => 'license', 'label' => __('License', 'wp-scheduled-posts'), 'url' => add_query_arg('tab', 'layout_license', $settings));
+            $tabs['layout_license'] = __('License', 'wp-scheduled-posts');
+        }
+        $nav = array(
+            array('key' => 'dashboard', 'label' => __('Dashboard', 'wp-scheduled-posts'), 'url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-dashboard')),
+        );
+        foreach ($tabs as $id => $label) {
+            $url = 'layout_calendar' === $id ? admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-calendar') : add_query_arg('tab', $id, $settings);
+            $nav[] = array('key' => $id, 'label' => $label, 'url' => $url);
         }
         return $nav;
     }

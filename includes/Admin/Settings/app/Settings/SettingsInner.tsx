@@ -2,6 +2,8 @@ import apiFetch from '@wordpress/api-fetch';
 import { FormBuilder, useBuilderContext } from "quickbuilder";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Content from "./Content";
+// @ts-ignore: plain JSX module
+import SettingsShell from "./SettingsShell";
 import { SweetAlertProMsg, SweetAlertToaster } from './ToasterMsg';
 
 // Ignores key and profile order, so a list a field re-sorts on load is not a change.
@@ -109,12 +111,26 @@ const SettingsInner = (props) => {
 
   }, [])
 
+  // Same order as the old tab bar (by priority).
+  const tabs = Object.values(props?.settings?.tabs || {})
+    .filter((t: any) => t && t.id && t.label)
+    .sort((a: any, b: any) => (a.priority ?? 10) - (b.priority ?? 10));
+
   return (
-    <div className="wpsp-admin-wrapper">
-      <Content>
-        <FormBuilder {...builderContext} value={builderContext.config.active} onChange={onChange} />
-      </Content>
-    </div>
+    <SettingsShell
+      tabs={tabs}
+      active={builderContext.config.active}
+      setActiveTab={builderContext.setActiveTab}
+      shell={props.shell}
+      freeVersion={props.free_version}
+      proVersion={props.pro_version}
+    >
+      <div className="wpsp-admin-wrapper">
+        <Content>
+          <FormBuilder {...builderContext} value={builderContext.config.active} onChange={onChange} />
+        </Content>
+      </div>
+    </SettingsShell>
   );
 };
 
