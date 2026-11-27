@@ -1,16 +1,7 @@
 import { __ } from '@wordpress/i18n';
-import { CrownIcon, CheckIcon, ArrowRightIcon } from './icons';
+import { CrownIcon, CheckIcon, ArrowRightIcon } from '../Shell/icons';
+import { proFeatures } from '../Shell/proFeatures';
 
-const features = () => [
-    __('Auto / Manual Scheduler', 'wp-scheduled-posts'),
-    __('Missed Scheduler Handler', 'wp-scheduled-posts'),
-    __('Advanced Schedule', 'wp-scheduled-posts'),
-    __('Elementor Section Schedule', 'wp-scheduled-posts'),
-    __('Post Unpublish & Republish', 'wp-scheduled-posts'),
-    __('Active Republish Social Share', 'wp-scheduled-posts'),
-    __('Enhanced Post Publishing & Sharing', 'wp-scheduled-posts'),
-    __('Multiple Social Profile Connection', 'wp-scheduled-posts'),
-];
 
 // Free only. One quiet card: WordPress asks plugins to keep dashboard upgrade prompts small.
 const ProPromo = ({ upgradeUrl }) => (
@@ -26,7 +17,7 @@ const ProPromo = ({ upgradeUrl }) => (
             <a className="wpsp-d-promo-link" href={upgradeUrl} target="_blank" rel="noopener noreferrer">{__('View All Features', 'wp-scheduled-posts')} <ArrowRightIcon /></a>
         </div>
         <ul className="wpsp-d-promo-list">
-            {features().map((f) => (
+            {proFeatures().map((f) => (
                 <li key={f}><span className="wpsp-d-check"><CheckIcon /></span>{f}</li>
             ))}
         </ul>

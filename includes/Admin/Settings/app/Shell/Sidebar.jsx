@@ -1,20 +1,21 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { GridIcon, GearIcon, CalendarSmallIcon, MailIcon, UserIcon, TemplateIcon, SparkIcon, HubIcon, LockLargeIcon } from './icons';
+import { GridIcon, GearIcon, CalendarSmallIcon, MailIcon, UserIcon, TemplateIcon, SparkIcon, HubIcon, LockLargeIcon, PlugIcon } from './icons';
 
+// Keys are the Settings tab ids, so a tab added by a filter still gets a link (with the default icon).
 const ICONS = {
     dashboard: GridIcon,
-    general: GearIcon,
-    calendar: CalendarSmallIcon,
-    'email-notify': MailIcon,
-    'social-profile': UserIcon,
-    'social-templates': TemplateIcon,
-    ai: SparkIcon,
-    'scheduling-hub': HubIcon,
-    license: LockLargeIcon,
+    layout_general: GearIcon,
+    layout_calendar: CalendarSmallIcon,
+    layout_email_notify: MailIcon,
+    layout_mcp: PlugIcon,
+    layout_social_profile: UserIcon,
+    layout_social_template: TemplateIcon,
+    layout_ai: SparkIcon,
+    layout_scheduling_hub: HubIcon,
+    layout_license: LockLargeIcon,
 };
 
-// The links come from PHP (real pages and Settings tabs only). On this page "Dashboard" is the current one.
-const Sidebar = ({ nav = [], logo, freeVersion, proVersion }) => (
+const Sidebar = ({ nav = [], current, onNavigate, logo, freeVersion, proVersion, children }) => (
     <aside className="wpsp-d-side">
         <div className="wpsp-d-brand">
             {logo && <img className="wpsp-d-logo" src={logo} alt="" width="36" height="36" />}
@@ -43,12 +44,17 @@ const Sidebar = ({ nav = [], logo, freeVersion, proVersion }) => (
             <div className="wpsp-d-nav-title">{__('Main', 'wp-scheduled-posts')}</div>
             <ul className="wpsp-d-nav">
                 {nav.map((item) => {
-                    const Icon = ICONS[item.key];
-                    const current = item.key === 'dashboard';
+                    const Icon = ICONS[item.key] || GearIcon;
+                    const on = item.key === current;
                     return (
                         <li key={item.key}>
-                            <a href={item.url} className={current ? 'is-current' : ''} aria-current={current ? 'page' : undefined}>
-                                <span className="wpsp-d-nav-ic">{Icon ? <Icon /> : null}</span>
+                            <a
+                                href={item.url}
+                                className={on ? 'is-current' : ''}
+                                aria-current={on ? 'page' : undefined}
+                                onClick={onNavigate ? (e) => onNavigate(item, e) : undefined}
+                            >
+                                <span className="wpsp-d-nav-ic"><Icon /></span>
                                 {item.label}
                             </a>
                         </li>
@@ -56,6 +62,7 @@ const Sidebar = ({ nav = [], logo, freeVersion, proVersion }) => (
                 })}
             </ul>
         </nav>
+        {children}
     </aside>
 );
 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { EditIcon, CrownIcon, SettingsIcon } from './icons';
+import { EditIcon, CrownIcon, SettingsIcon } from '../Shell/icons';
 import { relative, whenLabel, tile, initials } from './helpers';
 
 const Row = ({ post, missed }) => (

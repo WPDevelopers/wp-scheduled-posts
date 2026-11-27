@@ -1,12 +1,12 @@
 import { useState, useEffect, useCallback } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
 import { __ } from '@wordpress/i18n';
-import Sidebar from './Sidebar';
-import Header from './Header';
+import Shell from '../Shell/Shell';
+import PageHeader from '../Shell/PageHeader';
+import { SettingsIcon } from '../Shell/icons';
 import ProPromo from './ProPromo';
 import Kpi from './Kpi';
 import PostsPanel from './PostsPanel';
-import Footer from './Footer';
 
 const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_url, upgrade_url, nav, logo, free_version, pro_version }) => {
     const [data, setData] = useState(null);
@@ -24,26 +24,26 @@ const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_
 
     useEffect(load, [load]);
 
-    const hub = nav ? nav.find((item) => item.key === 'scheduling-hub') : null;
+    const hub = nav ? nav.find((item) => item.key === 'layout_scheduling_hub') : null;
     const hubUrl = hub ? hub.url : '';
 
     return (
-        <div className="wpsp-d-shell">
-            <Sidebar nav={nav} logo={logo} freeVersion={free_version} proVersion={pro_version} />
-            <div className="wpsp-d-main">
-                <Header settingsUrl={settings_url} />
-                {error && (
-                    <div className="wpsp-d-error" role="alert">
-                        <span>{error}</span>
-                        <button type="button" className="wpsp-d-btn" onClick={load}>{__('Try again', 'wp-scheduled-posts')}</button>
-                    </div>
-                )}
-                {!is_pro && <ProPromo upgradeUrl={upgrade_url} />}
-                <Kpi data={data} loading={loading && !data} isPro={is_pro} />
-                <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} restPath={rest_path} isPro={is_pro} hubUrl={hubUrl} />
-            </div>
-            <Footer />
-        </div>
+        <Shell nav={nav} current="dashboard" logo={logo} freeVersion={free_version} proVersion={pro_version} isPro={is_pro} upgradeUrl={upgrade_url} proCard={false}>
+            <PageHeader
+                title={__('Dashboard', 'wp-scheduled-posts')}
+                sub={__('A snapshot of your scheduled content and account status.', 'wp-scheduled-posts')}
+                actions={<a className="wpsp-d-btn" href={settings_url}><SettingsIcon /> {__('Open Settings', 'wp-scheduled-posts')}</a>}
+            />
+            {error && (
+                <div className="wpsp-d-error" role="alert">
+                    <span>{error}</span>
+                    <button type="button" className="wpsp-d-btn" onClick={load}>{__('Try again', 'wp-scheduled-posts')}</button>
+                </div>
+            )}
+            {!is_pro && <ProPromo upgradeUrl={upgrade_url} />}
+            <Kpi data={data} loading={loading && !data} isPro={is_pro} />
+            <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} restPath={rest_path} isPro={is_pro} hubUrl={hubUrl} />
+        </Shell>
     );
 };
 

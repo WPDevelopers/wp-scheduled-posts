@@ -99,7 +99,7 @@ class Menu
 
     public function load_dashboard_template()
     {
-        echo '<div id="wpsp-dashboard-page" class="wpsp-dash"></div>';
+        echo '<div id="wpsp-dashboard-page"></div>';
     }
 
 

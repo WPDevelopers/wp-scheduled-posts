@@ -1,5 +1,5 @@
 import { __, sprintf } from '@wordpress/i18n';
-import { CalendarIcon, CalendarCheckIcon, CheckIcon, ClockIcon, AlertIcon, RefreshIcon, BellOffIcon, LockIcon } from './icons';
+import { CalendarIcon, CalendarCheckIcon, CheckIcon, ClockIcon, AlertIcon, RefreshIcon, BellOffIcon, LockIcon } from '../Shell/icons';
 import { relative } from './helpers';
 
 const Cell = ({ icon, tone, value, label, chip, chipTone, chipTitle, locked, loading }) => (

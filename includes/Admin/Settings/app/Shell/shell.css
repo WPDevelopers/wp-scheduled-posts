@@ -1,0 +1,526 @@
+/* SchedulePress page frame (sidebar, header, footer bar), shared by the Dashboard, Settings and Calendar pages.
+   Layout and sizes follow Rasel bhai's design; colours are ours (Dashboard v13 tokens).
+   Everything is scoped to .wpsp-dash so nothing leaks into wp-admin. Breakpoints are container queries on the
+   plugin's own width, not the window, because the WP menu takes 160px (or 36px, or none). */
+.wpsp-dash {
+    --d-brand: #5b50f0;
+    --d-brand-hover: #4f44d8;
+    --d-brand-50: #f5f4ff;
+    --d-brand-100: #e5e2ff;
+    --d-ink: #141a24;
+    --d-ink-2: #232c3b;
+    --d-muted: #5b6779;
+    --d-muted-2: #627086;
+    --d-line: #eaeef4;
+    --d-line-2: #f1f3f8;
+    --d-bg-2: #f1f3f8;
+    --d-card: #fff;
+    --d-ctl: #7d889b;
+    --d-danger: #b91c1c;
+    --d-danger-dark: #991b1b;
+    --d-danger-soft: #fdecec;
+    --d-danger-border: #f5b5b5;
+    --d-shadow: 0 1px 2px rgba(20, 26, 36, 0.07);
+    --d-shadow-md: 0 4px 14px rgba(20, 26, 36, 0.08), 0 1px 3px rgba(20, 26, 36, 0.05);
+    --d-bar: 32px; /* WP admin bar */
+    --d-foot: 45px; /* our footer bar */
+    --d-canvas: #f7f8fb;
+
+    container-type: inline-size;
+    container-name: wpsp-dash;
+    margin: 0;
+    background: var(--d-canvas);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--d-ink-2);
+    -webkit-font-smoothing: antialiased;
+}
+
+.wpsp-dash *,
+.wpsp-dash *::before,
+.wpsp-dash *::after {
+    box-sizing: border-box;
+}
+
+.wpsp-dash a,
+.wpsp-dash button {
+    font-family: inherit;
+}
+
+.wpsp-dash :focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* Our footer replaces WP's "Thank you for creating with WordPress" line (this file loads only on SchedulePress pages). */
+#wpfooter {
+    display: none;
+}
+
+#wpbody-content {
+    padding-bottom: 0;
+}
+
+/* flush with the WP menu, as in Rasel bhai's design (two ids: beats WP's `.auto-fold #wpcontent`) */
+#wpwrap #wpcontent {
+    padding-inline-start: 0;
+}
+
+@media (max-width: 782px) {
+    .wpsp-dash {
+        --d-bar: 46px;
+    }
+}
+
+/* ---- shell: sidebar + main, footer bar under both ---- */
+.wpsp-dash .wpsp-d-shell {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    align-items: start;
+    min-height: calc(100vh - var(--d-bar));
+}
+
+.wpsp-dash .wpsp-d-main {
+    container-type: inline-size;
+    container-name: wpsp-main;
+    min-width: 0;
+    padding-block: 20px 24px;
+    padding-inline: 24px 20px;
+}
+
+.wpsp-dash .wpsp-d-side {
+    position: sticky;
+    top: var(--d-bar);
+    align-self: stretch;
+    max-height: calc(100vh - var(--d-bar) - var(--d-foot));
+    overflow-y: auto;
+    padding: 20px 12px 14px;
+    border-inline-end: 1px solid var(--d-line);
+    background: var(--d-card);
+    display: flex;
+    flex-direction: column;
+}
+
+.wpsp-dash .wpsp-d-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 14px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--d-line-2);
+}
+
+.wpsp-dash .wpsp-d-logo {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
+.wpsp-dash .wpsp-d-brand-info {
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.wpsp-dash .wpsp-d-brand-info strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-d-brand-info span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--d-muted);
+}
+
+.wpsp-dash .wpsp-d-brand-info span b {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-d-nav-title {
+    padding: 6px 12px;
+    color: var(--d-muted-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-d-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wpsp-dash .wpsp-d-nav li {
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-d-nav a {
+    display: flex;
+    margin: 0;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    color: var(--d-ink-2);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-d-nav a:hover {
+    background: var(--d-bg-2);
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-d-nav a.is-current {
+    background: var(--d-brand-50);
+    box-shadow: inset 0 0 0 1px var(--d-brand-100);
+    color: var(--d-brand);
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-d-nav-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+}
+
+/* ---- sidebar Pro card (Free, pages other than the Dashboard) ---- */
+.wpsp-dash .wpsp-d-procard {
+    display: block;
+    margin: 16px 4px 4px;
+    margin-top: auto;
+    padding: 14px 13px 12px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 11px;
+    background: linear-gradient(160deg, #f5f4ff 0%, #ebe8ff 100%);
+    box-shadow: 0 2px 8px rgba(91, 80, 240, 0.08);
+    color: var(--d-ink);
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-d-procard:hover {
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-d-procard-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.wpsp-dash .wpsp-d-procard-ic {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #6c62ff, #5b50f0);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-d-procard-ic svg {
+    width: 14px;
+    height: 14px;
+}
+
+.wpsp-dash .wpsp-d-procard-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.wpsp-dash .wpsp-d-procard ul {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.wpsp-dash .wpsp-d-procard li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: var(--d-brand-hover);
+    font-size: 10.5px;
+    line-height: 1.35;
+}
+
+.wpsp-dash .wpsp-d-procard li::before {
+    content: "";
+    flex: none;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-d-procard-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 0;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #5b50f0, #4f44d8);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-d-procard-btn svg {
+    width: 11px;
+    height: 11px;
+}
+
+[dir='rtl'] .wpsp-dash .wpsp-d-procard-btn svg {
+    transform: scaleX(-1);
+}
+
+/* ---- header ---- */
+.wpsp-dash .wpsp-d-topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.wpsp-dash .wpsp-d-crumbs {
+    color: var(--d-muted);
+    font-size: 12.5px;
+    margin-bottom: 4px;
+}
+
+.wpsp-dash .wpsp-d-crumbs a {
+    color: var(--d-brand-hover);
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-d-crumbs a:hover {
+    text-decoration: underline;
+}
+
+.wpsp-dash .wpsp-d-crumbs b {
+    color: var(--d-ink-2);
+    font-weight: 600;
+}
+
+.wpsp-dash h1.wpsp-d-title {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-d-sub {
+    margin: 4px 0 0;
+    color: var(--d-muted);
+    font-size: 13.5px;
+}
+
+.wpsp-dash .wpsp-d-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ---- buttons ---- */
+.wpsp-dash .wpsp-d-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--d-ctl);
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.wpsp-dash .wpsp-d-btn:hover {
+    background: #fafbfd;
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-d-btn.is-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.wpsp-dash .wpsp-d-btn svg {
+    flex: none;
+}
+
+.wpsp-dash .wpsp-d-btn.is-small svg {
+    width: 14px;
+    height: 14px;
+}
+
+.wpsp-dash .wpsp-d-btn.is-primary {
+    background: var(--d-brand);
+    border-color: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-d-btn.is-primary:hover {
+    background: var(--d-brand-hover);
+    border-color: var(--d-brand-hover);
+    color: #fff;
+}
+
+
+/* ---- footer bar (Rasel bhai's): sticks to the bottom of the window ---- */
+.wpsp-dash .wpsp-d-foot {
+    grid-column: 1 / -1;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    min-height: var(--d-foot);
+    padding-block: 8px;
+    padding-inline: 0 20px;
+    border-top: 1px solid var(--d-line);
+    background: var(--d-card);
+    box-shadow: 0 -2px 14px rgba(15, 23, 42, 0.04);
+}
+
+.wpsp-dash .wpsp-d-foot-copy {
+    padding-inline-start: 22px;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-d-foot-copy b {
+    color: var(--d-ink-2);
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-d-foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 18px;
+}
+
+.wpsp-dash .wpsp-d-foot-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-d-foot-links a:hover {
+    color: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-d-foot-links a + a::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -10px;
+    top: 50%;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--d-muted-2);
+    transform: translateY(-50%);
+}
+
+
+/* ---- plugin area too narrow for a sidebar: it becomes a scrolling strip above the page ---- */
+@container wpsp-dash (max-width: 900px) {
+    .wpsp-dash .wpsp-d-shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .wpsp-dash .wpsp-d-shell {
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .wpsp-dash .wpsp-d-side {
+        position: static;
+        max-height: none;
+        padding: 6px;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--d-line);
+    }
+
+    .wpsp-dash .wpsp-d-main {
+        padding: 16px;
+    }
+
+    .wpsp-dash .wpsp-d-foot {
+        position: static;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+        padding: 10px 16px;
+    }
+
+    .wpsp-dash .wpsp-d-foot-copy {
+        padding-inline-start: 0;
+    }
+
+    .wpsp-dash .wpsp-d-foot-links {
+        justify-content: flex-start;
+    }
+
+    .wpsp-dash .wpsp-d-brand,
+    .wpsp-dash .wpsp-d-nav-title,
+    .wpsp-dash .wpsp-d-procard {
+        display: none;
+    }
+
+    .wpsp-dash .wpsp-d-nav {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+}
+
+@container wpsp-main (max-width: 560px) {
+    .wpsp-dash .wpsp-d-topbar {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .wpsp-dash .wpsp-d-actions {
+        justify-content: flex-end;
+    }
+}
