@@ -16,9 +16,9 @@ use WPSP\Helper;
 class Dashboard {
 
     /**
-     * Rows in each list.
+     * Rows in each list (kept short so the page fits one screen).
      */
-    const LIST_LIMIT = 10;
+    const LIST_LIMIT = 5;
 
     /**
      * Singleton instance.
@@ -44,6 +44,23 @@ class Dashboard {
             'callback'            => [ $this, 'get_data' ],
             'permission_callback' => [ $this, 'permission_check' ],
         ] );
+        register_rest_route( WPSP_PLUGIN_SLUG . '/v1', '/dashboard/posts', [
+            'methods'             => \WP_REST_Server::READABLE,
+            'callback'            => [ $this, 'get_posts' ],
+            'permission_callback' => [ $this, 'permission_check' ],
+            'args'                => [
+                'list' => [
+                    'type'     => 'string',
+                    'enum'     => [ 'upcoming', 'missed' ],
+                    'required' => true,
+                ],
+                'type' => [
+                    'type'              => 'string',
+                    'sanitize_callback' => 'sanitize_key',
+                    'default'           => '',
+                ],
+            ],
+        ] );
     }
 
     /**
@@ -66,27 +83,22 @@ class Dashboard {
      * @return array
      */
     public function get_data() {
-        $types = Helper::get_all_allowed_post_type();
-        $types = is_array( $types ) ? array_values( $types ) : [];
+        $types = $this->types();
 
-        $now         = new \DateTimeImmutable( 'now', wp_timezone() );
-        $late_before = gmdate( 'Y-m-d H:i:s', time() - CronHealth::LATE_AFTER );
-        $day_end_gmt = get_gmt_from_date( $now->modify( 'tomorrow' )->format( 'Y-m-d H:i:s' ) );
+        $now        = new \DateTimeImmutable( 'now', wp_timezone() );
+        $day_end    = get_gmt_from_date( $now->modify( 'tomorrow' )->format( 'Y-m-d H:i:s' ) );
+        $upcoming   = $this->list_query( $types, 'upcoming' );
+        $missed     = $this->list_query( $types, 'missed' );
+        $today      = $this->query( $types, 'future', [
+            'date_query' => [ [ 'column' => 'post_date_gmt', 'after' => $this->late_before(), 'before' => $day_end, 'inclusive' => true ] ],
+        ], 1 );
 
-        // A future post more than LATE_AFTER past its time is "missed"; the rest are "upcoming".
-        $upcoming = $this->query( $types, 'future', [
-            'date_query' => [ [ 'column' => 'post_date_gmt', 'after' => $late_before, 'inclusive' => true ] ],
-        ], self::LIST_LIMIT );
-        $missed   = $this->query( $types, 'future', [
-            'date_query' => [ [ 'column' => 'post_date_gmt', 'before' => $late_before ] ],
-        ], self::LIST_LIMIT );
-        $today    = $this->query( $types, 'future', [
-            'date_query' => [ [ 'column' => 'post_date_gmt', 'after' => $late_before, 'before' => $day_end_gmt, 'inclusive' => true ] ],
-        ], 1 );
-        $month    = $this->query( $types, 'publish', [
-            'date_query' => [ [ 'year' => (int) $now->format( 'Y' ), 'month' => (int) $now->format( 'n' ) ] ],
-            'order'      => 'DESC',
-        ], 1 );
+        // This month so far, and the same number of days last month (for the trend chip).
+        $month_start = $now->modify( 'first day of this month' )->setTime( 0, 0 );
+        $prev_start  = $month_start->modify( '-1 month' );
+        $prev_end    = min( $prev_start->add( $month_start->diff( $now ) ), $month_start );
+        $month       = $this->published_between( $types, $month_start, $now );
+        $prev_month  = $this->published_between( $types, $prev_start, $prev_end );
 
         $pro = defined( 'WPSP_PRO_VERSION' );
 
@@ -96,17 +108,115 @@ class Dashboard {
             'timezone'     => wp_timezone_string(),
             'is_pro'       => $pro,
             'kpi'          => [
-                'scheduled'           => (int) $upcoming->found_posts,
-                'published_this_month' => (int) $month->found_posts,
-                'going_live_today'    => (int) $today->found_posts,
-                'missed'              => (int) $missed->found_posts,
+                'scheduled'            => (int) $upcoming->found_posts,
+                'published_this_month' => $month,
+                'published_last_month' => $prev_month, // same days of last month
+                'going_live_today'     => (int) $today->found_posts,
+                'missed'               => (int) $missed->found_posts,
             ],
             // null in Free: the page shows these cells as Pro-locked.
             'pro_kpi'      => $pro ? apply_filters( 'wpsp_dashboard_pro_kpi', [], $types ) : null,
             'upcoming'     => $this->map_posts( $upcoming->posts ),
             'missed'       => $this->map_posts( $missed->posts ),
+            'types'        => $this->type_counts( $types ),
             'health'       => CronHealth::get_status(),
         ];
+    }
+
+    /**
+     * One list filtered by post type (the pills above the table).
+     *
+     * @param \WP_REST_Request $request
+     * @return array|\WP_Error
+     */
+    public function get_posts( $request ) {
+        $types = $this->types();
+        $type  = $request->get_param( 'type' );
+        if ( '' !== $type ) {
+            if ( ! in_array( $type, $types, true ) ) {
+                return new \WP_Error( 'rest_invalid_param', __( 'Unknown post type.', 'wp-scheduled-posts' ), [ 'status' => 400 ] );
+            }
+            $types = [ $type ];
+        }
+        $query = $this->list_query( $types, $request->get_param( 'list' ) );
+        return [
+            'rows'  => $this->map_posts( $query->posts ),
+            'total' => (int) $query->found_posts,
+        ];
+    }
+
+    /**
+     * @return string[] Post types the plugin manages.
+     */
+    private function types() {
+        $types = Helper::get_all_allowed_post_type();
+        return is_array( $types ) ? array_values( $types ) : [];
+    }
+
+    /**
+     * A future post more than LATE_AFTER past its time is "missed"; the rest are "upcoming".
+     *
+     * @return string GMT date.
+     */
+    private function late_before() {
+        return gmdate( 'Y-m-d H:i:s', time() - CronHealth::LATE_AFTER );
+    }
+
+    /**
+     * @param array  $types
+     * @param string $list upcoming|missed
+     * @param int    $limit
+     * @return \WP_Query
+     */
+    private function list_query( array $types, $list, $limit = self::LIST_LIMIT ) {
+        $edge = 'missed' === $list
+            ? [ 'column' => 'post_date_gmt', 'before' => $this->late_before() ]
+            : [ 'column' => 'post_date_gmt', 'after' => $this->late_before(), 'inclusive' => true ];
+        return $this->query( $types, 'future', [ 'date_query' => [ $edge ] ], $limit );
+    }
+
+    /**
+     * @param array              $types
+     * @param \DateTimeImmutable $from Site time.
+     * @param \DateTimeImmutable $to   Site time.
+     * @return int
+     */
+    private function published_between( array $types, $from, $to ) {
+        if ( $to <= $from ) {
+            return 0;
+        }
+        $query = $this->query( $types, 'publish', [
+            'date_query' => [ [ 'after' => $from->format( 'Y-m-d H:i:s' ), 'before' => $to->format( 'Y-m-d H:i:s' ), 'inclusive' => true ] ],
+            'fields'     => 'ids',
+        ], 1 );
+        return (int) $query->found_posts;
+    }
+
+    /**
+     * Rows per post type in each list; only types that have rows.
+     *
+     * @param array $types
+     * @return array[] [ [ 'type', 'label', 'upcoming', 'missed' ], ... ]
+     */
+    private function type_counts( array $types ) {
+        $out = [];
+        foreach ( $types as $type ) {
+            $object = get_post_type_object( $type );
+            if ( ! $object ) {
+                continue;
+            }
+            $upcoming = (int) $this->list_query( [ $type ], 'upcoming', 1 )->found_posts;
+            $missed   = (int) $this->list_query( [ $type ], 'missed', 1 )->found_posts;
+            if ( $upcoming || $missed ) {
+                $out[] = [
+                    'type'     => $type,
+                    'label'    => $object->labels->name,
+                    'upcoming' => $upcoming,
+                    'missed'   => $missed,
+                ];
+            }
+        }
+        return $out;
     }
 
     /**
