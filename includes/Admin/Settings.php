@@ -668,8 +668,8 @@ class Settings
                             'name' => 'social_profile_wrapper',
                             'type' => 'section',
                             'label' => __('Social Profile', 'wp-scheduled-posts'),
+                            'classes' => 'wpsp-social-grid',
                             'priority' => 5,
-                            'showSubmit' => true,
                             'fields' => [
                                 'facebook_profile_list' => [
                                     'id' => 'facebook_profile_list',

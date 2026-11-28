@@ -1,0 +1,928 @@
+/* Social Profile page in the new design: toolbar, a grid of compact network cards, and a drawer per network.
+   The old tab styles (_content.scss, _socialProfile.scss) skip this tab, so these start from quickbuilder's own CSS. */
+
+/* ---- toolbar ---- */
+.wpsp-dash .wpsp-sp-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+    align-items: center;
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-sp-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-sp-search svg {
+    position: absolute;
+    left: 13px;
+    color: var(--d-ctl);
+    pointer-events: none;
+}
+
+.wpsp-dash .wpsp-sp-search input[type="search"] {
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 9px 12px 9px 38px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+    box-shadow: none;
+    color: var(--d-ink);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-sp-search input[type="search"]:focus {
+    border-color: var(--d-brand);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-sp-search.is-small input[type="search"] {
+    padding: 7px 10px 7px 32px;
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-sp-search.is-small svg {
+    left: 11px;
+    width: 13px;
+    height: 13px;
+}
+
+.wpsp-dash .wpsp-sp-pills,
+.wpsp-dash .wpsp-sp-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-sp-pills button,
+.wpsp-dash .wpsp-sp-seg button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 7px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--d-muted);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-pills button:hover,
+.wpsp-dash .wpsp-sp-seg button:hover {
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-pills button.is-active,
+.wpsp-dash .wpsp-sp-seg button.is-active {
+    background: var(--d-card);
+    color: var(--d-brand);
+    box-shadow: 0 1px 3px rgba(20, 26, 36, 0.1);
+}
+
+.wpsp-dash .wpsp-sp-pill-n {
+    padding: 0 6px;
+    border-radius: 5px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.wpsp-dash .wpsp-sp-pills button.is-active .wpsp-sp-pill-n {
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-total {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 10px;
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-sp-none {
+    margin: 0 0 16px;
+    padding: 36px 20px;
+    border: 1px dashed var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    text-align: center;
+}
+
+.wpsp-dash .wpsp-sp-none h3,
+.wpsp-dash .wpsp-sp-empty h3 {
+    margin: 0 0 4px;
+    color: var(--d-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-sp-none p,
+.wpsp-dash .wpsp-sp-empty p {
+    margin: 0;
+    font-size: 12.5px;
+}
+
+/* ---- grid: the section is only a grid now ---- */
+.wpsp-dash .wprf-control-section.wpsp-social-grid {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-social-grid > .wprf-section-title {
+    display: none;
+}
+
+.wpsp-dash .wpsp-social-grid > .wprf-section-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-social-grid .wprf-control-wrapper {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.wpsp-dash .wpsp-social-grid .wprf-control-wrapper > .wprf-control-label {
+    display: none;
+}
+
+.wpsp-dash .wpsp-social-grid .wprf-control-wrapper:has(.wpsp-sp-card[hidden]) {
+    display: none;
+}
+
+.wpsp-dash .wpsp-social-grid :is(.wprf-control-field, .wprf-control.wprf-social-profile) {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- card ---- */
+.wpsp-dash .wpsp-sp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 100%;
+    overflow: hidden;
+    padding: 16px 16px 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wpsp-dash .wpsp-sp-card[hidden] {
+    display: none;
+}
+
+.wpsp-dash .wpsp-sp-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 3px;
+    background: var(--d-line-2);
+}
+
+.wpsp-dash .wpsp-sp-card.is-connected::before {
+    background: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-card:hover {
+    border-color: var(--d-brand-100);
+    box-shadow: var(--d-shadow-md);
+}
+
+.wpsp-dash .wpsp-sp-card:is(.is-disabled, .is-locked) {
+    background: #fbfcfd;
+}
+
+.wpsp-dash .wpsp-sp-card:is(.is-disabled, .is-locked) .wpsp-sp-logo img {
+    filter: grayscale(0.6);
+    opacity: 0.7;
+}
+
+.wpsp-dash .wpsp-sp-master {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-sp-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 46px;
+}
+
+.wpsp-dash .wpsp-sp-logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--d-line);
+    border-radius: 11px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-sp-logo img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.wpsp-dash .wpsp-sp-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-sp-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    color: var(--d-ink);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wpsp-dash .wpsp-sp-pro {
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-sp-desc {
+    overflow: hidden;
+    margin-top: 1px;
+    color: var(--d-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wpsp-dash .wpsp-sp-state {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 84px;
+    padding: 11px 13px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-sp-card.is-connected .wpsp-sp-state {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+}
+
+.wpsp-dash .wpsp-sp-state-h {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--d-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-sp-card.is-connected .wpsp-sp-state-h {
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--d-ctl);
+}
+
+.wpsp-dash .wpsp-sp-card.is-connected .wpsp-sp-dot {
+    background: var(--d-brand);
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-sp-count {
+    margin-left: auto;
+    padding: 1px 7px;
+    border: 1px solid var(--d-line);
+    border-radius: 999px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+}
+
+.wpsp-dash .wpsp-sp-card.is-connected .wpsp-sp-count {
+    border-color: var(--d-brand);
+    background: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-sp-stack {
+    display: flex;
+    align-items: center;
+    min-height: 24px;
+}
+
+.wpsp-dash .wpsp-sp-av {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: -7px;
+    border: 2px solid var(--d-card);
+    border-radius: 50%;
+    background: var(--d-brand-100);
+    object-fit: cover;
+    color: var(--d-ink-2);
+    font-size: 9.5px;
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-sp-av:first-child {
+    margin-left: 0;
+}
+
+.wpsp-dash .wpsp-sp-av.is-more {
+    background: var(--d-line-2);
+}
+
+.wpsp-dash .wpsp-sp-stack-lbl {
+    margin-left: 9px;
+    color: var(--d-muted);
+    font-size: 12px;
+}
+
+.wpsp-dash .wpsp-sp-state-msg {
+    margin: 0;
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+.wpsp-dash .wpsp-sp-card:is(.is-disabled, .is-locked) .wpsp-sp-state-msg {
+    color: var(--d-muted);
+}
+
+/* ---- buttons ---- */
+.wpsp-dash .wpsp-sp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.wpsp-dash .wpsp-sp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wpsp-dash .wpsp-sp-btn:hover:not(:disabled) {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wpsp-dash .wpsp-sp-btn.is-primary {
+    border-color: var(--d-brand);
+    background: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-sp-btn.is-primary:hover:not(:disabled) {
+    border-color: var(--d-brand-hover);
+    background: var(--d-brand-hover);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-sp-btn.is-wide {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.wpsp-dash .wpsp-sp-btn:focus-visible,
+.wpsp-dash .wpsp-sp-pills button:focus-visible,
+.wpsp-dash .wpsp-sp-seg button:focus-visible,
+.wpsp-dash .wpsp-sp-close:focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* ---- the card's on/off switch ---- */
+.wpsp-dash .wpsp-sp-toggle {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.wpsp-dash .wpsp-sp-toggle input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-toggle-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #d5dbe5;
+    transition: background 0.2s;
+}
+
+.wpsp-dash .wpsp-sp-toggle-slider::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(20, 26, 36, 0.2);
+    transition: transform 0.2s;
+}
+
+.wpsp-dash .wpsp-sp-toggle input:checked + .wpsp-sp-toggle-slider {
+    background: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-toggle input:checked + .wpsp-sp-toggle-slider::before {
+    transform: translateX(16px);
+}
+
+.wpsp-dash .wpsp-sp-toggle input:focus-visible + .wpsp-sp-toggle-slider {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* ---- drawer (a portal into .wpsp-dash, under the admin bar, above the WP menu) ---- */
+.wpsp-dash .wpsp-sp-backdrop {
+    position: fixed;
+    inset: var(--d-bar) 0 0 0;
+    z-index: 99990;
+    background: rgba(20, 26, 36, 0.45);
+}
+
+.wpsp-dash .wpsp-sp-drawer {
+    position: fixed;
+    top: var(--d-bar);
+    right: 0;
+    bottom: 0;
+    z-index: 99991;
+    display: flex;
+    flex-direction: column;
+    width: min(520px, 100%);
+    background: var(--d-card);
+    box-shadow: -8px 0 30px rgba(20, 26, 36, 0.15);
+    animation: wpsp-sp-in 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes wpsp-sp-in {
+    from {
+        transform: translateX(40px);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wpsp-dash .wpsp-sp-drawer {
+        animation: none;
+    }
+}
+
+.wpsp-dash .wpsp-sp-drawer-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--d-line-2);
+    background: linear-gradient(180deg, var(--d-bg-2) 0%, var(--d-card) 100%);
+}
+
+.wpsp-dash .wpsp-sp-drawer-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-sp-drawer-title h2 {
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.wpsp-dash .wpsp-sp-drawer-title p {
+    margin: 2px 0 0;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-sp-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--d-muted);
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-close:hover {
+    background: var(--d-line-2);
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-sp-drawer-tools {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--d-line-2);
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-sp-drawer-tools .wpsp-sp-seg {
+    align-self: flex-start;
+    background: var(--d-card);
+    border: 1px solid var(--d-line);
+}
+
+.wpsp-dash .wpsp-sp-drawer-tools .wpsp-sp-seg button.is-active {
+    background: var(--d-brand-50);
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-sp-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpsp-dash .wpsp-sp-row .wpsp-sp-search {
+    flex: 1;
+}
+
+.wpsp-dash .wpsp-sp-seg.is-small button {
+    padding: 5px 10px;
+    font-size: 11.5px;
+}
+
+.wpsp-dash .wpsp-sp-drawer-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    padding: 16px 20px 20px;
+}
+
+.wpsp-dash .wpsp-sp-empty {
+    padding: 36px 16px;
+    border: 1px dashed var(--d-line);
+    border-radius: 12px;
+    color: var(--d-muted);
+    text-align: center;
+}
+
+.wpsp-dash .wpsp-sp-drawer-foot {
+    flex: none;
+    padding: 12px 20px;
+    border-top: 1px solid var(--d-line-2);
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.wpsp-dash .wpsp-sp-drawer-foot a {
+    color: var(--d-brand);
+}
+
+/* ---- a profile in the drawer (markup from utils/SelectedProfile) ---- */
+.wpsp-dash .wpsp-sp-profile {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 12px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-sp-profile.is-active::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-sp-profile.is-paused {
+    background: #fbfcfd;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 13px 14px;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-image img {
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.wpsp-dash .wpsp-sp-profile.is-paused .profile-image img {
+    filter: grayscale(0.5);
+    opacity: 0.75;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-data {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "name meta"
+        "by by"
+        "action action";
+    column-gap: 10px;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-data h4 {
+    grid-area: name;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-data > span {
+    grid-area: by;
+    color: var(--d-muted);
+    font-size: 12px;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-meta {
+    display: flex;
+    grid-area: meta;
+    align-items: center;
+    gap: 6px;
+}
+
+.wpsp-dash .wpsp-sp-profile .profile-meta .badge {
+    padding: 1px 6px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 4px;
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-sp-profile .reconnect-profile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--d-danger-border);
+    border-radius: 6px;
+    background: var(--d-danger-soft);
+    color: var(--d-danger);
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-profile .reconnect-profile .connection-tooltip {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 6px);
+    display: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--d-ink);
+    color: #fff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-sp-profile .reconnect-profile:is(:hover, :focus-visible) .connection-tooltip {
+    display: block;
+}
+
+.wpsp-dash .wpsp-sp-profile .action {
+    display: flex;
+    grid-area: action;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.wpsp-dash .wpsp-sp-profile .action .status {
+    margin-right: auto;
+}
+
+/* sizes follow the global `.status .wprf-switcher-*` rules (_common.scss), which use !important */
+.wpsp-dash .wpsp-sp-profile .switcher {
+    position: relative;
+    width: 40px;
+    height: 20px;
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-checkbox {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-label {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 999px;
+    background: #d5dbe5 !important; /* SelectedProfile sets a green background inline */
+    transition: background 0.2s;
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-checkbox:checked + .wprf-switcher-label {
+    background: var(--d-brand) !important;
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-button {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(20, 26, 36, 0.2);
+    transition: transform 0.2s;
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-checkbox:checked + .wprf-switcher-label .wprf-switcher-button {
+    left: 2px;
+    transform: translateX(20px);
+}
+
+.wpsp-dash .wpsp-sp-profile .wprf-switcher-checkbox:focus-visible + .wprf-switcher-label {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+.wpsp-dash .wpsp-sp-profile :is(.edit-profile, .remove-profile) button {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid var(--d-line);
+    border-radius: 7px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-sp-profile .remove-profile button {
+    color: var(--d-danger);
+}
+
+.wpsp-dash .wpsp-sp-profile .remove-profile button:hover {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+}
+
+.wpsp-dash .wpsp-sp-profile .edit-profile button:hover {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+/* confirm boxes and connect modals open over the drawer */
+body .swal2-container {
+    z-index: 100000;
+}
+
+/* ---- narrow ---- */
+@container wpsp-dash (max-width: 900px) {
+    .wpsp-dash .wpsp-sp-toolbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .wpsp-dash .wpsp-sp-pills {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        overflow-x: auto;
+    }
+}

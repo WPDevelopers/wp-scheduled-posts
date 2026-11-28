@@ -451,7 +451,7 @@
             }
           }
           // Tabs already in the new design (Settings/tabs.css) are left out; add each one as it is redone.
-          .wprf-tab-content:not(#layout_general):not(#layout_email_notify) {
+          .wprf-tab-content:not(#layout_general):not(#layout_email_notify):not(#layout_social_profile) {
             .wprf-control-section {
               border: none !important;
               border-radius: 6px;

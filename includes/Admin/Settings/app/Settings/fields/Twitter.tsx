@@ -9,9 +9,7 @@ import { SweetAlertDeleteMsg } from '../ToasterMsg';
 import { socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
-import MainProfile from './utils/MainProfile';
-import SelectedProfile from './utils/SelectedProfile';
-import ViewMore from './utils/ViewMore';
+import PlatformCard from './Social/PlatformCard';
 
 const Twitter = (props) => {
   const propsValue = props?.value || [];
@@ -187,49 +185,15 @@ const Twitter = (props) => {
         `wprf-${props.name}-social-profile`,
         props?.classes
       )}>
-      <div className="social-profile-card">
-        <div className="main-profile">
-          <MainProfile
-            props={props}
-            handleProfileStatusChange={handleProfileStatusChange}
-            profileStatus={profileStatus}
-            openApiCredentialsModal={openApiCredentialsModal}
-          />
-        </div>
-        <div className="selected-profile">
-          {(!selectedProfile || selectedProfile.length == 0) && (
-            <img
-              className="empty-image"
-              /* @ts-ignore */
-              src={`${wpspSettingsGlobal?.image_path}EmptyCard.svg`}
-              alt="mainLogo"
-            />
-          )}
-          <div className="selected-twitter-scrollbar">
-            {selectedProfileData.map((item, index) => (
-              <div
-                className="selected-twitter-wrapper"
-                key={index}>
-                <SelectedProfile
-                  allProfiles={selectedProfileData}
-                  key={index}
-                  platform={'twitter'}
-                  item={item}
-                  handleSelectedProfileStatusChange={
-                    handleSelectedProfileStatusChange
-                  }
-                  handleDeleteSelectedProfile={handleDeleteSelectedProfile}
-                  handleEditSelectedProfile={''}
-                  profileStatus={profileStatus}
-                />
-              </div>
-            ))}
-          </div>
-          { ( !selectedProfileViewMore && selectedProfile && selectedProfile.length >= 3) && (
-            <ViewMore setSelectedProfileViewMore={setSelectedProfileViewMore} />
-          )}
-        </div>
-      </div>
+      <PlatformCard
+        field={props}
+        platform="twitter"
+        enabled={profileStatus}
+        onToggle={handleProfileStatusChange}
+        profiles={selectedProfile}
+        onConnect={openApiCredentialsModal}
+        profileHandlers={{ handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile: '' }}
+      />
       {/* API Credentials Modal  */}
       <Modal
         isOpen={apiCredentialsModal}

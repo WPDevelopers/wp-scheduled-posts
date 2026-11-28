@@ -8,9 +8,7 @@ import { SweetAlertDeleteMsg, SweetAlertToaster } from '../ToasterMsg';
 import { fetchDataFromAPI, socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
-import MainProfile from './utils/MainProfile';
-import SelectedProfile from './utils/SelectedProfile';
-import ViewMore from './utils/ViewMore';
+import PlatformCard from './Social/PlatformCard';
 
 const Medium = (props) => {
     const propsValue = props?.value || [];
@@ -266,49 +264,15 @@ const Medium = (props) => {
                 `wprf-${props.name}-social-profile`,
                 props?.classes
             )}>
-            <div className="social-profile-card">
-                <div className="main-profile">
-                <MainProfile
-                    props={props}
-                    handleProfileStatusChange={handleProfileStatusChange}
-                    profileStatus={profileStatus}
-                    openApiCredentialsModal={openApiCredentialsModal}
-                />
-                </div>
-                <div className="selected-profile">
-                    {(!selectedProfile || selectedProfile.length == 0) && (
-                        <img
-                        className="empty-image"
-                        /* @ts-ignore */
-                        src={`${wpspSettingsGlobal?.image_path}EmptyCard.svg`}
-                        alt="mainLogo"
-                        />
-                    )}
-                    <div className="selected-facebook-scrollbar">
-                        {selectedProfile &&
-                            selectedProfileData.map((item, index) => (
-                                <div
-                                className="selected-facebook-wrapper"
-                                key={index}>
-                                <SelectedProfile
-                                    allProfiles={selectedProfileData}
-                                    platform={'medium'}
-                                    item={item}
-                                    handleSelectedProfileStatusChange={
-                                        handleSelectedProfileStatusChange
-                                    }
-                                    handleDeleteSelectedProfile={handleDeleteSelectedProfile}
-                                    handleEditSelectedProfile={''}
-                                    profileStatus={profileStatus}
-                                />
-                                </div>
-                        ))}
-                    </div>
-                    { ( !selectedProfileViewMore && selectedProfile && selectedProfile.length >= 3) && (
-                        <ViewMore setSelectedProfileViewMore={setSelectedProfileViewMore} />
-                    ) }
-                </div>
-            </div>
+            <PlatformCard
+              field={props}
+              platform="medium"
+              enabled={profileStatus}
+              onToggle={handleProfileStatusChange}
+              profiles={selectedProfile}
+              onConnect={openApiCredentialsModal}
+              profileHandlers={{ handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile: '' }}
+            />
             {/* API Credentials Modal  */}
             <Modal
                 isOpen={apiCredentialsModal}

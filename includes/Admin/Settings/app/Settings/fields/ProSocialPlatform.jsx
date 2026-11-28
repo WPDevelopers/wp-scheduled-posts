@@ -2,6 +2,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import classNames from 'classnames';
 import React from 'react';
 import { SweetAlertProMsg, SweetAlertToaster } from '../ToasterMsg';
+import PlatformCard from './Social/PlatformCard';
 
 /**
  * The locked stand-in for a network sold with SchedulePress Pro.
@@ -51,53 +52,7 @@ const ProSocialPlatform = (props) => {
         `wprf-${props.name}-social-profile`,
         props?.classes
       )}>
-      <div
-        className="social-profile-card"
-        role="button"
-        tabIndex={0}
-        onClick={openUpgrade}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            openUpgrade(event);
-          }
-        }}>
-        {!proVersion && props?.badge && (
-          <img className="wpsppro-icon" src={props.badge} alt={__('Pro feature', 'wp-scheduled-posts')} />
-        )}
-
-        <div className="main-profile">
-          <div>
-            <div className="card-header">
-              <div className="heading">
-                <img width={'30px'} src={props?.logo} alt={props?.label} />
-                <h5>{props?.label}</h5>
-              </div>
-              <div className="status">
-                <div className="switcher">
-                  <input
-                    id={props?.id}
-                    type="checkbox"
-                    checked={false}
-                    readOnly
-                    className="wprf-switcher-checkbox"
-                  />
-                  <label className="wprf-switcher-label" htmlFor={props?.id}>
-                    <span className="wprf-switcher-button" />
-                  </label>
-                </div>
-              </div>
-            </div>
-            <div className="card-content">
-              <p dangerouslySetInnerHTML={{ __html: props?.desc }} />
-            </div>
-            <div className="card-footer">
-              <button type="button" onClick={openUpgrade}>
-                {__('Add New', 'wp-scheduled-posts')}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PlatformCard field={props} platform={props?.platform || String(props?.name || '').replace(/_profile_list$/, '')} locked onUpgrade={openUpgrade} lockedLabel={proVersion ? __('Update SchedulePress Pro', 'wp-scheduled-posts') : ''} />
     </div>
   );
 };

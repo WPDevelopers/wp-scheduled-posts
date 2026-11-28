@@ -4,6 +4,7 @@ import Shell from '../Shell/Shell';
 import PageHeader from '../Shell/PageHeader';
 import { ArrowLeftIcon, CheckIcon } from '../Shell/icons';
 import { pageInfo } from '../Shell/pages';
+import SocialToolbar from './fields/Social/SocialToolbar';
 import './settings-shell.css';
 import './tabs.css';
 
@@ -72,6 +73,7 @@ const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, pr
                 dashboardUrl={shell.dashboard_url}
                 actions={shell.dashboard_url ? <a className="wpsp-d-btn" href={shell.dashboard_url}><ArrowLeftIcon /> {__('Back to Dashboard', 'wp-scheduled-posts')}</a> : null}
             />
+            {active === 'layout_social_profile' && <SocialToolbar />}
             {children}
             <SaveStatus state={saveState} />
         </Shell>

@@ -24,7 +24,7 @@
 }
 
 /* A tab in the new design brings its own cards (tabs.css): no white box or padding around it. */
-.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active:is(#layout_general, #layout_email_notify)) {
+.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active:is(#layout_general, #layout_email_notify, #layout_social_profile)) {
     padding: 0;
     border: 0;
     background: transparent;
