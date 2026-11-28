@@ -2,14 +2,13 @@ import { __ } from '@wordpress/i18n';
 import classNames from 'classnames';
 import { useBuilderContext } from 'quickbuilder';
 import React, { useEffect, useState } from 'react';
-import Modal from 'react-modal';
 import Swal from 'sweetalert2';
 import { SweetAlertDeleteMsg, SweetAlertToaster } from '../ToasterMsg';
 import { fetchDataFromAPI, socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import PlatformCard from './Social/PlatformCard';
-import DashModal from './Social/DashModal';
+import DashModal, { ModalHead, ModalHero } from './Social/DashModal';
 
 const Threads = (props) => {
     const propsValue = props?.value || [];
@@ -291,24 +290,11 @@ const Threads = (props) => {
               />
             </DashModal>
             {/* @ts-ignore */}
-            <Modal
-                isOpen={showProfileInfo}
-                onRequestClose={showProfileInfo}
-                ariaHideApp={false}
-                shouldCloseOnOverlayClick={false}
-                className="modal_wrapper">
-                <div className="modalhead">
-                    <button
-                        className="close-button"
-                        onClick={() => setShowProfileInfo(false)}>
-                        <i className="wpsp-icon wpsp-close"></i>
-                    </button>
-                    <div className="platform-info">
-                        <img width={'30px'} src={`${props?.modal?.logo}`} alt={`${props?.label}`} />
-                        <h4>{props?.label}</h4>
-                    </div>
-                </div>
-                <div className={`wpsp-modal-social-platform wpsp-modal-social-${platform}`}>
+            <DashModal isOpen={showProfileInfo} onRequestClose={() => setShowProfileInfo(false)}>
+              <ModalHead title={__('Choose profiles', 'wp-scheduled-posts')} onClose={() => setShowProfileInfo(false)} />
+              <div className="wpsp-cm-body">
+              <ModalHero logo={props?.modal?.logo} title={props?.label} text={__('Pick the profiles SchedulePress shares your posts to.', 'wp-scheduled-posts')} />
+              <div className={`wpsp-modal-social-platform wpsp-modal-social-${platform}`}>
                 { profileInfo ? 
                     <ul>
                             <li key='1'>
@@ -349,7 +335,8 @@ const Threads = (props) => {
                     }}
                 >{ __( 'Save','wp-scheduled-posts' ) }</button>
                 </div>
-            </Modal>
+            </div>
+            </DashModal>
              {/* Profile Data Modal  */}
             {/* @ts-ignore */}
             <SocialModal

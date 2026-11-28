@@ -1,7 +1,8 @@
 import { __, sprintf } from "@wordpress/i18n";
 import React, { useEffect, useRef, useState } from "react";
 import { CopyToClipboard } from "react-copy-to-clipboard";
-import { ArrowRightIcon, CheckCircleIcon, CheckIcon, CloseIcon, CopyIcon, KeyIcon } from "../../../Shell/icons";
+import { ArrowRightIcon, CheckCircleIcon, CheckIcon, CopyIcon, KeyIcon } from "../../../Shell/icons";
+import { ModalHead, ModalHero } from "../Social/DashModal";
 import Toggle from "../Social/Toggle";
 
 // Networks that always connect with the user's own app keys.
@@ -199,21 +200,16 @@ const ApiCredentialsForm = ({ props, platform, requestHandler, appInfo = [], onC
 
   return (
     <>
-      <div className="wpsp-cm-head">
-        <h3 id="wpsp-cm-title">{ __('Connect profile', 'wp-scheduled-posts') }</h3>
-        <button ref={closeBtn} type="button" className="wpsp-cm-close" onClick={close} aria-label={__('Close', 'wp-scheduled-posts')}><CloseIcon /></button>
-      </div>
+      <ModalHead title={__('Connect profile', 'wp-scheduled-posts')} onClose={close} closeRef={closeBtn} />
       <div className={`wpsp-cm-body ${platform ? platform + '_wrapper' : ""}`}>
         { !isMultiAccountError ? (
           <>
-            <div className="wpsp-cm-hero">
-              <span className="wpsp-cm-logo"><img src={`${props?.modal?.logo}`} alt="" /></span>
-              <h2>{
-                /* translators: %s: social network name */
-                sprintf(__('Connect %s', 'wp-scheduled-posts'), label)
-              }</h2>
-              <p>{heroText}</p>
-            </div>
+            <ModalHero
+              logo={props?.modal?.logo}
+              /* translators: %s: social network name */
+              title={sprintf(__('Connect %s', 'wp-scheduled-posts'), label)}
+              text={heroText}
+            />
             {hasAutomatic && (
               <div className="wpsp-cm-tabs" role="tablist" aria-label={__('Connection method', 'wp-scheduled-posts')}>
                 <button type="button" role="tab" aria-selected={!isManual} className={!isManual ? 'is-active' : ''} onClick={() => setIsManual(false)}>

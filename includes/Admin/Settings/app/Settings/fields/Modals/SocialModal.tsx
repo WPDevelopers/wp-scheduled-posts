@@ -1,6 +1,6 @@
 import { __ } from "@wordpress/i18n";
 import React, { useEffect, useState } from 'react';
-import Modal from "react-modal";
+import DashModal, { ModalHead, ModalHero } from "../Social/DashModal";
 import { completeReconnect, generateTabURL, getPinterestBoardSection, getProfileData, allowsMultipleProfiles } from "../../helper/helper";
 import ProfileLimitNotice from "../utils/ProfileLimitNotice";
 import Facebook from "./Facebook";
@@ -339,37 +339,40 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
 
 
 
+  // Editing a Pinterest board's section reuses this window.
+  const isBoardEdit = type == 'pinterest' && !!singlePinterestBoard;
+
   return (
-    <Modal
-        isOpen={profileDataModal}
-        ariaHideApp={false}
-        shouldCloseOnOverlayClick={false}
-        className="modal_wrapper"
-        >
+    <DashModal isOpen={profileDataModal} onRequestClose={closeProfileDataModal}>
+        <ModalHead
+            title={isBoardEdit ? __('Edit board', 'wp-scheduled-posts') : __('Choose profiles', 'wp-scheduled-posts')}
+            onClose={closeProfileDataModal}
+        />
         {requestSending ? (
-            <div className="wpsp-modal-info">
-                {error
-                ? error
-                : __(
-                    "Generating Token & Fetching User Data",
-                    "wp-scheduled-posts"
-                    )}
+            <div className="wpsp-cm-body">
+                <div className="wpsp-cm-loading" role="status">
+                    <span className="wpsp-cm-spinner" aria-hidden="true" />
+                    {error
+                    ? error
+                    : __(
+                        "Generating Token & Fetching User Data",
+                        "wp-scheduled-posts"
+                        )}
+                </div>
             </div>
         ) : (
             <>
-                <div className="modalhead">
-                    <button className="close-button" onClick={closeProfileDataModal}><i className="wpsp-icon wpsp-close"></i></button>
-                    <div className="platform-info">
-                        <img width={'30px'} src={`${props?.modal?.logo}`} alt={`${props?.label}`} />
-                        <h4>{props?.label}</h4>
-                    </div>
-                </div>
-                <div className="modalbody">
+                <div className="wpsp-cm-body">
+                    <ModalHero
+                        logo={props?.modal?.logo}
+                        title={props?.label}
+                        text={isBoardEdit ? __('Pick the section this board pins to.', 'wp-scheduled-posts') : __('Pick the profiles SchedulePress shares your posts to.', 'wp-scheduled-posts')}
+                    />
                     {isErrorMessage && (
                         <ProfileLimitNotice />
                     )}
                     {error && (
-                        <p className="wpsp-modal-error">{error}</p>
+                        <p className="wpsp-cm-error" role="alert">{error}</p>
                     )}
                     {/* A failed connect has no accounts to list; the empty list would add a Save button and a "no boards" line. */}
                     {/* @ts-ignore */}
@@ -441,7 +444,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                 </div>
             </>
         )}
-    </Modal>
+    </DashModal>
   )
 }
 
