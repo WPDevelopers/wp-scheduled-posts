@@ -61,13 +61,14 @@ const SettingsShell = ({ tabs, active, setActiveTab, shell = {}, freeVersion, pr
     }, [ids.join()]);
 
     const current = tabs.find((t) => t.id === active);
-    const { title, sub } = pageInfo(active, current ? current.label : '');
+    const { title, sub, docs } = pageInfo(active, current ? current.label : '');
 
     return (
         <Shell nav={nav} current={active} onNavigate={onNavigate} logo={shell.logo} freeVersion={freeVersion} proVersion={proVersion} isPro={shell.is_pro} upgradeUrl={shell.upgrade_url}>
             <PageHeader
                 title={title}
                 sub={sub}
+                docs={docs}
                 dashboardUrl={shell.dashboard_url}
                 actions={shell.dashboard_url ? <a className="wpsp-d-btn" href={shell.dashboard_url}><ArrowLeftIcon /> {__('Back to Dashboard', 'wp-scheduled-posts')}</a> : null}
             />

@@ -343,6 +343,16 @@
     font-size: 13.5px;
 }
 
+.wpsp-dash .wpsp-d-sub a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-d-sub a:hover {
+    text-decoration: underline;
+}
+
 .wpsp-dash .wpsp-d-actions {
     display: flex;
     gap: 10px;
