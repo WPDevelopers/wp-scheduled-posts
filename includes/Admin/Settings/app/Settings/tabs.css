@@ -391,6 +391,93 @@
     padding: 0;
 }
 
+/* ---- rule lists (Email Notify): one rule per row; rules that email other people open a "Send to" box ---- */
+.wpsp-dash .wpsp-group.wpsp-rules > .wprf-section-fields {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.wpsp-dash .wpsp-rules .wpsp-rule {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-rules .wpsp-rule > .wprf-section-fields {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-rule > .wprf-section-fields > .wprf-control-wrapper {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients {
+    margin: 0 16px 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 10px;
+    background: var(--d-brand-50);
+}
+
+/* the rule is off: its three lists are not drawn, so the empty box goes too */
+.wpsp-dash .wpsp-rules .wpsp-recipients:not(:has(.wprf-control)) {
+    display: none;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients > .wprf-section-title {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients > .wprf-section-title h4 {
+    margin: 0;
+    padding: 0;
+    color: var(--d-brand-hover);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients > .wprf-section-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+/* each list: name + hint on the left, chips and the dropdown on the right */
+.wpsp-dash .wpsp-rules .wpsp-recipients .wprf-control-wrapper.wprf-checkbox-select {
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-areas:
+        "label chips"
+        "help control";
+    column-gap: 16px;
+    align-items: center;
+    padding: 12px 14px;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients .wprf-checkbox-select .selected-options {
+    margin: 0 0 8px;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients .wprf-checkbox-select .selected-options:not(:has(li)) {
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-rules .wpsp-recipients .wprf-control-wrapper.wprf-checkbox-select > :not(.wprf-control-label) {
+    margin-top: 0;
+}
+
 /* ---- group icons (Feather, from the design) ---- */
 .wpsp-dash #general_visibility {
     --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cline x1='9' y1='9' x2='15' y2='9'/%3E%3Cline x1='9' y1='13' x2='15' y2='13'/%3E%3Cline x1='9' y1='17' x2='13' y2='17'/%3E%3C/svg%3E");
@@ -406,6 +493,14 @@
 
 .wpsp-dash #general_publishing {
     --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5l7 7-7 7'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #email_workflow {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='9' y1='15' x2='15' y2='15'/%3E%3Cline x1='9' y1='11' x2='11' y2='11'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash #email_publishing {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='22' y1='2' x2='11' y2='13'/%3E%3Cpolygon points='22 2 15 22 11 13 2 9 22 2'/%3E%3C/svg%3E");
 }
 
 .wpsp-dash #general_defaults {
@@ -426,6 +521,19 @@
 
     .wpsp-dash .wpsp-group > .wprf-section-title {
         padding: 14px 16px;
+    }
+
+    .wpsp-dash .wpsp-rules .wpsp-recipients .wprf-control-wrapper.wprf-checkbox-select {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "label"
+            "help"
+            "chips"
+            "control";
+    }
+
+    .wpsp-dash .wpsp-rules .wpsp-recipients .wprf-checkbox-select .selected-options {
+        margin-top: 8px;
     }
 }
 
