@@ -9,6 +9,7 @@ import { fetchDataFromAPI, allowsMultipleProfiles } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import ProfileLimitNotice from './utils/ProfileLimitNotice';
 import PlatformCard from './Social/PlatformCard';
+import DashModal from './Social/DashModal';
 
 const Mastodon = (props) => {
     const propsValue = props?.value || [];
@@ -274,24 +275,15 @@ const Mastodon = (props) => {
               profileHandlers={{ handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile: '' }}
             />
             {/* API Credentials Modal  */}
-            <Modal
-                isOpen={apiCredentialsModal}
-                onRequestClose={closeApiCredentialsModal}
-                ariaHideApp={false}
-                shouldCloseOnOverlayClick={false}
-                className="modal_wrapper">
-                <button
-                    className="close-button"
-                    onClick={closeApiCredentialsModal}>
-                    <i className="wpsp-icon wpsp-close"></i>
-                </button>
-                    <ApiCredentialsForm
+            <DashModal isOpen={apiCredentialsModal} onRequestClose={closeApiCredentialsModal}>
+              <ApiCredentialsForm
                         props={props}
                         platform={platform}
                         requestHandler={ handleMastodonFetchProfile }
                         appInfo={appInfo}
-                    />
-            </Modal>
+                onClose={closeApiCredentialsModal}
+              />
+            </DashModal>
             {/* @ts-ignore */}
             <Modal
                 isOpen={showProfileInfo}

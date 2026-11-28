@@ -2,13 +2,13 @@ import { __ } from '@wordpress/i18n';
 import classNames from 'classnames';
 import { useBuilderContext } from 'quickbuilder';
 import React, { useEffect, useState } from 'react';
-import Modal from 'react-modal';
 import Swal from 'sweetalert2';
 import { SweetAlertDeleteMsg } from '../ToasterMsg';
 import { socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import PlatformCard from './Social/PlatformCard';
+import DashModal from './Social/DashModal';
 
 const Facebook = (props) => {
   const propsValue = props?.value || [];
@@ -192,24 +192,15 @@ const Facebook = (props) => {
         profileHandlers={{ handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile: '' }}
       />
       {/* API Credentials Modal  */}
-      <Modal
-        isOpen={apiCredentialsModal}
-        onRequestClose={closeApiCredentialsModal}
-        ariaHideApp={false}
-        shouldCloseOnOverlayClick={false}
-        className="modal_wrapper">
-        <button
-          className="close-button"
-          onClick={closeApiCredentialsModal}>
-          <i className="wpsp-icon wpsp-close"></i>
-        </button>
+      <DashModal isOpen={apiCredentialsModal} onRequestClose={closeApiCredentialsModal}>
         <ApiCredentialsForm
           props={props}
           platform={platform}
           requestHandler={socialProfileRequestHandler}
           appInfo={appInfo}
+          onClose={closeApiCredentialsModal}
         />
-      </Modal>
+      </DashModal>
 
       {/* Profile Data Modal  */}
       {/* @ts-ignore */}

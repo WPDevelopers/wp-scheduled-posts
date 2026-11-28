@@ -9,6 +9,7 @@ import { fetchDataFromAPI, socialProfileRequestHandler, allowsMultipleProfiles }
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import PlatformCard from './Social/PlatformCard';
+import DashModal from './Social/DashModal';
 
 const Medium = (props) => {
     const propsValue = props?.value || [];
@@ -274,24 +275,15 @@ const Medium = (props) => {
               profileHandlers={{ handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile: '' }}
             />
             {/* API Credentials Modal  */}
-            <Modal
-                isOpen={apiCredentialsModal}
-                onRequestClose={closeApiCredentialsModal}
-                ariaHideApp={false}
-                shouldCloseOnOverlayClick={false}
-                className="modal_wrapper">
-                <button
-                    className="close-button"
-                    onClick={closeApiCredentialsModal}>
-                    <i className="wpsp-icon wpsp-close"></i>
-                </button>
-                    <ApiCredentialsForm
+            <DashModal isOpen={apiCredentialsModal} onRequestClose={closeApiCredentialsModal}>
+              <ApiCredentialsForm
                         props={props}
                         platform={platform}
                         requestHandler={ handleMediumFetchProfile }
                         appInfo={appInfo}
-                    />
-            </Modal>
+                onClose={closeApiCredentialsModal}
+              />
+            </DashModal>
             {/* @ts-ignore */}
             <Modal
                 isOpen={showProfileInfo}

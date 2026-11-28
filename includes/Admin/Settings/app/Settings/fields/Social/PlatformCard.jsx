@@ -5,6 +5,7 @@ import { allowsMultipleProfiles, handleImageError } from '../../helper/helper';
 import SelectedProfile from '../utils/SelectedProfile';
 import { ArrowRightIcon, CheckIcon, CloseIcon, CrownIcon, PlusIcon, SearchIcon, TemplateIcon } from '../../../Shell/icons';
 import { accountTypes, summary } from './meta';
+import Toggle from './Toggle';
 import { dropCard, matchesFilter, reportCard, useSocialStore } from './store';
 import './social.css';
 
@@ -20,13 +21,6 @@ const openTemplates = (platform) => {
     window.dispatchEvent(new PopStateEvent('popstate'));
     window.scrollTo(0, 0);
 };
-
-const Toggle = ({ id, checked, onChange, label }) => (
-    <span className="wpsp-sp-toggle">
-        <input id={id} type="checkbox" checked={!!checked} onChange={onChange} aria-label={label} />
-        <span className="wpsp-sp-toggle-slider" aria-hidden="true" />
-    </span>
-);
 
 /**
  * One network on the Social Profile page: a compact card (on/off, how many profiles, Template / Manage)
