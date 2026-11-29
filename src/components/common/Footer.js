@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { AppContext } from '../../context/AppContext';
+const { __ } = wp.i18n;
 
 const showCustomToast = (type, message) => {
     if (typeof document === 'undefined') return;
@@ -132,18 +133,27 @@ const Footer = () => {
 
 
     };
+    // Cancel: the same as the window's X (nothing is saved).
+    const handleCancel = () => {
+        const modal = document.getElementById('wpsp-post-panel-modal');
+        if (modal) {
+            modal.classList.remove('wpsp-post-panel-active');
+            document.body.style.overflow = '';
+        }
+    };
+
     return (
         <div className="wpsp-modal--footer">
+            <button type="button" className="btn secondary-btn" onClick={handleCancel} disabled={isSaving}>
+                {__('Cancel', 'wp-scheduled-posts')}
+            </button>
             <button 
                 className="btn primary-btn" 
                 id="wpsp-save-settings" 
                 onClick={handleSaveSettings}
                 disabled={isSaving}
             >
-                {isSaving ? 'Saving...' : 'Save Changes'}
-                <svg width="7" height="12" viewBox="0 0 7 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.599609 10.5996L5.59961 5.59961L0.599609 0.599609" stroke="white" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
+                {isSaving ? __('Saving…', 'wp-scheduled-posts') : __('Save Changes', 'wp-scheduled-posts')}
             </button>
         </div>
     );

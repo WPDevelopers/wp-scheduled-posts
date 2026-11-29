@@ -1,0 +1,497 @@
+// The SchedulePress window in the post editors (classic, block, Elementor) in the new design: header with the
+// close button, Schedule column, Social Share column, footer. Markup is shared with Pro (its Manage Schedule and
+// Publishing Cycle parts use the same classes), so these rules restyle both. `#id.class` beats styles.scss.
+
+$m: '#wpsp-post-panel-modal.wpsp-post-panel-modal';
+
+#{$m} {
+    --p-brand: #5b50f0;
+    --p-brand-hover: #4f44d8;
+    --p-brand-50: #f5f4ff;
+    --p-brand-100: #e5e2ff;
+    --p-ink: #141a24;
+    --p-ink-2: #232c3b;
+    --p-muted: #5b6779;
+    --p-line: #eaeef4;
+    --p-line-2: #f1f3f8;
+    --p-bg-2: #f6f7fb;
+    --p-card: #fff;
+    --p-danger: #b91c1c;
+
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    // ---- frame ----
+    .wpsp-post-panel-content {
+        position: relative;
+        width: min(1100px, calc(100vw - 48px));
+        max-width: none;
+        max-height: calc(100vh - 48px);
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--p-card);
+        box-shadow: 0 24px 64px rgba(20, 26, 36, 0.28);
+    }
+
+    // the close button sits in the header's right corner
+    .wpsp-post-panel-close {
+        position: absolute;
+        top: 14px;
+        right: 16px;
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+        background: var(--p-card);
+        color: var(--p-muted);
+        box-shadow: none;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--p-bg-2);
+            color: var(--p-ink);
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+    }
+
+    .wpsp-post-panel {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(100vh - 48px);
+        background: var(--p-card);
+    }
+
+    // hidden while Manage Social Sharing (the second window) is open
+    .wpsp-post-panel[hidden] {
+        display: none;
+    }
+
+    :is(.wpsp-post-panel-close, .wpsp-ai-caption-btn, .wpsp-modal--footer .btn):focus-visible {
+        outline: 2px solid var(--p-brand);
+        outline-offset: 2px;
+    }
+
+    // ---- header ----
+    .wpsp-post-panel .wpsp-modal--header {
+        position: static;
+        flex: 0 0 auto;
+        padding: 14px 64px 14px 20px;
+        border-bottom: 1px solid var(--p-line);
+        border-radius: 0;
+        background: var(--p-card);
+
+        svg {
+            height: 22px;
+            width: auto;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-modal--header .wpsp-ai-caption-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 34px;
+        margin: 0;
+        padding: 0 12px;
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+        background: var(--p-card);
+        background-image: none;
+        box-shadow: none;
+        color: var(--p-ink-2);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+
+        .wpsp-ai-caption-btn__text {
+            color: var(--p-ink-2);
+        }
+
+        &:hover {
+            border-color: var(--p-brand-100);
+            background: var(--p-brand-50);
+
+            .wpsp-ai-caption-btn__text {
+                color: var(--p-brand);
+            }
+        }
+
+        .wpsp-ai-caption-btn__icon {
+            display: inline-flex;
+            color: var(--p-brand);
+
+            svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            svg :is(path, circle) {
+                fill: var(--p-brand);
+            }
+        }
+    }
+
+    // ---- body: Schedule column + Social Share column ----
+    .wpsp-post-panel .wpsp-post-panel-modal-content-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        background: var(--p-card);
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: stretch;
+        gap: 0;
+        min-height: 100%;
+    }
+
+    .wpsp-panel-section-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 6px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--p-line);
+
+        h2 {
+            margin: 0;
+            padding: 0;
+            color: var(--p-ink);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        p {
+            margin: 2px 0 0;
+            color: var(--p-muted);
+            font-size: 12.5px;
+            line-height: 1.4;
+        }
+    }
+
+    .wpsp-panel-section-icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--p-brand);
+        color: #fff;
+    }
+
+    // Schedule column
+    .wpsp-post-panel .wpsp-post-panel-modal-settings {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 14px;
+        align-content: start;
+        padding: 20px 22px 24px;
+        background: var(--p-card);
+
+        > .wpsp-panel-section-head,
+        > .wpsp-post-panel-modal-settings-schedule {
+            grid-column: 1 / -1;
+        }
+
+        // Publish On and Pro's Manual slot side by side, as in the design
+        > .wpsp-post-panel-modal-settings-schedule:has(.wpsp-post--card-publish-on):has(+ .wpsp-post-panel-modal-settings-schedule .wpsp-post--items-manual-schedule),
+        > .wpsp-post-panel-modal-settings-schedule:has(.wpsp-post--items-manual-schedule) {
+            grid-column: auto;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post--card {
+        margin: 0;
+        padding: 14px 0;
+        border: 0;
+        border-bottom: 1px solid var(--p-line-2);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+
+        // the card names ("Default Schedule", "Manage Schedule", "Publishing Cycle"): the items name themselves
+        > .card--title {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings > .wpsp-post-panel-modal-settings-schedule:last-child .wpsp-post--card {
+        border-bottom: 0;
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post-items--wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+
+        > * {
+            width: 100%;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post--items > :is(.card--title, .wpsp-date--picker, .wpsp-select--option, div) {
+        width: 100%;
+        max-width: none;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post--items {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+
+        > .card--title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 0 7px;
+
+            h5.title,
+            .title {
+                margin: 0;
+                color: var(--p-ink);
+                font-size: 13px;
+                font-weight: 600;
+                line-height: 1.3;
+            }
+
+            // the old orange Pro crowns: the Pro overlay and popup already mark Pro options
+            > svg {
+                width: 15px;
+                height: 15px;
+            }
+        }
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings :is(.wpsp-date--picker input, .wpsp-select--option select, input[type="datetime-local"], .wpsp-advanced-scheduled-on input[type="text"]) {
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        height: 40px;
+        margin: 0;
+        padding: 0 12px;
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+        background: var(--p-card);
+        box-shadow: none;
+        color: var(--p-ink);
+        font-size: 13px;
+        line-height: 38px;
+
+        &:focus {
+            border-color: var(--p-brand);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--p-brand-100);
+        }
+
+        &::placeholder {
+            color: #8a94a6;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-date--picker input[readonly] {
+        cursor: pointer;
+    }
+
+    // styles.scss lays out the Publish On item as a row with a 340px picker, with very long selectors
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post--card-publish-on .wpsp-post--items {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-date--picker {
+        max-width: none !important;
+    }
+
+    // Publish On wraps its input in a span (the date popover's anchor)
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-date--picker > span {
+        display: block;
+    }
+
+    // Advanced Schedule: one row with its switch
+    .wpsp-post-panel .wpsp-post-panel-modal-settings .wpsp-post--items.wpsp-post-items-advanced-schedule-wrapper {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px solid var(--p-line);
+        border-radius: 10px;
+        background: var(--p-card);
+
+        .wpsp-global-template {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+
+            span.title {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                color: var(--p-ink);
+                font-size: 13px;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .wpsp-post-panel .wpsp-global-template input.wpsp-slider:checked {
+        background: var(--p-brand);
+    }
+
+    // Social Share column
+    .wpsp-post-panel .wpsp-modal-social-share {
+        flex-basis: auto;
+        padding: 20px 22px 24px;
+        border-left: 1px solid var(--p-line);
+        background: var(--p-bg-2);
+
+        > .wpsp-post--card {
+            margin-top: 14px;
+            padding: 14px;
+            border: 1px solid var(--p-line);
+            border-radius: 12px;
+            background: var(--p-card);
+            box-shadow: none;
+        }
+    }
+
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-upload-social-share-btn,
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-share-now-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 38px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-upload-social-share-btn {
+        border: 1px solid var(--p-line);
+        background: var(--p-card);
+        color: var(--p-ink-2);
+
+        &:hover {
+            border-color: var(--p-brand-100);
+            background: var(--p-brand-50);
+            color: var(--p-brand);
+        }
+    }
+
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-share-now-btn {
+        border: 1px solid var(--p-brand);
+        background: var(--p-brand);
+        color: #fff;
+
+        &:hover:not(:disabled) {
+            background: var(--p-brand-hover);
+        }
+    }
+
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-social-platforms-card-wrapper h4 {
+        color: var(--p-muted);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-social-card {
+        border: 1px solid var(--p-line);
+        border-radius: 10px;
+        background: var(--p-card);
+    }
+
+    // ---- footer ----
+    .wpsp-post-panel .wpsp-modal--footer {
+        position: static;
+        flex: 0 0 auto;
+        gap: 10px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--p-line);
+        border-radius: 0;
+        background: var(--p-card);
+
+        .btn {
+            min-height: 38px;
+            padding: 0 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn.secondary-btn {
+            border: 1px solid var(--p-line);
+            background: var(--p-card);
+            color: var(--p-ink-2);
+
+            &:hover:not(:disabled) {
+                background: var(--p-bg-2);
+            }
+        }
+
+        .btn.primary-btn {
+            border: 1px solid var(--p-brand);
+            background: var(--p-brand);
+            color: #fff;
+
+            &:hover:not(:disabled) {
+                background: var(--p-brand-hover);
+            }
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+    }
+
+    // ---- narrow screens: one column ----
+    @media (max-width: 900px) {
+        .wpsp-post-panel .wpsp-post-panel-modal-content {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .wpsp-post-panel .wpsp-modal-social-share {
+            border-top: 1px solid var(--p-line);
+            border-left: 0;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .wpsp-post-panel .wpsp-post-panel-modal-settings > .wpsp-post-panel-modal-settings-schedule {
+            grid-column: 1 / -1 !important;
+        }
+    }
+}

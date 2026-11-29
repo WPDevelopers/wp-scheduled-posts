@@ -4,6 +4,7 @@ import Content from './components/common/Content.js';
 import Footer from './components/common/Footer.js';
 import Modals from './components/modals/Modals.js';
 import './scss/styles.scss';
+import './scss/panel.scss';
 import { AppContext } from './context/AppContext.js';
 const App = () => {
     const { state, dispatch } = useContext(AppContext);
