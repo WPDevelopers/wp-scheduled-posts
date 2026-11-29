@@ -39,6 +39,8 @@
     box-shadow: none;
 }
 
+/* long selector: _license.scss paints this section white with #wpsp-dashboard-body + 6 classes !important */
+.wpsp-dash .wprf-tab-contents .wprf-tab-content.wprf-tab-layout_license#layout_license .wprf-section-fields .wprf-control-section:has(.wpsp-lic),
 .wpsp-dash .wprf-tab-content#layout_license .wprf-control-section:has(.wpsp-lic) {
     margin: 0 !important;
     padding: 0 !important;

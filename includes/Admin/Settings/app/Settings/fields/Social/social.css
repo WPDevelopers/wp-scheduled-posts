@@ -91,13 +91,13 @@
 
 .wpsp-dash .wpsp-sp-pills button:hover,
 .wpsp-dash .wpsp-sp-seg button:hover {
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-sp-pills button.is-active,
 .wpsp-dash .wpsp-sp-seg button.is-active {
     background: var(--d-card);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     box-shadow: 0 1px 3px rgba(20, 26, 36, 0.1);
 }
 
@@ -113,7 +113,7 @@
 
 .wpsp-dash .wpsp-sp-pills button.is-active .wpsp-sp-pill-n {
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-sp-total {
@@ -124,7 +124,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 10px;
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 12.5px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -236,7 +236,7 @@
 }
 
 .wpsp-dash .wpsp-sp-card:is(.is-disabled, .is-locked) {
-    background: #fbfcfd;
+    background: var(--d-bg-2);
 }
 
 .wpsp-dash .wpsp-sp-card:is(.is-disabled, .is-locked) .wpsp-sp-logo img {
@@ -297,7 +297,7 @@
     padding: 1px 6px;
     border-radius: 5px;
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -342,7 +342,7 @@
 }
 
 .wpsp-dash .wpsp-sp-card.is-connected .wpsp-sp-state-h {
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-sp-dot {
@@ -450,7 +450,7 @@
 .wpsp-dash .wpsp-sp-btn:hover:not(:disabled) {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-sp-btn:disabled {
@@ -506,7 +506,7 @@
     position: absolute;
     inset: 0;
     border-radius: 999px;
-    background: #d5dbe5;
+    background: var(--d-switch-off);
     transition: background 0.2s;
 }
 
@@ -685,7 +685,7 @@
 }
 
 .wpsp-dash .wpsp-sp-drawer-foot a {
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 /* ---- a profile in the drawer (markup from utils/SelectedProfile) ---- */
@@ -709,7 +709,7 @@
 }
 
 .wpsp-dash .wpsp-sp-profile.is-paused {
-    background: #fbfcfd;
+    background: var(--d-bg-2);
 }
 
 .wpsp-dash .wpsp-sp-profile .profile-item {
@@ -776,7 +776,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 4px;
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -851,7 +851,7 @@
     height: auto;
     margin: 0;
     border-radius: 999px;
-    background: #d5dbe5 !important; /* SelectedProfile sets a green background inline */
+    background: var(--d-switch-off) !important; /* SelectedProfile sets a green background inline */
     transition: background 0.2s;
 }
 
@@ -906,7 +906,7 @@
 .wpsp-dash .wpsp-sp-profile .edit-profile button:hover {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 /* confirm boxes and connect modals open over the drawer */
@@ -1108,7 +1108,7 @@ body .swal2-container {
 
 .wpsp-dash .wpsp-cm-tabs button.is-active {
     background: var(--d-card);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
 }
 
@@ -1121,7 +1121,7 @@ body .swal2-container {
 
 .wpsp-dash .wpsp-cm-scopes-h {
     margin-bottom: 7px;
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -1152,7 +1152,7 @@ body .swal2-container {
     width: 14px;
     height: 14px;
     margin-top: 1px;
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 /* credentials form */
@@ -1244,12 +1244,12 @@ body .swal2-container {
 
 .wpsp-dash .wpsp-cm-copy:hover {
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-cm-copy.is-copied {
-    background: #eafcf5;
-    color: #047857;
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
 }
 
 .wpsp-dash .wpsp-cm-hint {
@@ -1281,7 +1281,7 @@ body .swal2-container {
 .wpsp-dash .wpsp-cm-help a,
 .wpsp-dash .wpsp-cm-warning a,
 .wpsp-dash .wpsp-cm-error a {
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-underline-offset: 2px;
 }
@@ -1407,7 +1407,7 @@ body .swal2-container {
     display: block;
     width: 18px;
     height: 18px;
-    border: 1.5px solid #c9d1dd;
+    border: 1.5px solid var(--d-ctl);
     border-radius: 5px;
     background: var(--d-card) center / 12px no-repeat;
 }
@@ -1433,7 +1433,7 @@ body .swal2-container {
     height: 18px;
     margin: 0;
     padding: 0 !important;
-    border: 1.5px solid #c9d1dd;
+    border: 1.5px solid var(--d-ctl);
     border-radius: 5px;
     background: var(--d-card) center / 12px no-repeat;
     box-shadow: none;
@@ -1532,10 +1532,10 @@ body .swal2-container {
 .wpsp-dash .wpsp-cm .error-message {
     margin: 0 0 10px;
     padding: 10px 12px;
-    border: 1px solid #f3d9a4;
+    border: 1px solid var(--d-warn-border);
     border-radius: 9px;
-    background: #fff8eb;
-    color: #8a5a00;
+    background: var(--d-warn-soft);
+    color: var(--d-warn-ink);
     font-size: 12.5px;
 }
 

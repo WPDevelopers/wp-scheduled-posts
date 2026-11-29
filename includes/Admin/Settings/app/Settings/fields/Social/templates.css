@@ -90,7 +90,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 5px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -111,7 +111,7 @@
 }
 
 .wpsp-dash .wpsp-tpl > .wprf-section-title p a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -294,7 +294,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -359,7 +359,7 @@
 .wpsp-dash .wpsp-tpl-tag code {
     padding: 0;
     background: none;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11.5px;
     font-weight: 600;
@@ -378,10 +378,10 @@
 .wpsp-dash .wpsp-tpl-warn {
     margin: 10px 0 0;
     padding: 7px 10px;
-    border: 1px solid #f3d9a4;
+    border: 1px solid var(--d-warn-border);
     border-radius: 8px;
-    background: #fff8e8;
-    color: #7a4b00;
+    background: var(--d-warn-soft);
+    color: var(--d-warn-ink);
     font-size: 12px;
     line-height: 1.45;
 }
@@ -443,7 +443,7 @@
     display: grid;
     place-items: center;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 12px;
     font-weight: 700;
 }
@@ -500,7 +500,7 @@
 }
 
 .wpsp-dash .wpsp-tpl-locked .wprf-section-html a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
 }
 

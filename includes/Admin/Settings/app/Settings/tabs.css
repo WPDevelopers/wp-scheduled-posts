@@ -172,7 +172,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 5px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -223,7 +223,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 6px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 12px;
     font-weight: 500;
     line-height: 1.4;
@@ -440,7 +440,7 @@
 .wpsp-dash .wpsp-rules .wpsp-recipients > .wprf-section-title h4 {
     margin: 0;
     padding: 0;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.06em;

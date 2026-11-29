@@ -54,13 +54,13 @@
 .wpsp-dash .wpsp-ai-status.is-busy {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-ai-status.is-ok {
-    border-color: #a7e3c8;
-    background: #ecfdf5;
-    color: #047857;
+    border-color: var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
 }
 
 .wpsp-dash .wpsp-ai-status.is-error {
@@ -77,7 +77,7 @@
 }
 
 .wpsp-dash .wpsp-ai-help a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -146,7 +146,7 @@
 
 .wpsp-dash .wpsp-ai-eye:hover:not(:disabled) {
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-ai-eye:disabled {
@@ -215,9 +215,9 @@
 }
 
 .wpsp-dash .wpsp-ai-result.is-ok {
-    border-color: #a7e3c8;
-    background: #ecfdf5;
-    color: #065f46;
+    border-color: var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok-ink);
 }
 
 .wpsp-dash .wpsp-ai-result.is-error {
@@ -231,7 +231,7 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font: inherit;
     font-weight: 600;
     cursor: pointer;

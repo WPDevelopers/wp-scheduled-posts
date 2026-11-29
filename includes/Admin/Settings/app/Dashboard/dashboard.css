@@ -69,7 +69,7 @@
 .wpsp-d-promo p {
     margin: 2px 0 0;
     font-size: 12.5px;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-protag {
@@ -78,7 +78,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 99px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -106,7 +106,7 @@
     gap: 6px;
     padding: 6px 10px;
     border-radius: 7px;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 12.5px;
     font-weight: 700;
     text-decoration: none;
@@ -114,7 +114,7 @@
 
 .wpsp-d-promo-link:hover {
     background: rgba(91, 80, 240, 0.1);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-promo-list {
@@ -148,7 +148,7 @@
     height: 24px;
     border-radius: 7px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-check svg {
@@ -307,13 +307,13 @@
 
 .wpsp-d-pill:hover {
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-pill.is-active {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-tabs {
@@ -346,7 +346,7 @@
 }
 
 .wpsp-d-tab.is-active {
-    background: #fafbfd;
+    background: var(--d-bg-2);
     color: var(--d-ink);
     box-shadow: 0 1px 4px rgba(20, 26, 36, 0.12), 0 0 0 1px rgba(20, 26, 36, 0.06);
 }
@@ -369,7 +369,7 @@
 
 .wpsp-d-tab.is-active .wpsp-d-tab-count {
     background: var(--d-brand-100);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-tab.is-miss .wpsp-d-tab-count {
@@ -408,7 +408,7 @@
 }
 
 .wpsp-d-table tbody tr:hover {
-    background: #f7f8fb;
+    background: var(--d-bg-2);
 }
 
 .wpsp-d-table tbody tr:last-child td {
@@ -436,7 +436,7 @@
 }
 
 .wpsp-d-post a:hover {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     text-decoration: underline;
 }
 
@@ -456,7 +456,7 @@
 .wpsp-d-badge {
     display: inline-flex;
     padding: 4px 9px;
-    border: 1px solid #e1e6ee;
+    border: 1px solid var(--d-line);
     border-radius: 6px;
     background: var(--d-bg-2);
     color: var(--d-ink-2);
@@ -479,7 +479,7 @@
     height: 26px;
     border-radius: 50%;
     background: var(--d-brand-100);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 11px;
     font-weight: 700;
 }
@@ -520,11 +520,11 @@
 .wpsp-d-icon-btn:hover {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 /* row actions */
-.wpsp-d-actions {
+.wpsp-d-row-actions {
     display: inline-flex;
     gap: 6px;
 }
@@ -555,7 +555,7 @@ button.wpsp-d-icon-btn {
 .wpsp-d-badge.is-sched {
     border-color: var(--d-brand-100);
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-d-badge.is-missed {
@@ -565,9 +565,9 @@ button.wpsp-d-icon-btn {
 }
 
 .wpsp-d-badge.is-share {
-    border-color: #a7e3c8;
-    background: #ecfdf5;
-    color: #047857;
+    border-color: var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
 }
 
 /* result of the last row action */
@@ -578,9 +578,9 @@ button.wpsp-d-icon-btn {
 .wpsp-d-notice {
     margin: 0;
     padding: 9px 22px;
-    border-bottom: 1px solid #a7e3c8;
-    background: #ecfdf5;
-    color: #065f46;
+    border-bottom: 1px solid var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok-ink);
     font-size: 12.5px;
     font-weight: 600;
 }
@@ -598,6 +598,15 @@ button.wpsp-d-icon-btn {
 
 .wpsp-d-dialog::backdrop {
     background: rgba(20, 26, 36, 0.45);
+}
+
+/* dark: the window is the same colour as the cards, so it needs an edge and a deeper backdrop */
+.wpsp-dash[data-theme="dark"] .wpsp-d-dialog {
+    box-shadow: 0 0 0 1px var(--d-line), 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.wpsp-dash[data-theme="dark"] .wpsp-d-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
 }
 
 .wpsp-d-dialog form {
@@ -686,7 +695,7 @@ button.wpsp-d-icon-btn {
 }
 
 .wpsp-d-panel-foot a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
 }
 
@@ -758,4 +767,9 @@ button.wpsp-d-icon-btn {
         overflow: visible;
         white-space: normal;
     }
+}
+
+/* dark: the promo's light lilac background */
+.wpsp-dash[data-theme="dark"] .wpsp-d-promo {
+    background: radial-gradient(circle at 92% 8%, rgba(141, 134, 255, 0.16) 0%, rgba(141, 134, 255, 0) 55%), linear-gradient(135deg, rgba(141, 134, 255, 0.1) 0%, rgba(141, 134, 255, 0.04) 100%);
 }

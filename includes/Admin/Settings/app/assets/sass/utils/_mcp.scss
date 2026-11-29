@@ -11,7 +11,7 @@ $mcp-muted: var(--d-muted);
 $mcp-faint: var(--d-muted-2);
 $mcp-border: var(--d-line);
 $mcp-bg: var(--d-bg-2);
-$mcp-success: #047857;
+$mcp-success: var(--d-ok);
 $mcp-danger: var(--d-danger);
 
 .wpsp-mcp {
@@ -75,7 +75,7 @@ $mcp-danger: var(--d-danger);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: $mcp-primary-hover;
+      color: var(--d-brand-text);
       background: var(--d-brand-50);
 
       svg {
@@ -135,8 +135,8 @@ $mcp-danger: var(--d-danger);
     }
 
     &.is-on {
-      border-color: #a7e3c8;
-      background: #ecfdf5;
+      border-color: var(--d-ok-border);
+      background: var(--d-ok-soft);
       color: $mcp-success;
     }
   }
@@ -164,7 +164,7 @@ $mcp-danger: var(--d-danger);
       width: 40px;
       height: 22px;
       border-radius: 999px;
-      background: #d5dbe5;
+      background: var(--d-switch-off);
       display: block;
       position: relative;
       transition: background 0.18s ease;
@@ -215,21 +215,21 @@ $mcp-danger: var(--d-danger);
     }
 
     &--success {
-      background: #ecfdf5;
-      border-color: #a7e3c8;
-      color: #065f46;
+      background: var(--d-ok-soft);
+      border-color: var(--d-ok-border);
+      color: var(--d-ok-ink);
     }
 
     &--warning {
-      background: #fff8e8;
-      border-color: #f3d9a4;
-      color: #7a4b00;
+      background: var(--d-warn-soft);
+      border-color: var(--d-warn-border);
+      color: var(--d-warn-ink);
     }
   }
 
   .wpsp-mcp-empty {
     padding: 14px 18px;
-    border: 1px dashed #d5dbe5;
+    border: 1px dashed var(--d-switch-off);
     border-radius: 14px;
     color: $mcp-muted;
     font-size: 13px;
@@ -303,7 +303,7 @@ $mcp-danger: var(--d-danger);
     padding: 1px 8px;
     border-radius: 999px;
     background: var(--d-brand-50);
-    color: $mcp-primary-hover;
+    color: var(--d-brand-text);
 
     &--muted {
       background: $mcp-bg;
@@ -369,13 +369,13 @@ $mcp-danger: var(--d-danger);
     &:hover {
       border-color: var(--d-brand-100);
       background: var(--d-brand-50);
-      color: $mcp-primary;
+      color: var(--d-brand-text);
     }
 
     &.is-copied {
-      border-color: #a7e3c8;
+      border-color: var(--d-ok-border);
       color: $mcp-success;
-      background: #ecfdf5;
+      background: var(--d-ok-soft);
     }
   }
 
@@ -521,7 +521,7 @@ $mcp-danger: var(--d-danger);
       &:hover {
         border-color: var(--d-brand-100);
         background: var(--d-brand-50);
-        color: $mcp-primary;
+        color: var(--d-brand-text);
       }
     }
 
@@ -569,7 +569,7 @@ $mcp-danger: var(--d-danger);
       margin-bottom: 10px;
 
       &:hover {
-        color: $mcp-primary;
+        color: var(--d-brand-text);
       }
     }
   }
@@ -621,7 +621,7 @@ $mcp-danger: var(--d-danger);
     }
 
     .is-ok .wpsp-mcp-checks__icon {
-      background: #ecfdf5;
+      background: var(--d-ok-soft);
       color: $mcp-success;
     }
 

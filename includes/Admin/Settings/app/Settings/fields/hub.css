@@ -47,7 +47,7 @@
     height: 38px;
     border-radius: 10px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-hub-feature-title h3 {
@@ -75,7 +75,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 5px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -106,9 +106,9 @@
 }
 
 .wpsp-dash .wpsp-hub-state.is-on {
-    border-color: #a7e3c8;
-    background: #ecfdf5;
-    color: #047857;
+    border-color: var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
 }
 
 /* switch (role=switch button) */
@@ -120,7 +120,7 @@
     padding: 0;
     border: 0;
     border-radius: 999px;
-    background: #d5dbe5;
+    background: var(--d-switch-off);
     cursor: pointer;
     transition: background 0.18s ease;
 }
@@ -201,7 +201,7 @@
 }
 
 .wpsp-dash .wpsp-hub-docs a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -275,8 +275,8 @@
 .wpsp-dash .wpsp-hub-on {
     padding: 0 7px;
     border-radius: 999px;
-    background: #ecfdf5;
-    color: #047857;
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
     font-size: 10.5px;
     font-weight: 700;
     line-height: 1.6;
@@ -369,7 +369,7 @@
 }
 
 .wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header .wprf-help a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -592,7 +592,7 @@
     border: 1px solid var(--d-brand-100);
     border-radius: 5px;
     background: var(--d-brand-50);
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 9.5px;
     font-weight: 700;
     letter-spacing: 0.04em;

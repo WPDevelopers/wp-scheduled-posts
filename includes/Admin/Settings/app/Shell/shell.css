@@ -25,6 +25,15 @@
     --d-bar: 32px; /* WP admin bar */
     --d-foot: 45px; /* our footer bar */
     --d-canvas: #f7f8fb;
+    --d-brand-text: #4f44d8; /* brand-coloured text and icons (fills use --d-brand / --d-brand-hover) */
+    --d-ok: #047857;
+    --d-ok-ink: #065f46;
+    --d-ok-soft: #ecfdf5;
+    --d-ok-border: #a7e3c8;
+    --d-warn-ink: #7a4b00;
+    --d-warn-soft: #fff8e8;
+    --d-warn-border: #f3d9a4;
+    --d-switch-off: #d5dbe5;
 
     container-type: inline-size;
     container-name: wpsp-dash;
@@ -35,6 +44,42 @@
     line-height: 1.5;
     color: var(--d-ink-2);
     -webkit-font-smoothing: antialiased;
+}
+
+/* Dark theme (opt-in, the moon button in the page header; remembered in this browser). Palette from the new design.
+   react-modal windows render on <body>, outside the frame, so they get the tokens through body.wpsp-dark. */
+.wpsp-dash[data-theme="dark"],
+body.wpsp-dark .ReactModalPortal {
+    --d-brand: #5b50f0;
+    --d-brand-hover: #6a60f5;
+    --d-brand-text: #9a93ff;
+    --d-brand-50: rgba(141, 134, 255, 0.12);
+    --d-brand-100: rgba(141, 134, 255, 0.3);
+    --d-ink: #f5f6fb;
+    --d-ink-2: #e6e9f2;
+    --d-muted: #a3acc2;
+    --d-muted-2: #8791a8;
+    --d-line: #262d3f;
+    --d-line-2: #1d2333;
+    --d-bg-2: #121722;
+    --d-card: #151a25;
+    --d-ctl: #8791a8;
+    --d-canvas: #0e1119;
+    --d-danger: #fca5a5;
+    --d-danger-dark: #fecaca;
+    --d-danger-soft: rgba(252, 165, 165, 0.14);
+    --d-danger-border: rgba(252, 165, 165, 0.35);
+    --d-ok: #6ee7b7;
+    --d-ok-ink: #a7f3d0;
+    --d-ok-soft: rgba(16, 185, 129, 0.14);
+    --d-ok-border: rgba(16, 185, 129, 0.35);
+    --d-warn-ink: #fcd34d;
+    --d-warn-soft: rgba(245, 158, 11, 0.14);
+    --d-warn-border: rgba(245, 158, 11, 0.35);
+    --d-switch-off: #3a4256;
+    --d-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --d-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
 }
 
 .wpsp-dash *,
@@ -141,7 +186,7 @@
 }
 
 .wpsp-dash .wpsp-d-brand-info span b {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
 }
 
@@ -189,7 +234,7 @@
 .wpsp-dash .wpsp-d-nav a.is-current {
     background: var(--d-brand-50);
     box-shadow: inset 0 0 0 1px var(--d-brand-100);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-weight: 600;
 }
 
@@ -262,7 +307,7 @@
     align-items: center;
     gap: 5px;
     margin: 0;
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-size: 10.5px;
     line-height: 1.35;
 }
@@ -314,7 +359,7 @@
 }
 
 .wpsp-dash .wpsp-d-crumbs a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     text-decoration: none;
 }
 
@@ -344,7 +389,7 @@
 }
 
 .wpsp-dash .wpsp-d-sub a {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
     font-weight: 600;
     text-decoration: none;
 }
@@ -378,7 +423,7 @@
 }
 
 .wpsp-dash .wpsp-d-btn:hover {
-    background: #fafbfd;
+    background: var(--d-bg-2);
     color: var(--d-ink);
 }
 
@@ -458,7 +503,7 @@
 }
 
 .wpsp-dash .wpsp-d-foot-links a:hover {
-    color: var(--d-brand-hover);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-d-foot-links a + a::before {
@@ -533,4 +578,77 @@
     .wpsp-dash .wpsp-d-actions {
         justify-content: flex-end;
     }
+}
+
+/* dark: the light lilac gradients of the Pro card and promo */
+.wpsp-dash[data-theme="dark"] .wpsp-d-procard {
+    background: linear-gradient(160deg, rgba(141, 134, 255, 0.12) 0%, rgba(141, 134, 255, 0.05) 100%);
+}
+
+.wpsp-dash[data-theme="dark"] .wpsp-d-btn:hover {
+    background: var(--d-bg-2);
+}
+
+/* the theme button: icon only */
+.wpsp-dash .wpsp-d-btn.wpsp-d-theme {
+    padding: 10px 11px;
+}
+
+/* windows outside the frame */
+body.wpsp-dark .swal2-popup {
+    background: #151a25;
+    color: #e6e9f2;
+}
+
+body.wpsp-dark .swal2-title,
+body.wpsp-dark .swal2-html-container {
+    color: #f5f6fb;
+}
+
+/* dark: WordPress's own form controls and react-select (inline emotion styles, hence !important) */
+.wpsp-dash[data-theme="dark"] :is(input[type="text"], input[type="number"], input[type="search"], input[type="email"], input[type="url"], input[type="password"], input[type="datetime-local"], input[type="date"], input[type="time"], textarea, select) {
+    border-color: var(--d-line);
+    background-color: var(--d-bg-2);
+    color: var(--d-ink);
+}
+
+.wpsp-dash[data-theme="dark"] :is(input, textarea)::placeholder {
+    color: var(--d-muted-2);
+}
+
+.wpsp-dash[data-theme="dark"] input[type="checkbox"],
+.wpsp-dash[data-theme="dark"] input[type="radio"] {
+    border-color: var(--d-ctl);
+    background-color: var(--d-bg-2);
+}
+
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-control"],
+.wpsp-dash[data-theme="dark"] .checkbox-select__control {
+    border-color: var(--d-line) !important;
+    background-color: var(--d-bg-2) !important;
+}
+
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-singleValue"],
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-placeholder"],
+.wpsp-dash[data-theme="dark"] .checkbox-select__placeholder,
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-Input"],
+.wpsp-dash[data-theme="dark"] div[class*="css-"] input {
+    color: var(--d-ink) !important;
+}
+
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-menu"],
+.wpsp-dash[data-theme="dark"] .checkbox-select__menu {
+    border: 1px solid var(--d-line);
+    background-color: var(--d-card) !important;
+}
+
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-option"],
+.wpsp-dash[data-theme="dark"] .checkbox-select__option {
+    background-color: transparent !important;
+    color: var(--d-ink-2) !important;
+}
+
+.wpsp-dash[data-theme="dark"] div[class*="css-"][class$="-option"]:hover,
+.wpsp-dash[data-theme="dark"] .checkbox-select__option--is-focused {
+    background-color: var(--d-brand-50) !important;
 }

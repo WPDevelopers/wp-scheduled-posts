@@ -17,6 +17,7 @@
     border: 0;
     background: transparent;
     color: var(--d-ink-2);
+    --fc-page-bg-color: var(--d-card); /* FullCalendar's sticky header is white by default */
 }
 
 /* ---- filters ---- */
@@ -202,7 +203,7 @@
 
 .wpsp-dash .wpsp-cal-today b {
     margin-top: 3px;
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 20px;
     font-weight: 800;
 }
@@ -268,7 +269,12 @@
 
 .wpsp-dash .wpsp-cal-nav button:hover {
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
+}
+
+/* quickbuilder's section border (near-white; a bright frame in dark) */
+.wpsp-dash #layout_calendar .wprf-control-section.calendar_section {
+    border: 0;
 }
 
 /* the section's own padding: the cards line up with the page title */
@@ -349,7 +355,7 @@
 }
 
 .wpsp-dash .wpsp-cal .fc-day-today .fc-daygrid-day-frame.fc-scrollgrid-sync-inner {
-    background: transparent;
+    background: transparent !important; /* _calendar.scss paints today white with !important */
 }
 
 .wpsp-dash .wpsp-cal .fc-day-today .fc-daygrid-day-number {
@@ -377,7 +383,7 @@
 
 .wpsp-dash .wpsp-cal .wpsp-cal-add::before {
     content: "+";
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     font-size: 16px;
     font-weight: 600;
     line-height: 22px;
@@ -462,7 +468,7 @@
 }
 
 .wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .set-time.published {
-    color: #047857 !important;
+    color: var(--d-ok) !important;
 }
 
 .wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .badge-wrapper {
@@ -527,12 +533,15 @@
 
 .wpsp-dash .wpsp-cal .wpsp-event-card .edit-area .components-button:hover {
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
 }
 
 .wpsp-dash .wpsp-cal .fc-daygrid-more-link {
     margin: 2px 0 0 4px;
-    color: var(--d-brand-hover);
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-text);
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
@@ -616,7 +625,7 @@
     border: 0;
     border-radius: 8px;
     background: var(--d-brand-50);
-    color: var(--d-brand);
+    color: var(--d-brand-text);
     cursor: pointer;
 }
 
@@ -726,4 +735,56 @@
     .wpsp-dash .wpsp-cal .fc-daygrid-day-frame {
         min-height: 90px;
     }
+}
+
+/* dark: the Add/Edit post window (EditPost.tsx). react-modal puts it on <body>; shell.css gives the portal the tokens.
+   The old _modals.scss rules use !important. */
+body.wpsp-dark .ReactModalPortal .ReactModal__Overlay {
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper {
+    --wp-components-color-background: var(--d-bg-2);
+    --wp-components-color-foreground: var(--d-ink);
+    --wp-components-color-gray-700: var(--d-muted);
+    background: var(--d-card) !important;
+    box-shadow: 0 0 0 1px var(--d-line), 0 20px 60px rgba(0, 0, 0, 0.5);
+    color: var(--d-ink-2);
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper :is(h4, label, .components-datetime__time-separator, .components-datetime__timezone, .components-toggle-group-control *) {
+    color: var(--d-ink) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper :is(input, textarea, select),
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-input-control__container,
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-toggle-group-control {
+    border-color: var(--d-line) !important;
+    background: var(--d-bg-2) !important;
+    color: var(--d-ink) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper :is(input, textarea)::placeholder {
+    color: var(--d-muted-2) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-input-control__backdrop {
+    border-color: var(--d-line) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .wpsp-modal-footer {
+    border-color: var(--d-line);
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .close-button {
+    color: var(--d-muted);
+}
+
+/* AM/PM: the selected pill is the group's ::before */
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-toggle-group-control::before {
+    background: var(--d-brand) !important;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-toggle-group-control [aria-checked="true"] * {
+    color: #fff !important;
 }

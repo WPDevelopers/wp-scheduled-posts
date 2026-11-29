@@ -42,7 +42,7 @@ const Row = ({ post, missed, onAction }) => (
         </td>
         <td className="col-stype"><TypeBadges post={post} missed={missed} /></td>
         <td className="col-act">
-            <div className="wpsp-d-actions">
+            <div className="wpsp-d-row-actions">
                 {missed && post.view_url && (
                     /* translators: %s: post title */
                     <ActBtn href={post.view_url} label={sprintf(__('View “%s”', 'wp-scheduled-posts'), post.title)} title={__('View', 'wp-scheduled-posts')}><EyeIcon /></ActBtn>
