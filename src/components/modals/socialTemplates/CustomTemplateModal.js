@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from '@wordpress/components';
 const { __ } = wp.i18n;
 import { AppContext } from '../../../context/AppContext';
@@ -81,6 +82,13 @@ const WPSPCustomTemplateModal = ({
   postContentProp,
   postUrlProp,
   uploadSocialShareBanner,
+  // Inline in the main window (new design): no own header or Save; the main Save calls `onRegister`'s save,
+  // the preview and the AI drawer render into `previewTarget` / `drawerTarget`.
+  inline = false,
+  onRegister = null,
+  onSaved = null,
+  previewTarget = null,
+  drawerTarget = null,
 }) => {
   const { state, dispatch } = useContext(AppContext);
   const { socialProfiles, isLoading: isProfilesLoading } = useSocialProfiles();
@@ -150,6 +158,9 @@ const WPSPCustomTemplateModal = ({
   const [isAICaptionOpen, setIsAICaptionOpen] = useState(false);
   const [hasFetchedTemplates, setHasFetchedTemplates] = useState(false);
   const hasSeededDefaultsRef = useRef(false);
+  // Inline: only a change the author made is saved; the defaults seeded for a new post are not.
+  const userEdited = useRef(false);
+  const markEdited = () => { userEdited.current = true; };
 
   // The panel header's "Write With AI" button opens this modal with a flag set so
   // the AI Caption drawer appears immediately. Consume and clear the flag once.
@@ -344,7 +355,7 @@ const WPSPCustomTemplateModal = ({
   }, [postTitle, postContent, postUrl]);
 
   // Global save function
-  const handleGlobalSave = async () => {
+  const handleGlobalSave = async ({ inlineMode = false } = {}) => {
     try {
       setIsSaving(true);
       setSaveError('');
@@ -399,6 +410,11 @@ const WPSPCustomTemplateModal = ({
       if (response && (response.success === undefined || response.success)) {
         await fetchTemplateData();
         setAllPlatformData({});
+        if (inlineMode) {
+          userEdited.current = false;
+          onSaved && onSaved();
+          return true;
+        }
         const successMessage = isUpdatingContent ? __('Updated Successfully', 'wp-scheduled-posts') : __('Saved Successfully', 'wp-scheduled-posts');
         setSaveText(successMessage);
         handleClose();
@@ -414,6 +430,10 @@ const WPSPCustomTemplateModal = ({
       const detail = Array.isArray(error?.errors) && error.errors.length
         ? error.errors.join(' ')
         : error?.message || '';
+      if (inlineMode) {
+        // The main window's Save shows it and stays open.
+        throw new Error(detail || __('The social share settings could not be saved.', 'wp-scheduled-posts'));
+      }
       setSaveError(detail);
       setSaveText(__('Save Failed', 'wp-scheduled-posts'));
       setTimeout(() => setSaveText(isUpdatingContent ? __('Update', 'wp-scheduled-posts') : __('Save', 'wp-scheduled-posts')), 2000);
@@ -685,6 +705,94 @@ const WPSPCustomTemplateModal = ({
       setIsAICaptionOpen(false);
     }
   }, []);
+
+  useEffect(() => {
+    if (inline && onRegister) {
+      onRegister({ save: () => handleGlobalSave({ inlineMode: true }), isDirty: () => userEdited.current });
+    }
+  });
+
+  if (inline) {
+    const noProfile = availableProfiles.length === 0 ? 'no-profile-found' : '';
+    const preview = showPreview && (
+      <div className={`wpsp-modal-content wpsp-inline-preview ${noProfile}`}>
+        <PreviewCard
+          platform={selectedPlatform}
+          profile={selectedProfile[0]}
+          templateHtml={previewContent}
+          postData={{ title: postTitle, content: postContent, url: window.location.origin, bannerImage: bannerImage }}
+          info={info}
+        />
+      </div>
+    );
+    const drawer = (
+      <AICaptionDrawer
+        isOpen={isAICaptionOpen}
+        onClose={() => setIsAICaptionOpen(false)}
+        platforms={platforms}
+        social_media_enabled={social_media_enabled}
+        selectedPlatform={selectedPlatform}
+        onGenerate={handleGenerateCaption}
+        onInsertCaptions={(captions, opts) => { markEdited(); handleInsertCaptions(captions, opts); }}
+      />
+    );
+    return (
+      // .wpsp-post-panel-inner-modal: the network icons and tooltips are styled under it (styles.scss)
+      <div className="wpsp-post-panel-inner-modal wpsp-inline-host">
+      <div className={`wpsp-custom-template-modal wpsp-inline-templates ${noProfile}`}>
+        <div className={`wpsp-modal-content is-inline ${noProfile}`}>
+          {filteredPlatforms?.length === 0 ? (
+            <AllDisabledPlatform platforms={platforms} />
+          ) : (
+            <PlatformNavigation
+              platforms={platforms}
+              selectedPlatform={selectedPlatform}
+              onSelectPlatform={handlePlatformSwitch}
+              platformHasData={platformHasData}
+              filteredPlatforms={filteredPlatforms}
+              social_media_enabled={social_media_enabled}
+            />
+          )}
+          <div className="wpsp-custom-template-content-wrapper">
+            {filteredPlatforms?.length !== 0 && (
+              <ProfileSelector
+                availableProfiles={availableProfiles}
+                selectedProfile={selectedProfile}
+                onSelectProfile={(profile) => { markEdited(); onSelectProfile(profile); }}
+                selectedPlatform={selectedPlatform}
+                WPSchedulePostsFree={WPSchedulePostsFree}
+                isLoading={isProfilesLoading}
+              />
+            )}
+            {selectedPlatform && (
+              <TemplateEditor
+                template={customTemplates[selectedPlatform]}
+                onChange={(val) => { markEdited(); setCustomTemplates((prev) => ({ ...prev, [selectedPlatform]: val })); }}
+                characterCount={characterCount}
+                currentLimit={currentLimit}
+                isOverLimit={isOverLimit}
+                showPreview={showPreview}
+                onTogglePreview={() => setShowPreview(!showPreview)}
+                isGlobal={isGlobalForCurrentPlatform}
+                onToggleGlobal={(e) => { markEdited(); onToggleGlobal(e); }}
+                globalProfileParams={{ globalProfile, selectedPlatform, showGlobalTemplateWarning, isGlobalForCurrentPlatform }}
+                availableProfilesCount={availableProfiles.length}
+              />
+            )}
+            <ScheduleControls
+              scheduleData={scheduleData}
+              onUpdateSchedule={(field, value) => { markEdited(); onUpdateSchedule(field, value); }}
+              dateOptions={getDateOptions()}
+              timeOptions={getTimeOptions()}
+            />
+          </div>
+        </div>
+        {previewTarget ? createPortal(preview, previewTarget) : preview}
+        {drawerTarget ? createPortal(drawer, drawerTarget) : drawer}
+      </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`wpsp-modal-content ${availableProfiles.length === 0 ? 'no-profile-found' : ''}`}>

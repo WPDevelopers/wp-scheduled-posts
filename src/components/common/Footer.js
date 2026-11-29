@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { AppContext } from '../../context/AppContext';
+import templateSaver from '../../helper/templateSaver';
 const { __ } = wp.i18n;
 
 const showCustomToast = (type, message) => {
@@ -73,7 +74,11 @@ const Footer = () => {
             social_banner_id: socialShareSettings.socialBannerId
         };
 
-        Promise.all([
+        // The per-network share settings first (only when changed): if they fail (e.g. a caption over a network's
+        // limit), the window stays open with the reason and nothing else is saved.
+        const templatesSaved = templateSaver.save && templateSaver.isDirty() ? templateSaver.save() : Promise.resolve();
+
+        templatesSaved.then(() => Promise.all([
             // Social settings (free plugin)
             wp.apiFetch({
                 path: `/wp-scheduled-posts/v1/social-settings/${postId}`,
@@ -96,7 +101,7 @@ const Footer = () => {
                     advanced_schedule_on: advancedScheduleDate,
                 }
             })
-        ]).then(() => {
+        ])).then(() => {
             showCustomToast('success', 'Settings saved successfully.');
 
             // Sync Gutenberg editor so the Publish button, Status and Publish

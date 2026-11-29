@@ -4,10 +4,9 @@ import { aiCaption } from '../../icons/icons';
 const Header = () => {
     const { state, dispatch } = useContext(AppContext);
 
-    // Open the social-message modal and jump straight to the AI Caption drawer.
+    // Opens the AI caption drawer of the Social Share editor in this window.
     const handleWriteWithAI = () => {
         dispatch({ type: 'SET_AUTO_OPEN_AI_CAPTION', payload: true });
-        dispatch({ type: 'SET_CUSTOM_SOCIAL_MESSAGE_MODAL', payload: true });
     };
 
     return (
