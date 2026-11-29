@@ -1,0 +1,512 @@
+/* Social Templates: network switch on top, one card per network (tabs.css .wpsp-group), the template editor
+   with tags and a preview as the first, full-width cell. */
+
+/* ---- outer section: no box, no title ---- */
+.wpsp-dash .wpsp-templates,
+.wpsp-dash .wpsp-templates > .wprf-section-fields {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper.wprf-tab-menu-as-sidebar {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* ---- network switch: one row of pills in a track, like the Scheduling Hub mode tabs ---- */
+.wpsp-dash .wpsp-templates .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar {
+    margin: 0 0 14px;
+    padding: 4px;
+    border: 1px solid var(--d-line);
+    border-radius: 12px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--d-muted);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item:hover {
+    color: var(--d-ink);
+    background: color-mix(in srgb, var(--d-card) 60%, transparent);
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item.wprf-active-nav {
+    border-color: var(--d-line);
+    background: var(--d-card);
+    color: var(--d-ink);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item:focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 1px;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item span::before {
+    content: none;
+}
+
+/* locked in Free (Google Business) */
+.wpsp-dash .wpsp-templates .wprf-tabs-wrapper .wprf-tab-menu-wrapper.wprf-tab-menu-sidebar .wprf-tab-nav .wprf-tab-nav-item.pro_feature::after {
+    content: "Pro";
+    padding: 1px 5px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 5px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-templates .wprf-tab-content-wrapper,
+.wpsp-dash .wpsp-templates .wprf-tab-contents {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+/* ---- the network card ---- */
+.wpsp-dash .wpsp-tpl {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='14' y2='17'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash .wpsp-tpl > .wprf-section-title p a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-tpl > .wprf-section-title p a:hover {
+    text-decoration: underline;
+}
+
+/* the group that stores the values is only a container: its fields become the card's cells */
+.wpsp-dash .wpsp-tpl .wprf-control-wrapper.wprf-type-group,
+.wpsp-dash .wpsp-tpl .wprf-type-group > .wprf-control-field,
+.wpsp-dash .wpsp-tpl .wprf-group-control,
+.wpsp-dash .wpsp-tpl .wprf-group-control-inner {
+    display: contents;
+}
+
+/* ---- radio cards as a segmented control (quickbuilder hides the inputs; here they stay reachable by keyboard) ---- */
+/* stacked like General's list cells: name, hint, then the choices, so long hints keep the full width */
+.wpsp-dash .wpsp-tpl .wprf-control-wrapper.wprf-type-radio-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "label"
+        "help"
+        "control";
+    align-content: start;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-type-radio-card .wprf-control-label > label,
+.wpsp-dash .wpsp-tpl .wprf-type-radio-card .wprf-help {
+    align-self: auto;
+}
+
+/* the choices' own .wprf-control box would otherwise be drawn as a second cell */
+.wpsp-dash .wpsp-group.wpsp-tpl .wprf-radio-card.wprf-input-radio-set-wrap {
+    grid-area: control;
+    justify-self: start;
+    display: block;
+    margin: 10px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-row::before,
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-row::after {
+    content: none;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-column {
+    flex: none;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    line-height: 1.3;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option::before,
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option::after {
+    content: none;
+    display: none;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option input.wprf-input-field,
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option .wprf-input-label {
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--d-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option:hover .wprf-input-label {
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option.wprf-option-selected .wprf-input-label {
+    background: var(--d-card);
+    color: var(--d-ink);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-tpl .wprf-radio-card .wprf-input-radio-option:has(input:focus-visible) .wprf-input-label {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 1px;
+}
+
+/* ---- number inputs ---- */
+.wpsp-dash .wpsp-tpl .wprf-type-number input[type="number"] {
+    width: 110px;
+    min-height: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-tpl .wprf-type-number input[type="number"]:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+/* ---- the template editor (SocialTemplate.jsx) ---- */
+.wpsp-dash .wpsp-tpl-editor {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.wpsp-dash .wpsp-tpl-edit,
+.wpsp-dash .wpsp-tpl-preview {
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-tpl-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.wpsp-dash .wpsp-tpl-label label {
+    margin: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-tpl-reset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--d-brand-hover);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-tpl-reset:hover {
+    text-decoration: underline;
+}
+
+.wpsp-dash .wpsp-tpl-help {
+    margin: 2px 0 10px;
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-tpl-editor input.wpsp-tpl-input {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-tpl-editor input.wpsp-tpl-input:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-tpl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.wpsp-dash .wpsp-tpl-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px 9px;
+    border: 1px solid var(--d-line);
+    border-radius: 7px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    font-size: 11.5px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.wpsp-dash .wpsp-tpl-tag code {
+    padding: 0;
+    background: none;
+    color: var(--d-brand-hover);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-tpl-tag:hover {
+    border-color: var(--d-brand);
+    background: var(--d-brand-50);
+}
+
+.wpsp-dash .wpsp-tpl-tag:focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 1px;
+}
+
+.wpsp-dash .wpsp-tpl-warn {
+    margin: 10px 0 0;
+    padding: 7px 10px;
+    border: 1px solid #f3d9a4;
+    border-radius: 8px;
+    background: #fff8e8;
+    color: #7a4b00;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.wpsp-dash .wpsp-tpl-preview {
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-tpl-preview-h {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    color: var(--d-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-tpl-count {
+    margin-inline-start: auto;
+    color: var(--d-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.wpsp-dash .wpsp-tpl-count.is-over {
+    color: var(--d-danger);
+}
+
+.wpsp-dash .wpsp-tpl-post {
+    padding: 12px 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-tpl-author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+}
+
+.wpsp-dash .wpsp-tpl-author img,
+.wpsp-dash .wpsp-tpl-avatar {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.wpsp-dash .wpsp-tpl-avatar {
+    display: grid;
+    place-items: center;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-tpl-author b {
+    display: block;
+    color: var(--d-ink);
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+
+.wpsp-dash .wpsp-tpl-author small {
+    display: block;
+    color: var(--d-muted);
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.wpsp-dash .wpsp-tpl-text {
+    color: var(--d-ink-2);
+    font-size: 13px;
+    line-height: 1.55;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.wpsp-dash .wpsp-tpl-text em {
+    color: var(--d-muted);
+}
+
+.wpsp-dash .wpsp-tpl-note {
+    margin: 8px 0 0;
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.wpsp-dash .wpsp-tpl-note b {
+    color: var(--d-ink-2);
+    font-weight: 600;
+}
+
+/* ---- Free: locked Google Business card ---- */
+.wpsp-dash .wpsp-group.wpsp-tpl-locked .wprf-section-html {
+    grid-column: 1 / -1;
+    display: block;
+}
+
+.wpsp-dash .wpsp-tpl-locked .wprf-section-html p {
+    margin: 0;
+    color: var(--d-ink-2);
+    font-size: 13px;
+}
+
+.wpsp-dash .wpsp-tpl-locked .wprf-section-html a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+}
+
+/* narrower plugin area: preview under the editor (the cells go to one column at 760px, tabs.css) */
+@container wpsp-main (max-width: 900px) {
+    .wpsp-dash .wpsp-tpl-editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

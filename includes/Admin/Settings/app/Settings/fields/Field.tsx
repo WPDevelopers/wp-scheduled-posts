@@ -26,6 +26,8 @@ import Bluesky from './Bluesky';
 import Mastodon from './Mastodon';
 import OpenAI from './OpenAI';
 import MCP from './MCP';
+// @ts-ignore: plain JSX module
+import SocialTemplate from './SocialTemplate';
 
 const Field = (ret, type, props) => {
 
@@ -82,6 +84,8 @@ const Field = (ret, type, props) => {
             return <OpenAI {...props} />;
         case "mcp":
             return <MCP {...props} />;
+        case "social-template":
+            return <SocialTemplate {...props} />;
         default:
             return ret;
     }

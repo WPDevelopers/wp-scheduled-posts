@@ -26,6 +26,138 @@ class Settings
         add_action('wpsp_save_settings_default_value', array($this, 'save_option_value'));
         add_action('wpsp_backfill_missing_defaults', array($this, 'backfill_missing_defaults'));
         add_filter('wpsp_settings_before_save', [$this, 'wpsp_update_settings']);
+        // Last, so tabs that extensions add (Pro's Google Business) get the same look.
+        add_filter('wpsp_social_template_tabs', [$this, 'restyle_template_tabs'], PHP_INT_MAX);
+    }
+
+    /**
+     * Social Templates in the new design: one card per network, the template field becomes the editor
+     * with tags and a preview, and each option gets a one-line hint instead of the (i) tooltip.
+     * Only labels, hints, types and order change; names and defaults stay, so nothing saved moves.
+     *
+     * @param array $tabs Network tabs keyed by tab name.
+     * @return array
+     */
+    public function restyle_template_tabs($tabs)
+    {
+        if (!is_array($tabs)) {
+            return $tabs;
+        }
+        $logos = [
+            'facebook'        => 'facebook.svg',
+            'twitter'         => 'twitter.svg',
+            'linkedin'        => 'linkedin.svg',
+            'pinterest'       => 'pinterest.svg',
+            'instagram'       => 'instagram.png',
+            'medium'          => 'medium.svg',
+            'threads'         => 'threads.svg',
+            'bluesky'         => 'bluesky.svg',
+            'mastodon'        => 'mastodon.svg',
+            'google_business' => 'google-my-business-logo.svg',
+        ];
+        foreach ($tabs as $key => &$tab) {
+            if (!is_array($tab) || empty($tab['fields']) || !is_array($tab['fields'])) {
+                continue;
+            }
+            $network = preg_replace('/^layouts_/', '', isset($tab['name']) ? $tab['name'] : (string) $key);
+            $label   = isset($tab['label']) ? $tab['label'] : ucfirst($network);
+            if (empty($tab['icon']) && isset($logos[$network])) {
+                $tab['icon'] = WPSP_ASSETS_URI . 'images/' . $logos[$network];
+            }
+            foreach ($tab['fields'] as &$section) {
+                if (!is_array($section) || (isset($section['type']) && 'section' !== $section['type'])) {
+                    continue;
+                }
+                $docs = '';
+                if (!empty($section['sub_title']) && preg_match('/href="([^"]+)"/', $section['sub_title'], $match)) {
+                    $docs = $match[1];
+                }
+                /* translators: %s: social network name */
+                $line = sprintf(__('How your posts read when SchedulePress shares them to %s.', 'wp-scheduled-posts'), $label);
+                if ($docs) {
+                    $line .= ' <a target="_blank" href="' . esc_url($docs) . '">' . esc_html__('Read the docs', 'wp-scheduled-posts') . '</a>';
+                }
+                $section['label']     = $label;
+                $section['sub_title'] = $line;
+                $has_group            = false;
+                foreach ((array) (isset($section['fields']) ? $section['fields'] : []) as $index => $group) {
+                    if (is_array($group) && isset($group['type']) && 'group' === $group['type'] && !empty($group['fields'])) {
+                        $section['fields'][$index]['fields'] = $this->restyle_template_fields($group['fields'], $network, $label);
+                        $has_group = true;
+                    }
+                }
+                // Free's locked Google Business tab holds only the upgrade text.
+                $section['classes'] = 'wpsp-group wpsp-tpl' . ($has_group ? '' : ' wpsp-tpl-locked');
+            }
+            unset($section);
+        }
+        unset($tab);
+        return $tabs;
+    }
+
+    /**
+     * @param array  $fields  One network's template fields.
+     * @param string $network e.g. `facebook`.
+     * @param string $label   e.g. `Facebook`.
+     * @return array
+     */
+    private function restyle_template_fields($fields, $network, $label)
+    {
+        // The character limit field is named differently per network (status_limit, tweet_limit, note_limit).
+        $limit_name = '';
+        $limit_max  = 0;
+        foreach ($fields as $field) {
+            $name = isset($field['name']) ? $field['name'] : '';
+            if (isset($field['type']) && 'number' === $field['type'] && 'post_share_limit' !== $name && '_limit' === substr($name, -6)) {
+                $limit_name = $name;
+                $limit_max  = (int) (isset($field['max']) ? $field['max'] : (isset($field['default']) ? $field['default'] : 0));
+            }
+        }
+        $hints = [
+            'is_show_meta'            => __('Adds Open Graph tags to your pages, so Facebook shows the right title, image and text.', 'wp-scheduled-posts'),
+            'is_category_as_tags'     => __("Adds the post's categories to {tags} as hashtags.", 'wp-scheduled-posts'),
+            'content_source'          => __('Which text fills {content}.', 'wp-scheduled-posts'),
+            'post_share_limit'        => __('How many times one post can be shared to each profile. 0 = no limit.', 'wp-scheduled-posts'),
+            'remove_css_from_content' => __('Leaves out style code when the post content is shared.', 'wp-scheduled-posts'),
+            'is_show_post_thumbnail'  => __('Attaches the featured image to the post.', 'wp-scheduled-posts'),
+            'is_set_image_link'       => __('Uses the featured image as the Pin image.', 'wp-scheduled-posts'),
+        ];
+        if ('facebook' === $network) {
+            $hints['content_type'] = __('Link: only the link preview, the template is not used. Status: only the text. Status + Link: the text with a link preview.', 'wp-scheduled-posts');
+        } elseif ('linkedin' === $network) {
+            $hints['content_type'] = __('Link: the text with a link card. Status: only the text. Media: the text with the featured image.', 'wp-scheduled-posts');
+        }
+        if ($limit_name) {
+            $hints[$limit_name] = 'twitter' === $network
+                /* translators: %s: highest allowed number of characters */
+                ? sprintf(__('Longest shared text, in characters (up to %s). X counts a link as 23.', 'wp-scheduled-posts'), number_format_i18n($limit_max))
+                /* translators: %s: highest allowed number of characters */
+                : sprintf(__('Longest shared text, in characters (up to %s).', 'wp-scheduled-posts'), number_format_i18n($limit_max));
+        }
+        foreach ($fields as &$field) {
+            if (!is_array($field)) {
+                continue;
+            }
+            $name = isset($field['name']) ? $field['name'] : '';
+            unset($field['info']);
+            if (isset($field['label']) && is_string($field['label'])) {
+                $field['label'] = rtrim(trim($field['label']), ':');
+            }
+            if ('template_structure' === $name) {
+                $field['type']          = 'social-template';
+                $field['label']         = __('Share template', 'wp-scheduled-posts');
+                $field['help']          = __('Click a tag to add it. Each tag starts a new line in the shared text.', 'wp-scheduled-posts');
+                $field['priority']      = 1;
+                $field['network']       = $network;
+                $field['network_label'] = $label;
+                $field['limit_name']    = $limit_name;
+                $field['limit_default'] = $limit_max;
+            } elseif (isset($hints[$name])) {
+                $field['help'] = $hints[$name];
+            }
+        }
+        unset($field);
+        return $fields;
     }
 
     public function wpsp_update_settings($settings)
@@ -874,9 +1006,10 @@ class Settings
                             'id' => 'section_social_template',
                             'name' => 'section_social_template',
                             'type' => 'section',
-                            'label' => __('Social Templates', 'wp-scheduled-posts'),
+                            // The page header already says "Social Templates"; changes save on their own.
+                            'label' => false,
+                            'classes' => 'wpsp-templates',
                             'priority' => 5,
-                            'showSubmit' => true,
                             'fields' => [
                                 'tab_social_template' => [
                                     'id' => 'tab_social_template',
@@ -1795,7 +1928,8 @@ class Settings
                                                             'type'     => 'html',
                                                             'priority' => 10,
                                                             /* translators: %s: SchedulePress pricing page */
-                                                            'content'  => sprintf(__('<p>Google Business Profile templates are part of SchedulePress Pro. <a target="_blank" href="%s">Check pricing plans</a> to share your posts there automatically.</p>', 'wp-scheduled-posts'), 'https://schedulepress.com/#pricing'),
+                                                            // `html`, the key the Html field prints (`content` showed an empty box).
+                                                            'html'     => sprintf(__('<p>Google Business Profile templates are part of SchedulePress Pro. <a target="_blank" href="%s">Check pricing plans</a> to share your posts there automatically.</p>', 'wp-scheduled-posts'), 'https://schedulepress.com/#pricing'),
                                                         ],
                                                     ],
                                                 ],

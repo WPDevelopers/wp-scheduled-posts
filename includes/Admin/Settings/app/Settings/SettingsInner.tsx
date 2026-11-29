@@ -24,6 +24,23 @@ const normalize = (value) => {
 };
 const stable = (value) => JSON.stringify(normalize(value));
 
+// Ids of the network tabs on Social Templates (`layouts_facebook`, ...), from the settings tree.
+const templateTabIds = (node) => {
+  if (!node || typeof node !== 'object') {
+    return [];
+  }
+  if (node.name === 'tab_social_template' && node.fields) {
+    return Object.values(node.fields).map((tab: any) => tab?.id).filter(Boolean);
+  }
+  for (const child of Object.values(node)) {
+    const ids = templateTabIds(child);
+    if (ids.length) {
+      return ids;
+    }
+  }
+  return [];
+};
+
 const SettingsInner = (props) => {
   const builderContext = useBuilderContext();
   const [ isProAlertModal, setProAlertModal] = useState(false);
@@ -58,7 +75,8 @@ const SettingsInner = (props) => {
 
   useEffect(() => {
     const values = builderContext.values || {};
-    const current = Object.keys(values).reduce((out, key) => ({ ...out, [key]: stable(values[key]) }), {});
+    // `tab_*` keys only remember which inner tab is open: switching tabs is not a change to save.
+    const current = Object.keys(values).filter((key) => !key.startsWith('tab_')).reduce((out, key) => ({ ...out, [key]: stable(values[key]) }), {});
     // Fields settle their own values while loading; that is not a change to save.
     if (saved.current === null || !touched.current) {
       saved.current = current;
@@ -114,6 +132,55 @@ const SettingsInner = (props) => {
     }
 
   }, [])
+
+  // Social Templates: `&network=x` opens that network (Social Profile's Template button), and the address bar follows.
+  const templateTab = builderContext.values?.tab_social_template;
+  useEffect(() => {
+    const open = () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = 'layouts_' + (params.get('network') || '');
+      if (params.get('tab') === 'layout_social_template' && templateTabIds(props?.settings).includes(id)) {
+        builderContext.setFieldValue('tab_social_template', id);
+      }
+    };
+    open();
+    window.addEventListener('popstate', open);
+    return () => window.removeEventListener('popstate', open);
+  }, []);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const network = String(templateTab || '').replace(/^layouts_/, '');
+    if (builderContext.config.active === 'layout_social_template' && network && url.searchParams.get('network') !== network) {
+      url.searchParams.set('network', network);
+      window.history.replaceState(window.history.state, '', url.toString());
+    }
+  }, [templateTab, builderContext.config.active]);
+
+  // quickbuilder's inner tabs are plain <li>s: make them reachable and usable from the keyboard.
+  useEffect(() => {
+    const root = document.querySelector('.wpsp-admin-wrapper');
+    if (!root) {
+      return;
+    }
+    const prepare = () => root.querySelectorAll('.wprf-tab-nav-item:not([tabindex])').forEach((item) => {
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+    });
+    const onKey = (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target?.classList?.contains('wprf-tab-nav-item')) {
+        e.preventDefault();
+        e.target.click();
+      }
+    };
+    prepare();
+    const observer = new MutationObserver(prepare);
+    observer.observe(root, { childList: true, subtree: true });
+    root.addEventListener('keydown', onKey);
+    return () => {
+      observer.disconnect();
+      root.removeEventListener('keydown', onKey);
+    };
+  }, []);
 
   // Same order as the old tab bar (by priority).
   const tabs = Object.values(props?.settings?.tabs || {})
