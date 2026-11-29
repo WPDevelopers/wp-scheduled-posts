@@ -145,7 +145,7 @@ class Assets
         $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/onboarding.asset.php';
         wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION);
         wp_enqueue_style(WPSP_PLUGIN_SLUG . '-onboarding', WPSP_ADMIN_URL . 'Settings/assets/css/onboarding.css', array('wpsp-inter-font'), $dep['version']);
-        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-onboarding', WPSP_ADMIN_URL . 'Settings/assets/js/onboarding.js', $dep['dependencies'], $dep['version']);
+        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-onboarding', WPSP_ADMIN_URL . 'Settings/assets/js/onboarding.js', $dep['dependencies'], $dep['version'], true);
         wp_set_script_translations(WPSP_PLUGIN_SLUG . '-onboarding', 'wp-scheduled-posts');
         $settings = admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG);
         $img = WPSP_ASSETS_URI . 'images/';
@@ -179,7 +179,7 @@ class Assets
         $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/dashboard.asset.php';
         wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION);
         wp_enqueue_style(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/css/dashboard.css', array('wpsp-inter-font'), $dep['version']);
-        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/js/dashboard.js', $dep['dependencies'], $dep['version']);
+        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-dashboard', WPSP_ADMIN_URL . 'Settings/assets/js/dashboard.js', $dep['dependencies'], $dep['version'], true);
         // The page's strings come from the language pack (translate.wordpress.org) as JSON, which WordPress only reads once this is called.
         wp_set_script_translations(WPSP_PLUGIN_SLUG . '-dashboard', 'wp-scheduled-posts');
         wp_localize_script(WPSP_PLUGIN_SLUG . '-dashboard', 'wpspDashboardGlobal', apply_filters('wpsp_dashboard_global', array(

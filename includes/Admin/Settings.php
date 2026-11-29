@@ -1927,8 +1927,8 @@ class Settings
                                                             'name'     => 'google_business_upsell_content',
                                                             'type'     => 'html',
                                                             'priority' => 10,
-                                                            /* translators: %s: SchedulePress pricing page */
                                                             // `html`, the key the Html field prints (`content` showed an empty box).
+                                                            /* translators: %s: SchedulePress pricing page */
                                                             'html'     => sprintf(__('<p>Google Business Profile templates are part of SchedulePress Pro. <a target="_blank" href="%s">Check pricing plans</a> to share your posts there automatically.</p>', 'wp-scheduled-posts'), 'https://schedulepress.com/#pricing'),
                                                         ],
                                                     ],
@@ -2103,7 +2103,7 @@ class Settings
      */
     private function open_requested_tab($settings)
     {
-        $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : '';
+        $tab = isset($_GET['tab']) ? sanitize_key(wp_unslash($_GET['tab'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only: which tab opens
         if ('' === $tab || empty($settings['tabs'])) {
             return $settings;
         }
