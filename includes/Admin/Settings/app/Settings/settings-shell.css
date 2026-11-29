@@ -31,6 +31,27 @@
     box-shadow: none;
 }
 
+/* License with Pro's new screen (.wpsp-lic draws its own card). An older Pro keeps its old markup and _license.scss. */
+.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active#layout_license .wpsp-lic) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wpsp-dash .wprf-tab-content#layout_license .wprf-control-section:has(.wpsp-lic) {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+.wpsp-dash .wprf-tab-content#layout_license .wprf-control-section:has(.wpsp-lic) > .wprf-section-fields {
+    display: block !important;
+    padding: 0;
+}
+
 /* AI (MCP): its panel draws its own cards (fields/MCP.tsx), so its one section adds no box or padding. */
 .wpsp-dash #layout_mcp .wprf-control-section.mcp_section {
     margin: 0;
