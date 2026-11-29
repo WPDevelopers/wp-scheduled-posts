@@ -123,7 +123,7 @@
             }
           }
           // Tabs already in the new design (Settings/tabs.css) are left out, with Social Templates' network panels (layouts_*).
-          .wprf-tab-content:not(#layout_general):not(#layout_email_notify):not(#layout_social_profile):not(#layout_social_template):not(#layout_ai):not([id^="layouts_"]) {
+          .wprf-tab-content:not(#layout_general):not(#layout_email_notify):not(#layout_social_profile):not(#layout_social_template):not(#layout_ai):not(#layout_mcp):not([id^="layouts_"]) {
             .wprf-control-section {
               border: none !important;
               border-radius: 6px;

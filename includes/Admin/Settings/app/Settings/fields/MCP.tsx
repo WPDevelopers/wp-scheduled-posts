@@ -501,6 +501,7 @@ const MCP = (props) => {
                         type="checkbox"
                         checked={enabled}
                         disabled={saving}
+                        aria-label={__('AI assistant access', 'wp-scheduled-posts')}
                         onChange={(e) => toggleEnabled(e.target.checked)}
                     />
                     <span className="wpsp-mcp-switch__track">
@@ -580,6 +581,7 @@ const MCP = (props) => {
                             <button
                                 type="button"
                                 className={tab === 'oauth' ? 'is-active' : ''}
+                                aria-pressed={tab === 'oauth'}
                                 onClick={() => setTab('oauth')}
                             >
                                 {__('Sign in (OAuth)', 'wp-scheduled-posts')}
@@ -587,6 +589,7 @@ const MCP = (props) => {
                             <button
                                 type="button"
                                 className={tab === 'cli' ? 'is-active' : ''}
+                                aria-pressed={tab === 'cli'}
                                 onClick={() => setTab('cli')}
                             >
                                 {__('Editors & CLI', 'wp-scheduled-posts')}
@@ -771,6 +774,7 @@ const MCP = (props) => {
                                 type="checkbox"
                                 checked={!!status?.enable_mcp_social_publish}
                                 disabled={saving}
+                                aria-label={__('Allow posting to social media', 'wp-scheduled-posts')}
                                 onChange={(e) => toggleSocialPublish(e.target.checked)}
                             />
                             <span className="wpsp-mcp-switch__track">

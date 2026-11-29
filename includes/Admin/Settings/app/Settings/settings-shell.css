@@ -24,11 +24,24 @@
 }
 
 /* A tab in the new design brings its own cards (tabs.css): no white box or padding around it. */
-.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active:is(#layout_general, #layout_email_notify, #layout_social_profile, #layout_social_template, #layout_ai)) {
+.wpsp-dash .wprf-tab-contents:has(> .wprf-tab-content.wprf-active:is(#layout_general, #layout_email_notify, #layout_social_profile, #layout_social_template, #layout_ai, #layout_mcp)) {
     padding: 0;
     border: 0;
     background: transparent;
     box-shadow: none;
+}
+
+/* AI (MCP): its panel draws its own cards (fields/MCP.tsx), so its one section adds no box or padding. */
+.wpsp-dash #layout_mcp .wprf-control-section.mcp_section {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wpsp-dash #layout_mcp .mcp_section > .wprf-section-fields {
+    padding: 0;
 }
 
 /* save status (SettingsShell): sits above the footer bar while the page scrolls */

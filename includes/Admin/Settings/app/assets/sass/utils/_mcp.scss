@@ -1,26 +1,24 @@
 // AI (MCP) settings panel.
 //
 // Self-contained and prefixed with `wpsp-mcp`, so it can be imported straight
-// from the field component (like the calendar field) without depending on the
-// #wpsp-dashboard-body nesting in index.scss. Colour tokens follow the rest of
-// the settings UI: #6c62ff primary, #1b1b50 text, #ebeef5 borders.
+// from the field component. Colours and sizes follow the new Settings design
+// (the --d-* tokens in Shell/shell.css; cards like tabs.css .wpsp-group).
 
-$mcp-primary: #6c62ff;
-$mcp-text: #1b1b50;
-$mcp-muted: #6b6b85;
-$mcp-faint: #9a9ab0;
-$mcp-border: #ebeef5;
-$mcp-bg: #f8f8fc;
-$mcp-success: #12a37c;
-$mcp-danger: #e5484d;
-$mcp-warning: #d97706;
+$mcp-primary: var(--d-brand);
+$mcp-primary-hover: var(--d-brand-hover);
+$mcp-text: var(--d-ink);
+$mcp-muted: var(--d-muted);
+$mcp-faint: var(--d-muted-2);
+$mcp-border: var(--d-line);
+$mcp-bg: var(--d-bg-2);
+$mcp-success: #047857;
+$mcp-danger: var(--d-danger);
 
 .wpsp-mcp {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: $mcp-text;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   width: 100%;
 
   * {
@@ -28,23 +26,26 @@ $mcp-warning: #d97706;
   }
 
   &--loading {
-    padding: 32px;
+    padding: 22px;
     color: $mcp-faint;
+    font-size: 13px;
   }
 
   /* ------------------------------------------------------------- cards */
-
   .wpsp-mcp-card {
-    background: #fff;
+    background: var(--d-card);
     border: 1px solid $mcp-border;
-    border-radius: 12px;
-    padding: 24px;
+    border-radius: 14px;
+    box-shadow: var(--d-shadow);
+    padding: 18px 22px;
 
     &__title {
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
       color: $mcp-text;
-      margin: 0 0 16px;
+      margin: 0 0 14px;
+      padding: 0;
     }
 
     &__header {
@@ -52,7 +53,7 @@ $mcp-warning: #d97706;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
 
       .wpsp-mcp-card__title {
         margin: 0;
@@ -61,23 +62,26 @@ $mcp-warning: #d97706;
   }
 
   /* -------------------------------------------------------------- hero */
-
   .wpsp-mcp-hero {
     display: flex;
-    align-items: flex-start;
-    gap: 18px;
+    align-items: center;
+    gap: 14px;
 
     &__icon {
       flex-shrink: 0;
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      background: linear-gradient(135deg, #6c62ff, #8b7dff);
-      box-shadow: 0 6px 16px rgba(108, 98, 255, 0.3);
+      color: $mcp-primary-hover;
+      background: var(--d-brand-50);
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
     }
 
     &__body {
@@ -85,9 +89,9 @@ $mcp-warning: #d97706;
       min-width: 0;
 
       p {
-        margin: 6px 0 0;
-        font-size: 14px;
-        line-height: 1.6;
+        margin: 2px 0 0;
+        font-size: 12.5px;
+        line-height: 1.45;
         color: $mcp-muted;
       }
     }
@@ -95,53 +99,72 @@ $mcp-warning: #d97706;
     &__title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
 
       h3 {
-        font-size: 17px;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
         margin: 0;
+        padding: 0;
         color: $mcp-text;
       }
     }
   }
 
   .wpsp-mcp-status {
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    padding: 3px 9px;
+    line-height: 1.5;
+    padding: 1px 9px;
+    border: 1px solid $mcp-border;
     border-radius: 999px;
-    background: #f1f1f6;
-    color: $mcp-faint;
+    background: $mcp-bg;
+    color: $mcp-muted;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
 
     &.is-on {
-      background: rgba(18, 163, 124, 0.12);
+      border-color: #a7e3c8;
+      background: #ecfdf5;
       color: $mcp-success;
     }
   }
 
   /* ------------------------------------------------------------ switch */
-
   .wpsp-mcp-switch {
+    position: relative;
     flex-shrink: 0;
     display: inline-flex;
     align-items: center;
+    margin: 0;
     cursor: pointer;
 
     input {
       position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
       opacity: 0;
-      width: 0;
-      height: 0;
+      cursor: pointer;
     }
 
     &__track {
-      width: 44px;
-      height: 24px;
+      width: 40px;
+      height: 22px;
       border-radius: 999px;
-      background: #d8d8e3;
+      background: #d5dbe5;
       display: block;
       position: relative;
       transition: background 0.18s ease;
@@ -151,11 +174,11 @@ $mcp-warning: #d97706;
       position: absolute;
       top: 3px;
       left: 3px;
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #fff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 1px 2px rgba(20, 26, 36, 0.2);
       transition: transform 0.18s ease;
     }
 
@@ -164,7 +187,12 @@ $mcp-warning: #d97706;
     }
 
     input:checked + .wpsp-mcp-switch__track .wpsp-mcp-switch__thumb {
-      transform: translateX(20px);
+      transform: translateX(18px);
+    }
+
+    input:focus-visible + .wpsp-mcp-switch__track {
+      outline: 2px solid $mcp-primary;
+      outline-offset: 2px;
     }
 
     input:disabled + .wpsp-mcp-switch__track {
@@ -173,51 +201,49 @@ $mcp-warning: #d97706;
   }
 
   /* ------------------------------------------------------------ alerts */
-
   .wpsp-mcp-alert {
     border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 13.5px;
-    line-height: 1.55;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
     border: 1px solid transparent;
 
     &--error {
-      background: rgba(229, 72, 77, 0.08);
-      border-color: rgba(229, 72, 77, 0.25);
-      color: #a3282c;
+      background: var(--d-danger-soft);
+      border-color: var(--d-danger-border);
+      color: var(--d-danger-dark);
     }
 
     &--success {
-      background: rgba(18, 163, 124, 0.08);
-      border-color: rgba(18, 163, 124, 0.25);
-      color: #0b7357;
+      background: #ecfdf5;
+      border-color: #a7e3c8;
+      color: #065f46;
     }
 
     &--warning {
-      background: rgba(217, 119, 6, 0.08);
-      border-color: rgba(217, 119, 6, 0.25);
-      color: #92500a;
+      background: #fff8e8;
+      border-color: #f3d9a4;
+      color: #7a4b00;
     }
   }
 
   .wpsp-mcp-empty {
-    padding: 20px 24px;
-    border: 1px dashed $mcp-border;
-    border-radius: 12px;
-    color: $mcp-faint;
-    font-size: 14px;
-    background: $mcp-bg;
+    padding: 14px 18px;
+    border: 1px dashed #d5dbe5;
+    border-radius: 14px;
+    color: $mcp-muted;
+    font-size: 13px;
+    background: transparent;
   }
 
   .wpsp-mcp-note {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 12.5px;
+    line-height: 1.5;
     color: $mcp-muted;
-    margin: 0 0 16px;
+    margin: 0 0 12px;
   }
 
   /* ---------------------------------------------------------- collapse */
-
   .wpsp-mcp-collapse {
     width: 100%;
     display: flex;
@@ -228,34 +254,39 @@ $mcp-warning: #d97706;
     border: 0;
     padding: 0;
     cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 700;
     color: $mcp-text;
     font-family: inherit;
+    text-align: start;
 
     > span {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    > svg {
+      color: $mcp-muted;
     }
   }
 
   .wpsp-mcp-caps {
-    margin: 18px 0 0;
+    margin: 14px 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 10px 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px 20px;
 
     li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
+      gap: 8px;
       margin: 0;
-      font-size: 13.5px;
+      font-size: 12.5px;
       line-height: 1.5;
-      color: $mcp-muted;
+      color: var(--d-ink-2);
 
       svg {
         flex-shrink: 0;
@@ -268,30 +299,30 @@ $mcp-warning: #d97706;
   .wpsp-mcp-pill {
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
+    line-height: 1.5;
+    padding: 1px 8px;
     border-radius: 999px;
-    background: rgba(108, 98, 255, 0.12);
-    color: $mcp-primary;
+    background: var(--d-brand-50);
+    color: $mcp-primary-hover;
 
     &--muted {
-      background: #f1f1f6;
-      color: $mcp-faint;
+      background: $mcp-bg;
+      color: $mcp-muted;
     }
   }
 
   /* ------------------------------------------------------- copy fields */
-
   .wpsp-mcp-copyfield {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 
     &__label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: $mcp-faint;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     &__row {
@@ -303,11 +334,12 @@ $mcp-warning: #d97706;
     &__value {
       flex: 1;
       min-width: 0;
+      min-height: 40px;
       background: $mcp-bg;
       border: 1px solid $mcp-border;
-      border-radius: 8px;
-      padding: 11px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
       line-height: 1.5;
       color: $mcp-text;
@@ -322,83 +354,88 @@ $mcp-warning: #d97706;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    margin: 0;
     padding: 0 14px;
-    border-radius: 8px;
+    border-radius: 9px;
     border: 1px solid $mcp-border;
-    background: #fff;
-    color: $mcp-muted;
-    font-size: 13px;
-    font-weight: 500;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
 
     &:hover {
-      border-color: $mcp-primary;
+      border-color: var(--d-brand-100);
+      background: var(--d-brand-50);
       color: $mcp-primary;
     }
 
     &.is-copied {
-      border-color: rgba(18, 163, 124, 0.4);
+      border-color: #a7e3c8;
       color: $mcp-success;
-      background: rgba(18, 163, 124, 0.06);
+      background: #ecfdf5;
     }
   }
 
   /* -------------------------------------------------------------- tabs */
-
   .wpsp-mcp-tabs {
     display: inline-flex;
-    gap: 4px;
+    gap: 2px;
     padding: 4px;
     background: $mcp-bg;
     border-radius: 10px;
-    margin: 4px 0 18px;
+    margin: 2px 0 14px;
 
     button {
+      margin: 0;
       border: 0;
       background: transparent;
-      padding: 8px 16px;
+      padding: 7px 14px;
       border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       font-family: inherit;
       color: $mcp-muted;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover {
+        color: $mcp-text;
+      }
 
       &.is-active {
-        background: #fff;
+        background: var(--d-card);
         color: $mcp-text;
-        font-weight: 600;
-        box-shadow: 0 1px 3px rgba(27, 27, 80, 0.1);
+        box-shadow: var(--d-shadow);
       }
     }
   }
 
   /* ----------------------------------------------------------- clients */
-
   .wpsp-mcp-clients {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
   }
 
   .wpsp-mcp-client {
     border: 1px solid $mcp-border;
     border-radius: 10px;
-    padding: 18px;
-    background: #fff;
+    padding: 14px 16px;
+    background: var(--d-card);
 
     &__head {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
 
       h4 {
         margin: 0;
-        font-size: 14.5px;
+        padding: 0;
+        font-size: 13.5px;
         font-weight: 600;
         color: $mcp-text;
         flex: 1;
@@ -407,8 +444,8 @@ $mcp-warning: #d97706;
     }
 
     &__icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: $mcp-bg;
       display: inline-flex;
@@ -418,44 +455,56 @@ $mcp-warning: #d97706;
     }
 
     .wpsp-mcp-copyfield {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    // the long command wraps; keep its Copy button at the top instead of stretching
+    .wpsp-mcp-copybtn {
+      align-self: flex-start;
+      min-height: 40px;
+    }
+
+    > .wpsp-mcp-btn {
+      margin-bottom: 10px;
     }
   }
 
   .wpsp-mcp-steps {
     margin: 0;
     padding-left: 18px;
-    counter-reset: step;
 
     li {
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.5;
       color: $mcp-muted;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
   }
 
   /* ----------------------------------------------------------- buttons */
-
   .wpsp-mcp-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 9px 16px;
-    border-radius: 8px;
-    border: 1px solid transparent;
+    gap: 6px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0 14px;
+    border-radius: 9px;
+    border: 1px solid $mcp-primary;
     background: $mcp-primary;
     color: #fff;
-    font-size: 13.5px;
-    font-weight: 500;
+    font-size: 12.5px;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
     text-decoration: none;
-    transition: filter 0.15s ease;
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
 
     &:hover {
-      filter: brightness(1.06);
+      border-color: $mcp-primary-hover;
+      background: $mcp-primary-hover;
       color: #fff;
     }
 
@@ -465,50 +514,59 @@ $mcp-warning: #d97706;
     }
 
     &--ghost {
-      background: #fff;
+      background: var(--d-card);
       border-color: $mcp-border;
-      color: $mcp-muted;
+      color: var(--d-ink-2);
 
       &:hover {
-        border-color: $mcp-primary;
+        border-color: var(--d-brand-100);
+        background: var(--d-brand-50);
         color: $mcp-primary;
-        filter: none;
       }
     }
 
     &--danger {
+      border-color: $mcp-danger;
       background: $mcp-danger;
 
       &:hover {
+        border-color: var(--d-danger-dark);
+        background: var(--d-danger-dark);
         color: #fff;
       }
     }
   }
 
+  :is(.wpsp-mcp-btn, .wpsp-mcp-copybtn, .wpsp-mcp-tabs button, .wpsp-mcp-collapse, .wpsp-mcp-details summary):focus-visible {
+    outline: 2px solid $mcp-primary;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
   .wpsp-mcp-actions {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid $mcp-border;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--d-line-2);
   }
 
   .wpsp-mcp-confirm {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    font-size: 13.5px;
-    color: $mcp-muted;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--d-ink-2);
   }
 
   .wpsp-mcp-details {
-    margin-top: 8px;
+    margin-top: 10px;
 
     summary {
       cursor: pointer;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12.5px;
+      font-weight: 600;
       color: $mcp-muted;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
 
       &:hover {
         color: $mcp-primary;
@@ -517,36 +575,35 @@ $mcp-warning: #d97706;
   }
 
   /* ------------------------------------------------------------ checks */
-
   .wpsp-mcp-checks {
-    margin: 16px 0 0;
+    margin: 12px 0 0;
     padding: 0;
     list-style: none;
 
     li {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 12px 0;
-      border-top: 1px solid $mcp-border;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--d-line-2);
       margin: 0;
 
       div {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
         min-width: 0;
       }
 
       strong {
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
         color: $mcp-text;
       }
 
       span {
-        font-size: 12.5px;
-        line-height: 1.55;
+        font-size: 12px;
+        line-height: 1.5;
         color: $mcp-muted;
         word-break: break-word;
       }
@@ -564,18 +621,17 @@ $mcp-warning: #d97706;
     }
 
     .is-ok .wpsp-mcp-checks__icon {
-      background: rgba(18, 163, 124, 0.12);
+      background: #ecfdf5;
       color: $mcp-success;
     }
 
     .is-fail .wpsp-mcp-checks__icon {
-      background: rgba(229, 72, 77, 0.12);
+      background: var(--d-danger-soft);
       color: $mcp-danger;
     }
   }
 
   /* -------------------------------------------------------------- apps */
-
   .wpsp-mcp-apps {
     margin: 0;
     padding: 0;
@@ -586,8 +642,8 @@ $mcp-warning: #d97706;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 0;
-      border-top: 1px solid $mcp-border;
+      padding: 10px 0;
+      border-top: 1px solid var(--d-line-2);
       margin: 0;
 
       &:first-child {
@@ -598,19 +654,19 @@ $mcp-warning: #d97706;
       div {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
         min-width: 0;
       }
 
       strong {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
         color: $mcp-text;
       }
 
       span {
-        font-size: 12.5px;
-        color: $mcp-faint;
+        font-size: 12px;
+        color: $mcp-muted;
       }
     }
   }
