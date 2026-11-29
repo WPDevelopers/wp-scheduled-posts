@@ -1,0 +1,242 @@
+/* Write With AI: one card (tabs.css .wpsp-group) holding the OpenAI key cell (fields/OpenAI.tsx). */
+.wpsp-dash #ai_section {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'/%3E%3C/svg%3E");
+}
+
+.wpsp-dash .wpsp-ai-key {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-ai-key-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.wpsp-dash .wpsp-ai-key-head label {
+    margin: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.wpsp-dash .wpsp-ai-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 9px;
+    border: 1px solid var(--d-line);
+    border-radius: 999px;
+    background: var(--d-bg-2);
+    color: var(--d-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-ai-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.wpsp-dash .wpsp-ai-status.is-added,
+.wpsp-dash .wpsp-ai-status.is-busy {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-ai-status.is-ok {
+    border-color: #a7e3c8;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.wpsp-dash .wpsp-ai-status.is-error {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+    color: var(--d-danger);
+}
+
+.wpsp-dash .wpsp-ai-help {
+    margin: 2px 0 10px;
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.wpsp-dash .wpsp-ai-help a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-ai-help a:hover {
+    text-decoration: underline;
+}
+
+.wpsp-dash .wpsp-ai-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpsp-dash .wpsp-ai-input {
+    position: relative;
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-ai-input input {
+    display: block;
+    width: 100%;
+    min-height: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 44px 0 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-ai-input input:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-ai-input input::placeholder {
+    color: var(--d-ctl);
+}
+
+.wpsp-dash .wpsp-ai-eye {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--d-muted);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.wpsp-dash .wpsp-ai-eye:hover:not(:disabled) {
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-ai-eye:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.wpsp-dash .wpsp-ai-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wpsp-dash .wpsp-ai-btn.is-primary {
+    border-color: var(--d-brand);
+    background: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-ai-btn.is-primary:hover:not(:disabled) {
+    border-color: var(--d-brand-hover);
+    background: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-ai-btn.is-danger {
+    color: var(--d-danger);
+}
+
+.wpsp-dash .wpsp-ai-btn.is-danger:hover:not(:disabled) {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+}
+
+.wpsp-dash .wpsp-ai-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wpsp-dash :is(.wpsp-ai-btn, .wpsp-ai-eye, .wpsp-ai-undo):focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+.wpsp-dash .wpsp-ai-result {
+    margin: 10px 0 0;
+    padding: 7px 10px;
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-bg-2);
+    color: var(--d-ink-2);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.wpsp-dash .wpsp-ai-result.is-ok {
+    border-color: #a7e3c8;
+    background: #ecfdf5;
+    color: #065f46;
+}
+
+.wpsp-dash .wpsp-ai-result.is-error {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+    color: var(--d-danger-dark);
+}
+
+.wpsp-dash .wpsp-ai-undo {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--d-brand-hover);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-ai-undo:hover {
+    text-decoration: underline;
+}
