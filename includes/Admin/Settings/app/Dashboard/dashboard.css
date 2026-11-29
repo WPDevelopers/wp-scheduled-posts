@@ -523,6 +523,143 @@
     color: var(--d-brand-hover);
 }
 
+/* row actions */
+.wpsp-d-actions {
+    display: inline-flex;
+    gap: 6px;
+}
+
+button.wpsp-d-icon-btn {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.wpsp-d-icon-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.wpsp-d-icon-btn:focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* "Scheduled type" */
+.wpsp-d-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.wpsp-d-badge.is-sched {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+}
+
+.wpsp-d-badge.is-missed {
+    border-color: var(--d-danger-border);
+    background: var(--d-danger-soft);
+    color: var(--d-danger);
+}
+
+.wpsp-d-badge.is-share {
+    border-color: #a7e3c8;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+/* result of the last row action */
+.wpsp-d-notice:empty {
+    display: none;
+}
+
+.wpsp-d-notice {
+    margin: 0;
+    padding: 9px 22px;
+    border-bottom: 1px solid #a7e3c8;
+    background: #ecfdf5;
+    color: #065f46;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* confirm window (native dialog) */
+.wpsp-d-dialog {
+    width: min(440px, calc(100vw - 32px));
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: 0 20px 60px rgba(20, 26, 36, 0.3);
+    color: var(--d-ink-2);
+}
+
+.wpsp-d-dialog::backdrop {
+    background: rgba(20, 26, 36, 0.45);
+}
+
+.wpsp-d-dialog form {
+    padding: 20px 22px;
+}
+
+.wpsp-d-dialog h2 {
+    margin: 0 0 8px;
+    color: var(--d-ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.wpsp-d-dialog p {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.wpsp-d-dialog-field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 14px;
+    color: var(--d-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.wpsp-d-dialog-field small {
+    color: var(--d-muted);
+    font-weight: 500;
+}
+
+.wpsp-d-dialog-field input {
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.wpsp-d-dialog-field input:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-d-dialog-error {
+    padding: 8px 10px;
+    border: 1px solid var(--d-danger-border);
+    border-radius: 8px;
+    background: var(--d-danger-soft);
+    color: var(--d-danger-dark);
+}
+
+.wpsp-d-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
 .wpsp-d-empty {
     padding: 36px 22px;
     text-align: center;
@@ -599,7 +736,8 @@
         grid-template-columns: 1fr;
     }
 
-    .wpsp-d-table .col-type {
+    .wpsp-d-table .col-type,
+    .wpsp-d-table .col-stype {
         display: none;
     }
 

@@ -42,7 +42,7 @@ const DashboardApp = ({ rest_path, is_pro, settings_url, calendar_url, new_post_
             )}
             {!is_pro && <ProPromo upgradeUrl={upgrade_url} />}
             <Kpi data={data} loading={loading && !data} isPro={is_pro} />
-            <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} restPath={rest_path} isPro={is_pro} hubUrl={hubUrl} />
+            <PostsPanel data={data} loading={loading && !data} calendarUrl={calendar_url} newPostUrl={new_post_url} restPath={rest_path} isPro={is_pro} hubUrl={hubUrl} onChanged={load} />
         </Shell>
     );
 };

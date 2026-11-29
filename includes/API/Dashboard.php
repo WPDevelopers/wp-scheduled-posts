@@ -61,6 +61,18 @@ class Dashboard {
                 ],
             ],
         ] );
+        // Row actions on the Dashboard: publish now, take out of the queue, move to another time.
+        register_rest_route( WPSP_PLUGIN_SLUG . '/v1', '/dashboard/posts/(?P<id>\d+)/(?P<action>publish|unschedule|reschedule)', [
+            'methods'             => \WP_REST_Server::CREATABLE,
+            'callback'            => [ $this, 'post_action' ],
+            'permission_callback' => [ $this, 'permission_check' ],
+            'args'                => [
+                'publish_at' => [
+                    'type'    => 'string',
+                    'default' => '',
+                ],
+            ],
+        ] );
     }
 
     /**
@@ -239,6 +251,64 @@ class Dashboard {
     }
 
     /**
+     * A row action. Only posts in the queue (future), the ones this page lists; the ability classes check the
+     * capability, the managed post types and the status again.
+     *
+     * @param \WP_REST_Request $request
+     * @return array|\WP_Error
+     */
+    public function post_action( $request ) {
+        $id   = (int) $request['id'];
+        $post = get_post( $id );
+        if ( ! $post || 'future' !== $post->post_status ) {
+            return new \WP_Error(
+                'wpsp_not_scheduled',
+                __( 'This post is no longer scheduled. Reload the Dashboard to see its current state.', 'wp-scheduled-posts' ),
+                [ 'status' => 409 ]
+            );
+        }
+        switch ( $request['action'] ) {
+            case 'publish':
+                $result = ( new \WPSP\Abilities\Schedule\PublishNow() )->execute( [ 'post_id' => $id, 'confirm' => true ] );
+                break;
+            case 'unschedule':
+                $result = ( new \WPSP\Abilities\Schedule\UnschedulePost() )->execute( [ 'post_id' => $id ] );
+                break;
+            default:
+                $result = ( new DashboardReschedule() )->run( $id, (string) $request['publish_at'] );
+        }
+        if ( is_wp_error( $result ) ) {
+            return $result;
+        }
+        return [ 'ok' => true, 'post' => isset( $result['post'] ) ? $result['post'] : null ];
+    }
+
+    /**
+     * Networks that would share a post when it goes live: switched on and with at least one active profile.
+     *
+     * @return bool
+     */
+    private function sharing_on() {
+        static $on = null;
+        if ( null !== $on ) {
+            return $on;
+        }
+        $on = false;
+        foreach ( [ 'facebook', 'twitter', 'linkedin', 'pinterest', 'instagram', 'medium', 'threads', 'bluesky', 'mastodon' ] as $network ) {
+            if ( ! Helper::get_settings( $network . '_profile_status' ) ) {
+                continue;
+            }
+            foreach ( (array) Helper::get_settings( $network . '_profile_list' ) as $profile ) {
+                if ( ! empty( $profile->status ) || ( is_array( $profile ) && ! empty( $profile['status'] ) ) ) {
+                    $on = true;
+                    return $on;
+                }
+            }
+        }
+        return $on;
+    }
+
+    /**
      * @param \WP_Post[] $posts
      * @return array
      */
@@ -258,6 +328,14 @@ class Dashboard {
                 'author'     => $author ? $author->display_name : '',
                 'date_gmt'   => gmdate( 'Y-m-d\TH:i:s\Z', $time ),
                 'edit_url'   => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+                'view_url'   => (string) get_preview_post_link( $post ),
+                // "Scheduled type": what else happens to the post (Pro's unpublish / republish dates, social sharing).
+                'schedule'   => [
+                    'unpublish' => '' !== (string) get_post_meta( $post->ID, '_wpscp_schedule_draft_date', true ),
+                    'republish' => '' !== (string) get_post_meta( $post->ID, '_wpscp_schedule_republish_date', true ),
+                    'share'     => $this->sharing_on() && ! get_post_meta( $post->ID, '_wpscppro_dont_share_socialmedia', true ),
+                ],
+                'can_publish' => current_user_can( 'publish_post', $post->ID ),
             ];
         }
         return $rows;
