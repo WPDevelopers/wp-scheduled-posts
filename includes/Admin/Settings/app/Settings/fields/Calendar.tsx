@@ -332,7 +332,7 @@ export default function Calendar(props) {
               options={Object.values(props.post_types || [])}
               value={selectedPostType}
               onChange={setSelectedPostType}
-              placeholder={summarize(selectedPostType, __("All post types", "wp-scheduled-posts"), __("No post types", "wp-scheduled-posts"))}
+              placeholder={summarize(selectedPostType, __("All post types", "wp-scheduled-posts"))}
               aria-label={__("Post types", "wp-scheduled-posts")}
             />
           </div>}

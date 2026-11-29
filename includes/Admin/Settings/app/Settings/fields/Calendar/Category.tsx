@@ -34,7 +34,7 @@ const CategorySelect = ({ selectedPostType, onChange, showTags = false, summary 
             setSelectedCategories([...value]);
             onChange([...value]);
         }}
-        placeholder={summary ? summarize(selectedCategories, __("All categories", "wp-scheduled-posts"), __("No categories", "wp-scheduled-posts")) : __("Select Category", "wp-scheduled-posts")}
+        placeholder={summary ? summarize(selectedCategories, __("All categories", "wp-scheduled-posts")) : __("Select Category", "wp-scheduled-posts")}
         showTags={showTags}
       />
     </>

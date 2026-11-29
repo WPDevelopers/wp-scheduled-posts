@@ -64,10 +64,10 @@ export const getEndDate = (startDate: Date, endDate: string) => {
   return end;
 }
 
-/** What a multi-select holds, in a few words: "All …" when All is picked, "None" when empty, else the labels. */
-export const summarize = (value: { label: string; value: string }[] = [], all: string, none: string) => {
-  if (value.some((item) => item.value === 'all')) {
+/** What a multi-select holds, in a few words: "All …" when All is picked or nothing is (the server then shows all), else the labels. */
+export const summarize = (value: { label: string; value: string }[] = [], all: string) => {
+  if (!value.length || value.some((item) => item.value === 'all')) {
     return all;
   }
-  return value.length ? value.map((item) => item.label).join(', ') : none;
+  return value.map((item) => item.label).join(', ');
 };
