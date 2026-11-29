@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SchedulePress 5.4.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/release-5.4.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/feat-85034-new-dashboard\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T12:10:15+00:00\n"
+"POT-Creation-Date: 2026-11-29T20:46:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-scheduled-posts\n"
@@ -26,6 +26,10 @@ msgstr ""
 #: includes/Admin/Menu.php:36
 #: assets/js/gutenberg.js:25
 #: assets/js/gutenberg.js:154
+#: includes/Admin/Settings/app/Shell/Sidebar.jsx:43
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
 msgid "SchedulePress"
 msgstr ""
 
@@ -577,7 +581,7 @@ msgid "The caption is too long for %1$s: the limit is %2$d characters and this i
 msgstr ""
 
 #: includes/Admin.php:127
-#: includes/Admin/Menu.php:37
+#: includes/Admin/Menu.php:39
 msgid "Settings"
 msgstr ""
 
@@ -622,6 +626,11 @@ msgid "WPSP Logo"
 msgstr ""
 
 #: includes/Admin.php:491
+#: includes/Admin/Settings/app/Settings/fields/Social/DashModal.jsx:31
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:244
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:11
 #: src/components/modals/ProPopup.js:22
 #: src/components/modals/socialTemplates/AICaptionDrawer.js:525
 msgid "Close"
@@ -639,6 +648,8 @@ msgid "Publish On"
 msgstr ""
 
 #: includes/Admin.php:550
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:182
+#: includes/Admin/Settings/assets/js/onboarding.js:2
 msgid "Next"
 msgstr ""
 
@@ -657,15 +668,16 @@ msgstr ""
 
 #: includes/Admin.php:567
 #: includes/Admin.php:577
+#: src/components/Content/Settings.js:17
 msgid "Schedule"
 msgstr ""
 
 #: includes/Admin.php:568
 #: includes/Admin.php:570
 #: includes/Admin.php:579
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:405
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:419
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:521
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:421
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:439
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:541
 msgid "Update"
 msgstr ""
 
@@ -698,9 +710,13 @@ msgid "Republish On"
 msgstr ""
 
 #: includes/Admin.php:666
-#: includes/Admin/Settings.php:194
-#: includes/Admin/Settings.php:1831
-#: includes/Admin/Settings.php:1852
+#: includes/Admin/Settings.php:1994
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:63
+#: includes/Admin/Settings/app/Shell/proFeatures.js:7
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
 #: src/components/Settings/SchedulingOptions.js:58
 msgid "Advanced Schedule"
 msgstr ""
@@ -718,7 +734,7 @@ msgstr ""
 #: includes/Admin.php:1068
 #: includes/Admin.php:1109
 #: includes/Admin.php:1149
-#: includes/Admin/Settings/assets/js/admin.js:1
+#: includes/Admin/Settings/assets/js/admin.js:15
 msgid "Default"
 msgstr ""
 
@@ -749,14 +765,17 @@ msgid "It seems you haven't connected any profile/page in your <a href=\"%1$s\">
 msgstr ""
 
 #: includes/Admin.php:874
-#: includes/Admin/Settings/assets/js/admin.js:1
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:28
+#: includes/Admin/Settings/assets/js/admin.js:8
 #: src/components/Content/ShareNowStatusModal.js:34
 #: src/components/Content/ShareNowStatusModal.js:36
 msgid "Profile"
 msgstr ""
 
 #: includes/Admin.php:879
-#: includes/Admin/Settings/assets/js/admin.js:1
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:23
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:31
+#: includes/Admin/Settings/assets/js/admin.js:8
 #: src/components/Content/ShareNowStatusModal.js:34
 msgid "Page"
 msgstr ""
@@ -877,9 +896,28 @@ msgstr ""
 msgid "How to run WP-Cron from the server"
 msgstr ""
 
-#: includes/Admin/Menu.php:61
-#: includes/Admin/Menu.php:64
-#: includes/Admin/Settings.php:435
+#: includes/Admin/Menu.php:38
+#: includes/Admin/Settings/Assets.php:238
+#: includes/Admin/Settings/app/Dashboard/DashboardApp.jsx:33
+#: includes/Admin/Settings/app/Settings/SettingsShell.jsx:38
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:35
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Menu.php:42
+#: includes/Admin/Settings/Assets.php:31
+msgid "SchedulePress Setup"
+msgstr ""
+
+#: includes/Admin/Menu.php:88
+#: includes/Admin/Menu.php:91
+#: includes/Admin/Settings.php:571
+#: includes/Admin/Settings/Assets.php:223
 msgid "Calendar"
 msgstr ""
 
@@ -897,821 +935,1088 @@ msgstr ""
 msgid "Heads up, Please backup before upgrade!"
 msgstr ""
 
-#: includes/Admin/Settings.php:141
+#. translators: %s: social network name
+#: includes/Admin/Settings.php:76
+#, php-format
+msgid "How your posts read when SchedulePress shares them to %s."
+msgstr ""
+
+#: includes/Admin/Settings.php:78
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:47
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Read the docs"
+msgstr ""
+
+#: includes/Admin/Settings.php:117
+msgid "Adds Open Graph tags to your pages, so Facebook shows the right title, image and text."
+msgstr ""
+
+#: includes/Admin/Settings.php:118
+msgid "Adds the post's categories to {tags} as hashtags."
+msgstr ""
+
+#: includes/Admin/Settings.php:119
+msgid "Which text fills {content}."
+msgstr ""
+
+#: includes/Admin/Settings.php:120
+msgid "How many times one post can be shared to each profile. 0 = no limit."
+msgstr ""
+
+#: includes/Admin/Settings.php:121
+msgid "Leaves out style code when the post content is shared."
+msgstr ""
+
+#: includes/Admin/Settings.php:122
+msgid "Attaches the featured image to the post."
+msgstr ""
+
+#: includes/Admin/Settings.php:123
+msgid "Uses the featured image as the Pin image."
+msgstr ""
+
+#: includes/Admin/Settings.php:126
+msgid "Link: only the link preview, the template is not used. Status: only the text. Status + Link: the text with a link preview."
+msgstr ""
+
+#: includes/Admin/Settings.php:128
+msgid "Link: the text with a link card. Status: only the text. Media: the text with the featured image."
+msgstr ""
+
+#. translators: %s: highest allowed number of characters
+#: includes/Admin/Settings.php:133
+#, php-format
+msgid "Longest shared text, in characters (up to %s). X counts a link as 23."
+msgstr ""
+
+#. translators: %s: highest allowed number of characters
+#: includes/Admin/Settings.php:135
+#, php-format
+msgid "Longest shared text, in characters (up to %s)."
+msgstr ""
+
+#: includes/Admin/Settings.php:148
+msgid "Share template"
+msgstr ""
+
+#: includes/Admin/Settings.php:149
+msgid "Click a tag to add it. Each tag starts a new line in the shared text."
+msgstr ""
+
+#: includes/Admin/Settings.php:273
 msgid "Layout"
 msgstr ""
 
-#: includes/Admin/Settings.php:163
+#: includes/Admin/Settings.php:295
+#: includes/Admin/Settings/Assets.php:222
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Settings.php:179
-msgid "View All Features"
+#: includes/Admin/Settings.php:303
+msgid "Visibility & Dashboard Display"
 msgstr ""
 
-#: includes/Admin/Settings.php:184
-msgid "Auto/Manual Scheduler"
+#: includes/Admin/Settings.php:304
+msgid "Where scheduled posts appear inside the WP admin."
 msgstr ""
 
-#: includes/Admin/Settings.php:189
-msgid "Missed Schedule Handler"
-msgstr ""
-
-#: includes/Admin/Settings.php:199
-msgid "Premium Support"
-msgstr ""
-
-#: includes/Admin/Settings.php:204
-#: includes/Admin/Settings.php:221
+#: includes/Admin/Settings.php:313
 msgid "Show Scheduled Posts in Dashboard Widget"
 msgstr ""
 
-#: includes/Admin/Settings.php:212
-msgid "General Settings"
+#: includes/Admin/Settings.php:314
+msgid "Display a quick widget on the WordPress dashboard."
 msgstr ""
 
-#: includes/Admin/Settings.php:228
+#: includes/Admin/Settings.php:321
 msgid "Show Scheduled Posts in Sitewide Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:235
+#: includes/Admin/Settings.php:322
+msgid "Appears on the front-end admin bar across the site."
+msgstr ""
+
+#: includes/Admin/Settings.php:329
 msgid "Show Scheduled Posts in Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:241
-#: includes/Admin/Settings.php:414
-msgid "Show Post Types:"
+#: includes/Admin/Settings.php:330
+msgid "Quick access dropdown inside the WP admin top bar."
 msgstr ""
 
-#: includes/Admin/Settings.php:251
-msgid "Allow Taxonomy as Tags:"
+#: includes/Admin/Settings.php:337
+msgid "Custom Item Template for Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:261
-msgid "Show Categories:"
-msgstr ""
-
-#: includes/Admin/Settings.php:270
-msgid "Allow users:"
-msgstr ""
-
-#: includes/Admin/Settings.php:281
-msgid "Calendar Default Schedule Time:"
-msgstr ""
-
-#: includes/Admin/Settings.php:289
-msgid "Custom item template for scheduled posts list in the admin bar:"
-msgstr ""
-
-#: includes/Admin/Settings.php:300
-msgid "Item template:"
-msgstr ""
-
-#: includes/Admin/Settings.php:302
-msgid "For item template use %TITLE% for the post title, %AUTHOR% for post author, and %DATE% for post scheduled date-time. You can use HTML tags with styles also."
-msgstr ""
-
-#: includes/Admin/Settings.php:309
-msgid "Title length:"
-msgstr ""
-
-#: includes/Admin/Settings.php:317
-msgid "Date format:"
-msgstr ""
-
-#: includes/Admin/Settings.php:326
-msgid "Show Publish Post Immediately Button"
-msgstr ""
-
-#: includes/Admin/Settings.php:328
-msgid "Immediately Publish Button only shows for Scheduled Post, after Enabling this option"
-msgstr ""
-
-#: includes/Admin/Settings.php:334
-msgid "Add UTM Tags to Shared Links"
-msgstr ""
-
-#: includes/Admin/Settings.php:336
-msgid "Adds utm_source (the network), utm_medium=social and utm_campaign=schedulepress to the link of each social share, so Google Analytics shows which network sent the visit. A link that already has UTM tags is left as it is."
-msgstr ""
-
-#: includes/Admin/Settings.php:342
-msgid "Show Scheduled Posts in Elementor"
+#: includes/Admin/Settings.php:348
+msgid "Item template"
 msgstr ""
 
 #: includes/Admin/Settings.php:349
-msgid "Show Elementor Section Schedule"
+msgid "Use %TITLE% for the post title, %AUTHOR% for the author and %DATE% for the scheduled time. HTML is allowed."
 msgstr ""
 
-#: includes/Admin/Settings.php:352
-msgid "Schedule any Section of a Page/Post in Elementor with SchedulePress"
+#: includes/Admin/Settings.php:357
+msgid "Title length"
 msgstr ""
 
-#: includes/Admin/Settings.php:353
-#: includes/Admin/Settings.php:361
-#: includes/Admin/Settings.php:369
-#: includes/Admin/Settings.php:397
-#: includes/Admin/Settings.php:407
-msgid "Upgrade to Premium"
+#: includes/Admin/Settings.php:358
+msgid "Maximum characters shown per item."
 msgstr ""
 
-#: includes/Admin/Settings.php:359
-msgid "Post Republish and Unpublish"
+#: includes/Admin/Settings.php:366
+msgid "Date format"
 msgstr ""
 
-#: includes/Admin/Settings.php:368
-msgid "Active Republish Social Share"
+#: includes/Admin/Settings.php:367
+msgid "PHP date format for the scheduled time."
+msgstr ""
+
+#: includes/Admin/Settings.php:378
+msgid "Content & Taxonomy Filters"
+msgstr ""
+
+#: includes/Admin/Settings.php:379
+msgid "Pick which post types and taxonomies SchedulePress should manage."
+msgstr ""
+
+#: includes/Admin/Settings.php:385
+#: includes/Admin/Settings.php:519
+msgid "Show Post Types"
 msgstr ""
 
 #: includes/Admin/Settings.php:386
-msgid "Enhanced Post Publishing and Sharing Options:"
+msgid "SchedulePress will load for the selected post types only."
 msgstr ""
 
 #: includes/Admin/Settings.php:396
+msgid "Allow Taxonomy as Tags"
+msgstr ""
+
+#: includes/Admin/Settings.php:397
+msgid "Terms of these taxonomies are added as hashtags when a post is shared."
+msgstr ""
+
+#: includes/Admin/Settings.php:407
+msgid "Show Categories"
+msgstr ""
+
+#: includes/Admin/Settings.php:408
+msgid "Limit the categories offered in the Calendar."
+msgstr ""
+
+#: includes/Admin/Settings.php:420
+msgid "Elementor Integration"
+msgstr ""
+
+#: includes/Admin/Settings.php:421
+msgid "Behavior of SchedulePress inside the Elementor editor."
+msgstr ""
+
+#: includes/Admin/Settings.php:428
+msgid "Show Scheduled Posts in Elementor"
+msgstr ""
+
+#: includes/Admin/Settings.php:429
+msgid "Adds the SchedulePress panel to the Elementor editor."
+msgstr ""
+
+#: includes/Admin/Settings.php:436
+msgid "Show Elementor Section Schedule"
+msgstr ""
+
+#: includes/Admin/Settings.php:437
+msgid "Schedule any section of a page or post in Elementor."
+msgstr ""
+
+#: includes/Admin/Settings.php:440
+#: includes/Admin/Settings.php:459
+#: includes/Admin/Settings.php:468
+#: includes/Admin/Settings.php:502
+#: includes/Admin/Settings.php:512
+msgid "Upgrade to Premium"
+msgstr ""
+
+#: includes/Admin/Settings.php:448
+msgid "Publishing Controls"
+msgstr ""
+
+#: includes/Admin/Settings.php:449
+msgid "Fine-tune how and when content goes live, and manage republishing behaviour."
+msgstr ""
+
+#: includes/Admin/Settings.php:456
+msgid "Post Republish and Unpublish"
+msgstr ""
+
+#: includes/Admin/Settings.php:457
+msgid "Schedule a post to be republished or taken down at a set time."
+msgstr ""
+
+#: includes/Admin/Settings.php:466
+#: includes/Admin/Settings/app/Shell/proFeatures.js:10
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Active Republish Social Share"
+msgstr ""
+
+#: includes/Admin/Settings.php:467
+msgid "Share the post to your social profiles again each time it is republished."
+msgstr ""
+
+#: includes/Admin/Settings.php:476
+msgid "Show Publish Post Immediately Button"
+msgstr ""
+
+#: includes/Admin/Settings.php:477
+msgid "Adds a one-click \"Publish now\" button to scheduled posts."
+msgstr ""
+
+#: includes/Admin/Settings.php:484
+msgid "Add UTM Tags to Shared Links"
+msgstr ""
+
+#: includes/Admin/Settings.php:485
+msgid "Tags each shared link so Google Analytics shows which network sent the visit. Links that already have UTM tags are left as they are."
+msgstr ""
+
+#: includes/Admin/Settings.php:492
+msgid "Enhanced Post Publishing & Sharing Options"
+msgstr ""
+
+#: includes/Admin/Settings.php:500
 msgid "Publish Now with Future Date"
 msgstr ""
 
-#: includes/Admin/Settings.php:398
-msgid "Toggle to enable the option to publish the post now while showing your selected future date."
+#: includes/Admin/Settings.php:501
+msgid "Publish the post now while it shows the future date you picked."
 msgstr ""
 
-#: includes/Admin/Settings.php:406
+#: includes/Admin/Settings.php:510
 msgid "Auto-Share upon Publishing"
 msgstr ""
 
-#: includes/Admin/Settings.php:462
-#: includes/Admin/Settings.php:468
-msgid "Email Notify"
+#: includes/Admin/Settings.php:511
+msgid "Share to your connected social profiles when a post goes live."
 msgstr ""
 
-#: includes/Admin/Settings.php:469
-msgid "To configure Email Notify Settings, check out this <a href=\"https://wpdeveloper.com/docs/email-notification-wordpress\" target=\"_blank\">Doc</a>"
+#: includes/Admin/Settings.php:520
+msgid "The two options above work for these post types."
 msgstr ""
 
-#: includes/Admin/Settings.php:483
-msgid "Notify User when a post is \"Under Review\""
+#: includes/Admin/Settings.php:539
+msgid "Defaults & Permissions"
 msgstr ""
 
-#: includes/Admin/Settings.php:489
-#: includes/Admin/Settings.php:553
-msgid "Role:"
-msgstr ""
-
-#: includes/Admin/Settings.php:502
-#: includes/Admin/Settings.php:567
-msgid "Username:"
-msgstr ""
-
-#: includes/Admin/Settings.php:515
-#: includes/Admin/Settings.php:581
-msgid "Email:"
-msgstr ""
-
-#: includes/Admin/Settings.php:531
-msgid "Notify Author when a post is \"Rejected\""
+#: includes/Admin/Settings.php:540
+msgid "Default schedule timing and who can use SchedulePress."
 msgstr ""
 
 #: includes/Admin/Settings.php:546
-msgid "Notify User when a post is \"Scheduled\""
+msgid "Allow Users"
 msgstr ""
 
-#: includes/Admin/Settings.php:597
-msgid "Notify Author when a Scheduled Post is \"Published\""
+#: includes/Admin/Settings.php:547
+msgid "User roles that can access SchedulePress features."
 msgstr ""
 
-#: includes/Admin/Settings.php:604
-msgid "Notify Author when a post is \"Published\""
+#: includes/Admin/Settings.php:558
+msgid "Calendar Default Schedule Time"
 msgstr ""
 
-#: includes/Admin/Settings.php:615
+#: includes/Admin/Settings.php:559
+msgid "New posts on the Calendar use this time by default."
+msgstr ""
+
+#: includes/Admin/Settings.php:598
+#: includes/Admin/Settings/Assets.php:224
+msgid "Email Notify"
+msgstr ""
+
+#: includes/Admin/Settings.php:606
+msgid "Editorial Workflow"
+msgstr ""
+
+#: includes/Admin/Settings.php:607
+msgid "Alerts triggered while a post moves through review."
+msgstr ""
+
+#: includes/Admin/Settings.php:621
+msgid "Post submitted for Review"
+msgstr ""
+
 #: includes/Admin/Settings.php:622
+msgid "Emails the people below when a post is submitted for review."
+msgstr ""
+
+#: includes/Admin/Settings.php:629
+#: includes/Admin/Settings.php:719
+msgid "Send to"
+msgstr ""
+
+#: includes/Admin/Settings.php:636
+#: includes/Admin/Settings.php:726
+msgid "Roles"
+msgstr ""
+
+#: includes/Admin/Settings.php:637
+#: includes/Admin/Settings.php:727
+msgid "Everyone with these roles."
+msgstr ""
+
+#: includes/Admin/Settings.php:651
+#: includes/Admin/Settings.php:741
+msgid "Specific users"
+msgstr ""
+
+#: includes/Admin/Settings.php:652
+#: includes/Admin/Settings.php:742
+msgid "Users picked by username."
+msgstr ""
+
+#: includes/Admin/Settings.php:666
+#: includes/Admin/Settings.php:756
+msgid "Emails"
+msgstr ""
+
+#: includes/Admin/Settings.php:667
+#: includes/Admin/Settings.php:757
+msgid "Users picked by email address."
+msgstr ""
+
+#: includes/Admin/Settings.php:685
+msgid "Post Rejected after Review"
+msgstr ""
+
+#: includes/Admin/Settings.php:686
+msgid "Emails the author when a post under review is moved to the trash."
+msgstr ""
+
+#: includes/Admin/Settings.php:695
+msgid "Scheduling & Publishing"
+msgstr ""
+
+#: includes/Admin/Settings.php:696
+msgid "Alerts triggered when content is queued or goes live."
+msgstr ""
+
+#: includes/Admin/Settings.php:711
+msgid "Post Scheduled"
+msgstr ""
+
+#: includes/Admin/Settings.php:712
+msgid "Emails the people below and the author when a post is scheduled."
+msgstr ""
+
+#: includes/Admin/Settings.php:775
+msgid "Scheduled Post went Live"
+msgstr ""
+
+#: includes/Admin/Settings.php:776
+msgid "Emails the author when a scheduled post goes live."
+msgstr ""
+
+#: includes/Admin/Settings.php:783
+msgid "Post Published"
+msgstr ""
+
+#: includes/Admin/Settings.php:784
+msgid "Emails the author whenever a post is published."
+msgstr ""
+
+#: includes/Admin/Settings.php:795
+#: includes/Admin/Settings.php:802
+#: includes/Admin/Settings/Assets.php:226
+#: includes/Admin/Settings/app/Shell/pages.js:10
+#: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Social Profile"
 msgstr ""
 
-#: includes/Admin/Settings.php:630
-#: includes/Admin/Settings.php:852
+#: includes/Admin/Settings.php:810
+#: includes/Admin/Settings.php:1033
+#: includes/Admin/Settings/Assets.php:154
 #: includes/Social/Facebook.php:485
 #: includes/Social/InstantShare.php:113
 msgid "Facebook"
 msgstr ""
 
 #. translators: %s is the URL of the documentation page for configuring Facebook Social Profile.
-#: includes/Admin/Settings.php:634
+#: includes/Admin/Settings.php:814
 #, php-format
 msgid "You can enable/disable Facebook social share. To configure Facebook Social Profile, check out this <a target=\"_blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:637
+#: includes/Admin/Settings.php:817
 msgid "Copy this and paste it in your facebook app Callback url field."
 msgstr ""
 
 #. translators: 1: URL of the documentation page for Facebook configuration. 2: URL of the Facebook Developers page to retrieve API keys.
-#: includes/Admin/Settings.php:643
+#: includes/Admin/Settings.php:823
 #, php-format
 msgid "For details on Facebook configuration, check out this <a target=\"_blank\" href=\"%1$s\">Doc</a>.<br> <a target=\"_blank\" href=\"%2$s\">Click here</a> to Retrieve Your API Keys from your Facebook account."
 msgstr ""
 
-#: includes/Admin/Settings.php:654
-#: includes/Admin/Settings.php:973
+#: includes/Admin/Settings.php:834
+#: includes/Admin/Settings.php:1154
 #: includes/Social/InstantShare.php:131
 msgid "Twitter"
 msgstr ""
 
 #. translators: %s is the URL of the documentation page for configuring Twitter Social Profile.
-#: includes/Admin/Settings.php:659
+#: includes/Admin/Settings.php:839
 #, php-format
 msgid "You can enable/disable Twitter social share. To configure Twitter Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:664
+#: includes/Admin/Settings.php:844
 msgid "Copy this and paste it in your twitter app Callback url field."
 msgstr ""
 
 #. translators: 1: URL of the documentation page for Twitter configuration. 2: URL of the Twitter Developers page to retrieve API keys.
-#: includes/Admin/Settings.php:670
+#: includes/Admin/Settings.php:850
 #, php-format
 msgid "For details on Twitter configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Twitter account."
 msgstr ""
 
-#: includes/Admin/Settings.php:681
-#: includes/Admin/Settings.php:1071
+#: includes/Admin/Settings.php:861
+#: includes/Admin/Settings.php:1252
+#: includes/Admin/Settings/Assets.php:156
 msgid "LinkedIn"
 msgstr ""
 
 #. translators: %s: Link to documentation for LinkedIn social share
-#: includes/Admin/Settings.php:685
+#: includes/Admin/Settings.php:865
 #, php-format
 msgid "You can enable/disable LinkedIn social share. To configure LinkedIn Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:688
+#: includes/Admin/Settings.php:868
 msgid "Copy this and paste it in your linkedin app Callback url field."
 msgstr ""
 
 #. translators: 1: Link to documentation for LinkedIn configuration, 2: Link to LinkedIn developer portal
-#: includes/Admin/Settings.php:690
+#: includes/Admin/Settings.php:870
 #, php-format
 msgid "For details on LinkedIn configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your LinkedIn account."
 msgstr ""
 
-#: includes/Admin/Settings.php:698
-#: includes/Admin/Settings.php:1182
+#: includes/Admin/Settings.php:878
+#: includes/Admin/Settings.php:1363
+#: includes/Admin/Settings/Assets.php:159
 #: includes/Social/InstantShare.php:176
 msgid "Pinterest"
 msgstr ""
 
 #. translators: %s: Link to documentation for Pinterest social share
-#: includes/Admin/Settings.php:702
+#: includes/Admin/Settings.php:882
 #, php-format
 msgid "You can enable/disable Pinterest social share. To configure Pinterest Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:705
+#: includes/Admin/Settings.php:885
 msgid "Add this URL in the Redirect URLs field of your Pinterest app."
 msgstr ""
 
 #. translators: 1: Link to documentation for Pinterest configuration, 2: Link to Pinterest developer portal
-#: includes/Admin/Settings.php:707
+#: includes/Admin/Settings.php:887
 #, php-format
 msgid "For details on Pinterest configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Pinterest account."
 msgstr ""
 
-#: includes/Admin/Settings.php:715
-#: includes/Admin/Settings.php:1281
+#: includes/Admin/Settings.php:895
+#: includes/Admin/Settings.php:1462
+#: includes/Admin/Settings/Assets.php:158
 #: includes/Social/Facebook.php:485
 #: includes/Social/InstantShare.php:227
 msgid "Instagram"
 msgstr ""
 
 #. translators: %s: Link to documentation for Instagram social share
-#: includes/Admin/Settings.php:719
+#: includes/Admin/Settings.php:899
 #, php-format
 msgid "You can enable/disable Instagram social share. To configure Instagram Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:722
+#: includes/Admin/Settings.php:902
 msgid "Add this URL as the redirect URL of your Meta app's Unified Login configuration, and to Facebook Login for Business › Valid OAuth Redirect URIs."
 msgstr ""
 
 #. translators: 1: Link to documentation for Instagram configuration, 2: Link to Facebook developer portal
-#: includes/Admin/Settings.php:724
+#: includes/Admin/Settings.php:904
 #, php-format
 msgid "For details on Instagram configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Instagram account."
 msgstr ""
 
-#: includes/Admin/Settings.php:732
-#: includes/Admin/Settings.php:1371
+#: includes/Admin/Settings.php:912
+#: includes/Admin/Settings.php:1552
+#: includes/Admin/Settings/Assets.php:160
 #: includes/Social/InstantShare.php:248
 msgid "Medium"
 msgstr ""
 
 #. translators: %s: Link to documentation for Medium social share
-#: includes/Admin/Settings.php:736
+#: includes/Admin/Settings.php:916
 #, php-format
 msgid "You can enable/disable Medium social share. To configure Medium Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:739
-#: includes/Admin/Settings.php:756
+#: includes/Admin/Settings.php:919
+#: includes/Admin/Settings.php:936
 msgid "Add this URL in the Redirect URLs field of your Medium app."
 msgstr ""
 
 #. translators: 1: Link to documentation for Medium configuration, 2: Link to Medium settings
-#: includes/Admin/Settings.php:741
+#: includes/Admin/Settings.php:921
 #, php-format
 msgid "Medium no longer issues new integration tokens, so only an account that already has one can connect. For details on Medium configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to find your existing integration token in your Medium settings."
 msgstr ""
 
-#: includes/Admin/Settings.php:749
-#: includes/Admin/Settings.php:1461
+#: includes/Admin/Settings.php:929
+#: includes/Admin/Settings.php:1642
+#: includes/Admin/Settings/Assets.php:157
 #: includes/Social/InstantShare.php:268
 msgid "Threads"
 msgstr ""
 
 #. translators: %s: Link to documentation for Threads social share
-#: includes/Admin/Settings.php:753
+#: includes/Admin/Settings.php:933
 #, php-format
 msgid "You can enable/disable Threads social share. To configure Threads Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
 #. translators: 1: Link to documentation for Threads configuration, 2: Link to Facebook developer portal
-#: includes/Admin/Settings.php:758
+#: includes/Admin/Settings.php:938
 #, php-format
 msgid "For details on Threads configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Threads account."
 msgstr ""
 
-#: includes/Admin/Settings.php:771
+#: includes/Admin/Settings.php:951
 #: includes/Social/Platforms.php:309
 msgid "Google Business Profile"
 msgstr ""
 
 #. translators: %s: Link to documentation for Google Business Profile social share
-#: includes/Admin/Settings.php:776
+#: includes/Admin/Settings.php:956
 #, php-format
 msgid "Share your posts to Google Business Profile automatically with SchedulePress Pro. <a target=\"__blank\" href=\"%s\">Learn more</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:783
-#: includes/Admin/Settings.php:1550
+#: includes/Admin/Settings.php:963
+#: includes/Admin/Settings.php:1731
+#: includes/Admin/Settings/Assets.php:161
 #: includes/Social/InstantShare.php:288
 msgid "Bluesky"
 msgstr ""
 
 #. translators: %s: Link to documentation for Bluesky social share
-#: includes/Admin/Settings.php:787
+#: includes/Admin/Settings.php:967
 #, php-format
 msgid "You can enable/disable Bluesky social share. To configure your Bluesky Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:790
+#: includes/Admin/Settings.php:970
 msgid "Connect using your Bluesky handle and an App Password."
 msgstr ""
 
 #. translators: 1: Link to documentation for Bluesky configuration, 2: Link to Bluesky App Passwords settings
-#: includes/Admin/Settings.php:792
+#: includes/Admin/Settings.php:972
 #, php-format
 msgid "Enter your Bluesky handle (e.g. <strong>name.bsky.social</strong>) and an <strong>App Password</strong>. For details, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to create an App Password from your Bluesky account settings."
 msgstr ""
 
-#: includes/Admin/Settings.php:800
-#: includes/Admin/Settings.php:1640
+#: includes/Admin/Settings.php:980
+#: includes/Admin/Settings.php:1821
+#: includes/Admin/Settings/Assets.php:162
 #: includes/Social/InstantShare.php:308
 msgid "Mastodon"
 msgstr ""
 
 #. translators: %s: Link to documentation for Mastodon social share
-#: includes/Admin/Settings.php:804
+#: includes/Admin/Settings.php:984
 #, php-format
 msgid "You can enable/disable Mastodon social share. To configure your Mastodon Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:807
+#: includes/Admin/Settings.php:987
 msgid "Copy this and paste it in your mastodon app Callback url field."
 msgstr ""
 
 #. translators: 1: Link to documentation for Mastodon configuration, 2: Link to the Mastodon docs on creating an access token
-#: includes/Admin/Settings.php:809
+#: includes/Admin/Settings.php:989
 #, php-format
 msgid "Enter your Mastodon instance URL (e.g. <strong>https://mastodon.social</strong>) and an <strong>access token</strong>. For details, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to create a token from <strong>Preferences &rarr; Development</strong>."
 msgstr ""
 
-#: includes/Admin/Settings.php:822
-#: includes/Admin/Settings.php:829
+#: includes/Admin/Settings.php:1002
+#: includes/Admin/Settings/Assets.php:227
+#: includes/Admin/Settings/app/Shell/pages.js:11
+#: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Social Templates"
 msgstr ""
 
-#: includes/Admin/Settings.php:859
+#: includes/Admin/Settings.php:1040
 msgid "Facebook Status Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Facebook configuration
-#: includes/Admin/Settings.php:862
+#: includes/Admin/Settings.php:1043
 #, php-format
 msgid "To configure the Facebook Status Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:875
+#: includes/Admin/Settings.php:1056
 msgid "Facebook Meta Data"
 msgstr ""
 
-#: includes/Admin/Settings.php:876
+#: includes/Admin/Settings.php:1057
 msgid "Add Open Graph metadata to your site head section and other social networks use this data when your pages are shared."
 msgstr ""
 
-#: includes/Admin/Settings.php:881
-#: includes/Admin/Settings.php:1090
+#: includes/Admin/Settings.php:1062
+#: includes/Admin/Settings.php:1271
 msgid "Content Type:"
 msgstr ""
 
-#: includes/Admin/Settings.php:888
-#: includes/Admin/Settings.php:1097
+#: includes/Admin/Settings.php:1069
+#: includes/Admin/Settings.php:1278
 msgid "Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:892
-#: includes/Admin/Settings.php:1101
+#: includes/Admin/Settings.php:1073
+#: includes/Admin/Settings.php:1282
 msgid "Status"
 msgstr ""
 
-#: includes/Admin/Settings.php:896
+#: includes/Admin/Settings.php:1077
 msgid "Status + Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:905
-#: includes/Admin/Settings.php:1004
-#: includes/Admin/Settings.php:1114
-#: includes/Admin/Settings.php:1214
-#: includes/Admin/Settings.php:1304
-#: includes/Admin/Settings.php:1394
-#: includes/Admin/Settings.php:1484
-#: includes/Admin/Settings.php:1573
-#: includes/Admin/Settings.php:1663
+#: includes/Admin/Settings.php:1086
+#: includes/Admin/Settings.php:1185
+#: includes/Admin/Settings.php:1295
+#: includes/Admin/Settings.php:1395
+#: includes/Admin/Settings.php:1485
+#: includes/Admin/Settings.php:1575
+#: includes/Admin/Settings.php:1665
+#: includes/Admin/Settings.php:1754
+#: includes/Admin/Settings.php:1844
 msgid "The categories you select will be used as tags."
 msgstr ""
 
-#: includes/Admin/Settings.php:906
-#: includes/Admin/Settings.php:1005
-#: includes/Admin/Settings.php:1115
-#: includes/Admin/Settings.php:1213
-#: includes/Admin/Settings.php:1303
-#: includes/Admin/Settings.php:1393
-#: includes/Admin/Settings.php:1483
-#: includes/Admin/Settings.php:1572
-#: includes/Admin/Settings.php:1662
+#: includes/Admin/Settings.php:1087
+#: includes/Admin/Settings.php:1186
+#: includes/Admin/Settings.php:1296
+#: includes/Admin/Settings.php:1394
+#: includes/Admin/Settings.php:1484
+#: includes/Admin/Settings.php:1574
+#: includes/Admin/Settings.php:1664
+#: includes/Admin/Settings.php:1753
+#: includes/Admin/Settings.php:1843
 msgid "Add Category as tags"
 msgstr ""
 
-#: includes/Admin/Settings.php:911
-#: includes/Admin/Settings.php:1018
-#: includes/Admin/Settings.php:1120
-#: includes/Admin/Settings.php:1219
-#: includes/Admin/Settings.php:1309
-#: includes/Admin/Settings.php:1399
-#: includes/Admin/Settings.php:1489
-#: includes/Admin/Settings.php:1587
-#: includes/Admin/Settings.php:1677
+#: includes/Admin/Settings.php:1092
+#: includes/Admin/Settings.php:1199
+#: includes/Admin/Settings.php:1301
+#: includes/Admin/Settings.php:1400
+#: includes/Admin/Settings.php:1490
+#: includes/Admin/Settings.php:1580
+#: includes/Admin/Settings.php:1670
+#: includes/Admin/Settings.php:1768
+#: includes/Admin/Settings.php:1858
 msgid "Content Source:"
 msgstr ""
 
-#: includes/Admin/Settings.php:918
-#: includes/Admin/Settings.php:1025
-#: includes/Admin/Settings.php:1127
-#: includes/Admin/Settings.php:1226
-#: includes/Admin/Settings.php:1316
-#: includes/Admin/Settings.php:1406
-#: includes/Admin/Settings.php:1496
-#: includes/Admin/Settings.php:1594
-#: includes/Admin/Settings.php:1684
+#: includes/Admin/Settings.php:1099
+#: includes/Admin/Settings.php:1206
+#: includes/Admin/Settings.php:1308
+#: includes/Admin/Settings.php:1407
+#: includes/Admin/Settings.php:1497
+#: includes/Admin/Settings.php:1587
+#: includes/Admin/Settings.php:1677
+#: includes/Admin/Settings.php:1775
+#: includes/Admin/Settings.php:1865
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:101
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Excerpt"
 msgstr ""
 
-#: includes/Admin/Settings.php:922
-#: includes/Admin/Settings.php:1029
-#: includes/Admin/Settings.php:1131
-#: includes/Admin/Settings.php:1230
-#: includes/Admin/Settings.php:1320
-#: includes/Admin/Settings.php:1410
-#: includes/Admin/Settings.php:1500
-#: includes/Admin/Settings.php:1598
-#: includes/Admin/Settings.php:1688
+#: includes/Admin/Settings.php:1103
+#: includes/Admin/Settings.php:1210
+#: includes/Admin/Settings.php:1312
+#: includes/Admin/Settings.php:1411
+#: includes/Admin/Settings.php:1501
+#: includes/Admin/Settings.php:1591
+#: includes/Admin/Settings.php:1681
+#: includes/Admin/Settings.php:1779
+#: includes/Admin/Settings.php:1869
 msgid "Content"
 msgstr ""
 
-#: includes/Admin/Settings.php:931
-#: includes/Admin/Settings.php:1140
-#: includes/Admin/Settings.php:1239
-#: includes/Admin/Settings.php:1329
-#: includes/Admin/Settings.php:1419
-#: includes/Admin/Settings.php:1509
-#: includes/Admin/Settings.php:1607
-#: includes/Admin/Settings.php:1697
+#: includes/Admin/Settings.php:1112
+#: includes/Admin/Settings.php:1321
+#: includes/Admin/Settings.php:1420
+#: includes/Admin/Settings.php:1510
+#: includes/Admin/Settings.php:1600
+#: includes/Admin/Settings.php:1690
+#: includes/Admin/Settings.php:1788
+#: includes/Admin/Settings.php:1878
 msgid "Status Template Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:940
-#: includes/Admin/Settings.php:1149
-#: includes/Admin/Settings.php:1248
-#: includes/Admin/Settings.php:1338
-#: includes/Admin/Settings.php:1428
-#: includes/Admin/Settings.php:1518
-#: includes/Admin/Settings.php:1616
-#: includes/Admin/Settings.php:1706
+#: includes/Admin/Settings.php:1121
+#: includes/Admin/Settings.php:1330
+#: includes/Admin/Settings.php:1429
+#: includes/Admin/Settings.php:1519
+#: includes/Admin/Settings.php:1609
+#: includes/Admin/Settings.php:1699
+#: includes/Admin/Settings.php:1797
+#: includes/Admin/Settings.php:1887
 msgid "Status Limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:944
+#: includes/Admin/Settings.php:1125
 msgid "Max: 63206"
 msgstr ""
 
-#: includes/Admin/Settings.php:950
-#: includes/Admin/Settings.php:1048
-#: includes/Admin/Settings.php:1159
-#: includes/Admin/Settings.php:1258
-#: includes/Admin/Settings.php:1348
-#: includes/Admin/Settings.php:1438
-#: includes/Admin/Settings.php:1528
-#: includes/Admin/Settings.php:1626
-#: includes/Admin/Settings.php:1716
+#: includes/Admin/Settings.php:1131
+#: includes/Admin/Settings.php:1229
+#: includes/Admin/Settings.php:1340
+#: includes/Admin/Settings.php:1439
+#: includes/Admin/Settings.php:1529
+#: includes/Admin/Settings.php:1619
+#: includes/Admin/Settings.php:1709
+#: includes/Admin/Settings.php:1807
+#: includes/Admin/Settings.php:1897
 msgid "How often to share a post?"
 msgstr ""
 
-#: includes/Admin/Settings.php:953
-#: includes/Admin/Settings.php:1051
-#: includes/Admin/Settings.php:1162
-#: includes/Admin/Settings.php:1261
-#: includes/Admin/Settings.php:1351
-#: includes/Admin/Settings.php:1441
-#: includes/Admin/Settings.php:1531
-#: includes/Admin/Settings.php:1629
-#: includes/Admin/Settings.php:1719
+#: includes/Admin/Settings.php:1134
+#: includes/Admin/Settings.php:1232
+#: includes/Admin/Settings.php:1343
+#: includes/Admin/Settings.php:1442
+#: includes/Admin/Settings.php:1532
+#: includes/Admin/Settings.php:1622
+#: includes/Admin/Settings.php:1712
+#: includes/Admin/Settings.php:1810
+#: includes/Admin/Settings.php:1900
 msgid "Keep zero for no limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:959
-#: includes/Admin/Settings.php:1357
+#: includes/Admin/Settings.php:1140
+#: includes/Admin/Settings.php:1538
 msgid "Remove CSS from content"
 msgstr ""
 
 #. translators: %s: Link to documentation for Twitter configuration
-#: includes/Admin/Settings.php:982
+#: includes/Admin/Settings.php:1163
 #, php-format
 msgid "To configure the Twitter Tweet Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:983
+#: includes/Admin/Settings.php:1164
 msgid "Twitter Tweet Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:995
+#: includes/Admin/Settings.php:1176
 msgid "Tweet Template Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:996
+#: includes/Admin/Settings.php:1177
 msgid "Define how to share the content on Twitter by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1013
+#: includes/Admin/Settings.php:1194
 msgid "Show Post Thumbnail"
 msgstr ""
 
-#: includes/Admin/Settings.php:1038
+#: includes/Admin/Settings.php:1219
 msgid "Tweet Limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:1042
+#: includes/Admin/Settings.php:1223
 msgid "Max: 280"
 msgstr ""
 
-#: includes/Admin/Settings.php:1078
+#: includes/Admin/Settings.php:1259
 msgid "LinkedIn Status Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for LinkedIn configuration
-#: includes/Admin/Settings.php:1080
+#: includes/Admin/Settings.php:1261
 #, php-format
 msgid "To configure the LinkedIn Status Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1105
+#: includes/Admin/Settings.php:1286
 msgid "Media"
 msgstr ""
 
-#: includes/Admin/Settings.php:1142
+#: includes/Admin/Settings.php:1323
 msgid "Define how to share the content on LinkedIn by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1153
+#: includes/Admin/Settings.php:1334
 msgid "Max: 1300"
 msgstr ""
 
-#: includes/Admin/Settings.php:1189
+#: includes/Admin/Settings.php:1370
 msgid "Pinterest Pin Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Pinterest configuration
-#: includes/Admin/Settings.php:1191
+#: includes/Admin/Settings.php:1372
 #, php-format
 msgid "To configure the Pinterest Pin Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1204
+#: includes/Admin/Settings.php:1385
 msgid "Add Image Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:1205
+#: includes/Admin/Settings.php:1386
 msgid "Enable if you want to add the Image link on Pinterest. "
 msgstr ""
 
-#: includes/Admin/Settings.php:1240
+#: includes/Admin/Settings.php:1421
 msgid "Define how to share the content on Pinterest by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1252
-#: includes/Admin/Settings.php:1710
+#: includes/Admin/Settings.php:1433
+#: includes/Admin/Settings.php:1891
 msgid "Max: 500"
 msgstr ""
 
-#: includes/Admin/Settings.php:1288
+#: includes/Admin/Settings.php:1469
 msgid "Instagram Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Instagram configuration
-#: includes/Admin/Settings.php:1290
+#: includes/Admin/Settings.php:1471
 #, php-format
 msgid "To configure the Instagram Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1330
-#: includes/Admin/Settings.php:1420
-#: includes/Admin/Settings.php:1510
+#: includes/Admin/Settings.php:1511
+#: includes/Admin/Settings.php:1601
+#: includes/Admin/Settings.php:1691
 msgid "Define how to share the content on Instagram by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1342
+#: includes/Admin/Settings.php:1523
 msgid "Max: 2100"
 msgstr ""
 
-#: includes/Admin/Settings.php:1378
+#: includes/Admin/Settings.php:1559
 msgid "Medium Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Medium configuration
-#: includes/Admin/Settings.php:1380
+#: includes/Admin/Settings.php:1561
 #, php-format
 msgid "To configure the Medium Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1432
+#: includes/Admin/Settings.php:1613
 msgid "Max: 45000"
 msgstr ""
 
-#: includes/Admin/Settings.php:1468
+#: includes/Admin/Settings.php:1649
 msgid "Threads Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Threads configuration
-#: includes/Admin/Settings.php:1470
+#: includes/Admin/Settings.php:1651
 #, php-format
 msgid "To configure the Threads Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1522
+#: includes/Admin/Settings.php:1703
 msgid "Max: 480"
 msgstr ""
 
-#: includes/Admin/Settings.php:1557
+#: includes/Admin/Settings.php:1738
 msgid "Bluesky Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Bluesky configuration
-#: includes/Admin/Settings.php:1559
+#: includes/Admin/Settings.php:1740
 #, php-format
 msgid "To configure the Bluesky Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1581
-#: includes/Admin/Settings.php:1671
+#: includes/Admin/Settings.php:1762
+#: includes/Admin/Settings.php:1852
 msgid "Show Featured Image"
 msgstr ""
 
-#: includes/Admin/Settings.php:1582
+#: includes/Admin/Settings.php:1763
 msgid "Attach the featured image to the Bluesky post."
 msgstr ""
 
-#: includes/Admin/Settings.php:1608
+#: includes/Admin/Settings.php:1789
 msgid "Define how to share the content on Bluesky by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1620
+#: includes/Admin/Settings.php:1801
 msgid "Max: 300"
 msgstr ""
 
-#: includes/Admin/Settings.php:1647
+#: includes/Admin/Settings.php:1828
 msgid "Mastodon Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Mastodon configuration
-#: includes/Admin/Settings.php:1649
+#: includes/Admin/Settings.php:1830
 #, php-format
 msgid "To configure the Mastodon Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1672
+#: includes/Admin/Settings.php:1853
 msgid "Attach the featured image to the Mastodon post."
 msgstr ""
 
-#: includes/Admin/Settings.php:1698
+#: includes/Admin/Settings.php:1879
 msgid "Define how to share the content on Mastodon by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1730
+#: includes/Admin/Settings.php:1911
+#: includes/Admin/Settings/Assets.php:163
 msgid "Google Business"
 msgstr ""
 
-#: includes/Admin/Settings.php:1741
+#: includes/Admin/Settings.php:1922
 msgid "Google Business Settings"
 msgstr ""
 
-#. translators: %s: SchedulePress pricing page
-#: includes/Admin/Settings.php:1750
+#: includes/Admin/Settings.php:1932
 #, php-format
 msgid "<p>Google Business Profile templates are part of SchedulePress Pro. <a target=\"_blank\" href=\"%s\">Check pricing plans</a> to share your posts there automatically.</p>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1765
+#: includes/Admin/Settings.php:1947
+#: includes/Admin/Settings/Assets.php:228
+#: includes/Admin/Settings/app/Shell/pages.js:12
+#: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Write With AI"
 msgstr ""
 
-#: includes/Admin/Settings.php:1772
+#: includes/Admin/Settings.php:1954
 msgid "AI Caption Writing"
 msgstr ""
 
-#: includes/Admin/Settings.php:1773
-msgid "Connect your OpenAI account to instantly generate highly engaging social media captions right from your editor."
+#: includes/Admin/Settings.php:1955
+msgid "In a post, open Manage Social Sharing and click Write With AI to get a caption for each network."
 msgstr ""
 
-#: includes/Admin/Settings.php:1781
-msgid "OpenAI API Key"
+#: includes/Admin/Settings.php:1963
+msgid "OpenAI API key"
 msgstr ""
 
-#: includes/Admin/Settings.php:1792
+#: includes/Admin/Settings.php:1964
+msgid "Saved on this site and sent only to OpenAI when captions are written."
+msgstr ""
+
+#: includes/Admin/Settings.php:1975
+#: includes/Admin/Settings/Assets.php:229
+#: includes/Admin/Settings/app/Shell/pages.js:13
+#: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Scheduling Hub"
 msgstr ""
 
-#: includes/Admin/Settings.php:1853
-msgid "Enable to get options of scheduling a published post while updating it."
+#: includes/Admin/Settings.php:1995
+msgid "Schedule a published post while updating it."
 msgstr ""
 
-#: includes/Admin/Settings.php:1863
+#: includes/Admin/Settings.php:1996
 msgid "Get options to set the published post status when scheduling it. Keep the post published and the updated content will be published according to schedule, or move the post to Draft until it is published."
 msgstr ""
 
-#: includes/Admin/Settings.php:1871
+#: includes/Admin/Settings.php:2001
+msgid "Gutenberg"
+msgstr ""
+
+#: includes/Admin/Settings.php:2005
+msgid "Classic Editor"
+msgstr ""
+
 #: includes/Admin/Settings.php:2009
-msgid "Read Detailed Documentation:"
+msgid "Elementor"
 msgstr ""
 
-#: includes/Admin/Settings.php:1875
-msgid "How To Configure SchedulerPress Advanced Schedule In Elementor?"
+#: includes/Admin/Settings.php:2021
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:39
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Missed Schedule"
 msgstr ""
 
-#: includes/Admin/Settings.php:1880
-msgid "How To Configure SchedulerPress Advanced Schedule In Gutenberg?"
+#: includes/Admin/Settings.php:2022
+msgid "Publish posts that miss their schedule time."
 msgstr ""
 
-#: includes/Admin/Settings.php:1885
-msgid "How to Configure SchedulePress Advanced Schedule in Classic Editor?"
+#: includes/Admin/Settings.php:2023
+msgid "WordPress might miss the schedule for a post for various reasons. Turn on this option to let SchedulePress take care of this and publish the missed schedule."
 msgstr ""
 
-#: includes/Admin/Settings.php:1903
-#: includes/Admin/Settings.php:2034
-msgid "Watch The Video Walkthrough"
+#: includes/Admin/Settings.php:2028
+msgid "Why schedules are missed"
 msgstr ""
 
-#: includes/Admin/Settings.php:1919
+#: includes/Admin/Settings.php:2032
+msgid "Set it up"
+msgstr ""
+
+#: includes/Admin/Settings.php:2046
 #: src/components/Settings/ManageSchedule.js:12
 msgid "Manage Schedule"
 msgstr ""
 
-#: includes/Admin/Settings.php:1967
-#: includes/Admin/Settings.php:1989
-msgid "Missed Schedule"
+#: includes/Admin/Settings.php:2047
+msgid "Let SchedulePress pick the time when you schedule a post from the editor."
 msgstr ""
 
-#: includes/Admin/Settings.php:1990
-msgid "Enable to publish posts randomly"
+#: includes/Admin/Settings/Assets.php:154
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:7
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Pages and groups"
 msgstr ""
 
-#: includes/Admin/Settings.php:2001
-msgid "WordPress might miss the schedule for a post for various reasons. Turn on this option to let SchedulePress take care of this and publish the missed schedule."
+#: includes/Admin/Settings/Assets.php:155
+msgid "X (Twitter)"
 msgstr ""
 
-#: includes/Admin/Settings.php:2013
-msgid "How To Manage The Missed Schedule Error In WordPress?"
+#: includes/Admin/Settings/Assets.php:155
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:8
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Posts with link cards"
 msgstr ""
 
-#: includes/Admin/Settings.php:2017
-msgid "How To Configure SchedulePress To Handle Missed Schedule Errors?"
+#: includes/Admin/Settings/Assets.php:156
+msgid "Profile or company page"
+msgstr ""
+
+#: includes/Admin/Settings/Assets.php:157
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:13
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Posts to your Threads profile"
+msgstr ""
+
+#: includes/Admin/Settings/Assets.php:225
+#: includes/MCP/Manager.php:201
+#: includes/Admin/Settings/app/Shell/pages.js:9
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "AI (MCP)"
+msgstr ""
+
+#: includes/Admin/Settings/Assets.php:235
+#: includes/Admin/Settings/app/Shell/pages.js:14
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "License"
 msgstr ""
 
 #: includes/Admin/WPDev/PluginUsageTracker.php:309
@@ -1913,6 +2218,23 @@ msgstr ""
 msgid "Template is valid."
 msgstr ""
 
+#: includes/API/Dashboard.php:89
+#: includes/API/Settings.php:200
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/API/Dashboard.php:149
+msgid "Unknown post type."
+msgstr ""
+
+#: includes/API/Dashboard.php:266
+msgid "This post is no longer scheduled. Reload the Dashboard to see its current state."
+msgstr ""
+
+#: includes/API/Dashboard.php:325
+msgid "(no title)"
+msgstr ""
+
 #: includes/API/PostPanel.php:110
 msgid "You do not have permission to edit this post."
 msgstr ""
@@ -1988,10 +2310,6 @@ msgstr ""
 msgid "Only a scheduled post can be published immediately."
 msgstr ""
 
-#: includes/API/Settings.php:200
-msgid "You are not allowed to do this."
-msgstr ""
-
 #: includes/API/Settings.php:208
 msgid "You are not allowed to manage social profiles."
 msgstr ""
@@ -2032,117 +2350,113 @@ msgstr ""
 msgid "Private posts cannot be scheduled. Change the visibility first."
 msgstr ""
 
-#: includes/MCP/Manager.php:122
+#: includes/MCP/Manager.php:139
 msgid "SchedulePress MCP: AI assistants will connect but see no tools."
 msgstr ""
 
-#: includes/MCP/Manager.php:123
+#: includes/MCP/Manager.php:140
 msgid "MCP access is enabled, but the bundled Abilities runtime (dependencies/vendor) is missing from this installation — usually a plugin package built without it. Reinstall SchedulePress from wordpress.org or an official build; until then, connected AI clients get an empty tool list."
 msgstr ""
 
-#: includes/MCP/Manager.php:184
-msgid "AI (MCP)"
-msgstr ""
-
-#: includes/MCP/Manager.php:694
+#: includes/MCP/Manager.php:782
 msgid "A client_id is required to revoke an OAuth app."
 msgstr ""
 
-#: includes/MCP/Manager.php:718
+#: includes/MCP/Manager.php:806
 msgid "Unknown user"
 msgstr ""
 
-#: includes/MCP/Manager.php:739
+#: includes/MCP/Manager.php:827
 msgid "MCP is disabled on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:847
+#: includes/MCP/Manager.php:935
 msgid "You must be an administrator to authorize an AI assistant to manage the schedule on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:854
+#: includes/MCP/Manager.php:942
 msgid "Security check failed. Please try connecting again."
 msgstr ""
 
-#: includes/MCP/Manager.php:940
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/MCP/Manager.php:1028
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Read-only"
 msgstr ""
 
-#: includes/MCP/Manager.php:940
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/MCP/Manager.php:1028
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Read & write"
 msgstr ""
 
-#: includes/MCP/Manager.php:942
+#: includes/MCP/Manager.php:1030
 msgid "Review your content schedule: the calendar, scheduled and missed posts, social connections and sharing history. No changes are made."
 msgstr ""
 
-#: includes/MCP/Manager.php:943
+#: includes/MCP/Manager.php:1031
 msgid "Review and manage your content schedule. Schedule and reschedule posts, edit social templates, and share posts to your connected social accounts."
 msgstr ""
 
-#: includes/MCP/Manager.php:944
+#: includes/MCP/Manager.php:1032
 msgid "An AI assistant"
 msgstr ""
 
-#: includes/MCP/Manager.php:998
+#: includes/MCP/Manager.php:1086
 msgid "Authorize AI access"
 msgstr ""
 
-#: includes/MCP/Manager.php:1029
+#: includes/MCP/Manager.php:1117
 msgid "Connect to SchedulePress"
 msgstr ""
 
 #. translators: %s: AI client name, already escaped and wrapped in <strong>.
-#: includes/MCP/Manager.php:1032
+#: includes/MCP/Manager.php:1120
 #, php-format
 msgid "%s wants to view the content schedule on this site."
 msgstr ""
 
 #. translators: %s: AI client name, already escaped and wrapped in <strong>.
-#: includes/MCP/Manager.php:1032
+#: includes/MCP/Manager.php:1120
 #, php-format
 msgid "%s wants to manage the content schedule on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:1035
+#: includes/MCP/Manager.php:1123
 msgid "The app chose this name itself; check where access is sent below."
 msgstr ""
 
-#: includes/MCP/Manager.php:1038
+#: includes/MCP/Manager.php:1126
 msgid "Access is sent to"
 msgstr ""
 
-#: includes/MCP/Manager.php:1039
+#: includes/MCP/Manager.php:1127
 msgid "Site"
 msgstr ""
 
-#: includes/MCP/Manager.php:1040
+#: includes/MCP/Manager.php:1128
 msgid "Signed in as"
 msgstr ""
 
-#: includes/MCP/Manager.php:1041
+#: includes/MCP/Manager.php:1129
 msgid "Access"
 msgstr ""
 
-#: includes/MCP/Manager.php:1046
+#: includes/MCP/Manager.php:1134
 msgid "Secured with OAuth. Revoke anytime in SchedulePress → MCP."
 msgstr ""
 
-#: includes/MCP/Manager.php:1052
+#: includes/MCP/Manager.php:1140
 msgid "Deny"
 msgstr ""
 
-#: includes/MCP/Manager.php:1053
+#: includes/MCP/Manager.php:1141
 msgid "Approve"
 msgstr ""
 
-#: includes/MCP/Manager.php:1068
+#: includes/MCP/Manager.php:1156
 msgid "Authorization error"
 msgstr ""
 
-#: includes/MCP/Manager.php:1071
+#: includes/MCP/Manager.php:1159
 msgid "Could not authorize"
 msgstr ""
 
@@ -2179,7 +2493,7 @@ msgid "No connection token exists yet. Click Connect to mint one, then run the t
 msgstr ""
 
 #: includes/MCP/SelfTest.php:106
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Connection URL"
 msgstr ""
 
@@ -2576,7 +2890,7 @@ msgid "Instagram is still processing the image. Try sharing again in a few minut
 msgstr ""
 
 #: includes/Social/InstantShare.php:69
-#: src/components/Content/SocialShare.js:422
+#: src/components/Content/SocialShare.js:463
 msgid "Disable Social Share"
 msgstr ""
 
@@ -2959,902 +3273,2283 @@ msgid "SchedulePress %1$s needs SchedulePress Pro %2$s or newer, and you are run
 msgstr ""
 
 #. translators: 1: `<h3>` opening tag, 2: `</h3>` closing tag, 3: PHP version. 4: Link opening tag, 5: Link closing tag.
-#: wp-scheduled-posts.php:380
+#: wp-scheduled-posts.php:386
 #, php-format
 msgid "%1$sSchedulePress isn’t running because PHP is outdated.%2$s Update to PHP version %3$s and get back to creating!"
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:11
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Profiles:"
+#: includes/Admin/Settings/app/Dashboard/DashboardApp.jsx:21
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "The Dashboard could not be loaded."
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:42
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "There are no profiles found on this account"
+#: includes/Admin/Settings/app/Dashboard/DashboardApp.jsx:34
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "A snapshot of your scheduled content and account status."
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:52
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-#: includes/Admin/Settings/assets/js/calendar.js:1
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:142
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:419
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:537
-msgid "Save"
+#: includes/Admin/Settings/app/Dashboard/DashboardApp.jsx:35
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "Open Settings"
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/Profiles/PlatformProfile.jsx:53
-#: includes/Admin/Settings/app/Settings/fields/ProSocialPlatform.jsx:95
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Add New"
+#: includes/Admin/Settings/app/Dashboard/DashboardApp.jsx:40
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "Try again"
 msgstr ""
 
-#. translators: %s: minimum required SchedulePress Pro version
-#: includes/Admin/Settings/app/Settings/fields/ProSocialPlatform.jsx:32
-#: includes/Admin/Settings/assets/js/admin.js:2
+#. translators: %d: minutes, short form (45m)
+#: includes/Admin/Settings/app/Dashboard/helpers.js:9
+#: includes/Admin/Settings/assets/js/dashboard.js:4
 #, js-format
-msgid "Update SchedulePress Pro to %s or newer to use this platform."
+msgid "%dm"
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/ProSocialPlatform.jsx:65
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Pro feature"
+#. translators: 1: hours, 2: minutes, short form (3h 12m)
+#: includes/Admin/Settings/app/Dashboard/helpers.js:15
+#: includes/Admin/Settings/assets/js/dashboard.js:4
+#, js-format
+msgid "%1$dh %2$dm"
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:118
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Are you sure?"
+#. translators: %d: hours, short form (3h)
+#: includes/Admin/Settings/app/Dashboard/helpers.js:17
+#: includes/Admin/Settings/assets/js/dashboard.js:4
+#, js-format
+msgid "%dh"
 msgstr ""
 
-#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:119
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Enabling this profile will deactivate other profile automatically."
-msgstr ""
-
-#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:128
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Yes, Enable it!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Changes Saved Successfully"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: src/components/modals/ProPopup.js:28
-msgid "Opps!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: src/components/modals/ProPopup.js:29
-msgid "You Need SchedulePress PRO"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: src/components/modals/ProPopup.js:40
-msgid "Check Pricing Plans"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "You won't be able to revert this!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "error"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Yes, delete it!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Your post will be moved to the Trash. You can restore it at any time."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Move to Trash"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Yes, Delete it!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Your posts has been deleted"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Failed!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Your post can't be deleted."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Your post has been moved to trash"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Something went wrong!!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "warning"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Yes, Save it!"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Core Version:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Pro Version:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "upgrade-pro-img"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Manage License"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Supercharge your content schedule and have a peace in mind"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Get Unlimited Features"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Upgrade To Pro"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Documentation"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Get started spending some time with the documentation to get familiar with SchedulePress."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Contribute to SchedulePress"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "You can contribute to making SchedulePress better by reporting bugs"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Report A Bug"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Need Help?"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Stuck with something? Get help from the community WPDeveloper Forum or Facebook Community."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Get Support"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Show your Love"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "We love to have you in the SchedulePress family. We are making it more awesome every day."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Redirect URI:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Redirect URI"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Copied"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Connect with"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Account"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App credentials"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "OpenID Connect"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App ID:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "API ID"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App ID"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App Secret:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "API Secret Key"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App Secret"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Configuration ID:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Configuration ID"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "From your Meta app: Use cases › Manage messaging & content on Instagram › API setup with Unified login › Configure your app. Leave it empty only for an app that still uses Instagram Login."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Connect Your Account"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "OR"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Connect your account"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Access Token:"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Access Token"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Identifier / Handle:"
-msgstr ""
+#. translators: %d: number of days
+#: includes/Admin/Settings/app/Dashboard/helpers.js:22
+#: includes/Admin/Settings/assets/js/dashboard.js:5
+#, js-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "name.bsky.social"
+#: includes/Admin/Settings/app/Dashboard/helpers.js:29
+#: includes/Admin/Settings/assets/js/dashboard.js:5
+msgid "Due now"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "App Password:"
+#. translators: %s: a length of time, for example 3h 12m or 2 days
+#: includes/Admin/Settings/app/Dashboard/helpers.js:33
+#: includes/Admin/Settings/assets/js/dashboard.js:5
+#, js-format
+msgid "in %s"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "xxxx-xxxx-xxxx-xxxx"
+#. translators: %s: a length of time, for example 3h 12m or 2 days
+#: includes/Admin/Settings/app/Dashboard/helpers.js:36
+#: includes/Admin/Settings/assets/js/dashboard.js:5
+#, js-format
+msgid "%s ago"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Instance URL:"
+#. translators: %s: change in percent with its sign, for example +8 or −3
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:22
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+#, js-format
+msgid "%s%%"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "https://mastodon.social/@username"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:35
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "At a glance"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Your Mastodon access token"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:36
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Scheduled Posts"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "SchedulePress connects one profile per network."
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:37
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Published This Month"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Pages:"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:37
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Compared with the same days last month"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Group:"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:38
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Going Live Today"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Profile:"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:39
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Needs review"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "It seems that there are no Pinterest Board associated to your Pinterest profile."
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:40
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Advanced Schedules"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "It seems that there are no Instagram accounts associated to your Facebook profile."
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:40
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:41
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:42
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:154
+#: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:13
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:18
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:43
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:333
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Pro"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Could not read the account. Please try again."
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:41
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Scheduled to Unpublish"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "No Section"
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:42
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Scheduled to Republish"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Generating Token & Fetching User Data"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:13
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Missed"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Group"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:13
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Scheduled"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Please select an option"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:14
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Unpublish"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: src/components/Content/ShareNowStatusModal.js:32
-msgid "Board"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:15
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Republish"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Connection expired"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:16
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Auto-share"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Could not reconnect this profile. Please try again."
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:48
+#: includes/Admin/Settings/assets/js/dashboard.js:21
+#, js-format
+msgid "View “%s”"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Reconnecting…"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:48
+#: includes/Admin/Settings/assets/js/dashboard.js:21
+msgid "View"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "on"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:52
+#: includes/Admin/Settings/assets/js/dashboard.js:22
+#, js-format
+msgid "Edit “%s”"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:52
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/dashboard.js:22
 #: src/components/modals/socialTemplates/AICaptionDrawer.js:302
 msgid "Edit"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Delete"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:56
+#: includes/Admin/Settings/assets/js/dashboard.js:23
+#, js-format
+msgid "Publish “%s” now"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "LinkedIn Pages can't be turned on with one profile per network."
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:56
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:10
+#: includes/Admin/Settings/assets/js/dashboard.js:10
+#: includes/Admin/Settings/assets/js/dashboard.js:23
+msgid "Publish now"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Deleting Advanced Scheduling will result in the loss of any changes made using this feature."
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:60
+#: includes/Admin/Settings/assets/js/dashboard.js:24
+#, js-format
+msgid "Reschedule “%s”"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Your scheduled data has been deleted!"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:60
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:23
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:26
+#: includes/Admin/Settings/assets/js/dashboard.js:16
+#: includes/Admin/Settings/assets/js/dashboard.js:18
+#: includes/Admin/Settings/assets/js/dashboard.js:24
+msgid "Reschedule"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Delete Scheduled Data!"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:64
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+#, js-format
+msgid "Move “%s” back to draft"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Select Category"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:64
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:18
+#: includes/Admin/Settings/assets/js/dashboard.js:14
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Move to draft"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Loading post data..."
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:73
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Nothing missed. Every scheduled post has gone out on time."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Please wait while we fetch the post information"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:73
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "No upcoming scheduled posts."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "New Post has been Successfully Created"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:74
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Schedule a post"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Post has been Successfully Edited"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:107
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "The list could not be loaded."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "New Draft Post has been Successfully Created"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:117
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Upcoming Scheduled"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Draft Post has been Successfully Edited"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:118
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Missed Scheduled"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Something went wrong"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:139
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Posts"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Loading custom fields..."
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:154
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Missed Schedule Handler is a Pro feature"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Please wait while we fetch your custom field configuration"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:162
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:189
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Post type"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Remove Image"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Change Image"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Click to upload an image"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "or drag and drop"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Replace All"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Add More"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Clear All"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Click to select images"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "You can select multiple images at once"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:351
-msgid "Saving..."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-#: includes/Admin/Settings/assets/js/calendar.js:1
-msgid "Select Post Type"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Auto Scheduler"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Enabling Auto Scheduler will deactivate Manual Scheduler automatically."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Start Time"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "12:00 AM"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "End Time"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "11:45 PM"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Number of posts"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Manual Scheduler"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Enabling Manual Scheduler will deactivate Auto Scheduler automatically."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Add"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Your License is Successfully Deactivated."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Your License is Successfully Activated."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:1
-msgid "Please check your access token and try again."
-msgstr ""
-
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:163
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:272
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:20
 #: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Please check your handle and App Password and try again."
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "All"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Please check your instance URL and access token and try again."
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:171
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Recovery settings"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Hide API key"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Show API key"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "API key added"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "No API key added"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Get your OpenAI API key"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Connection successful."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Connection failed."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Connection failed. Please try again."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Testing…"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Test Connection"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Clear API Key"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Your API key is stored securely on your website. It is strictly used to generate captions for your social posts and nothing else."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Copy to clipboard"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Copy"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Couldn’t load the MCP connection status."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Couldn’t save the MCP setting."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Couldn’t copy to the clipboard. Select the text and copy it manually."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:178
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/dashboard.js:25
 msgid "Loading…"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Read the editorial calendar and the scheduled queue"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:188
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:100
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Post title"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Find missed schedules and empty slots in the calendar"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:190
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Author"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Schedule, reschedule and bulk-move posts"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:191
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Was scheduled for"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Unschedule a post or publish it immediately"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:191
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Scheduled time"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Review connected social accounts and expiring tokens"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:192
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Scheduled type"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Read and edit per-post social share captions"
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:193
+#: includes/Admin/Settings/assets/js/dashboard.js:25
+msgid "Action"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Check what has already been shared, and share a post"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Read and change SchedulePress settings"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Diagnose scheduling health (cron, timezone, tokens)"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Claude (web, mobile & desktop)"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "In Claude, open Settings → Connectors → Add custom connector."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Paste the connection URL above and name it SchedulePress."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Click Add, then approve access when Claude asks you to sign in."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "In ChatGPT, open Settings → Connectors → Add."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Enter a name (e.g. SchedulePress)."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Paste the connection URL above."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Save, then approve access when ChatGPT asks you to sign in."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "CLI"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Command"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Copy the command above."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Run it in your terminal from your project directory."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Add to Cursor"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Click the button above — Cursor opens with the server prefilled."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Confirm the install in Cursor."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Add to VS Code"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Click the button above — VS Code opens with the server prefilled."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Confirm the install in VS Code."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "AI assistant access"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Active"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Inactive"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Connect an AI assistant to your content schedule. Ask it what is queued, move a week of posts, or find which social connections need reconnecting, all in plain language."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "The bundled AI runtime is missing from this installation, so assistants would connect but see no tools. Reinstall SchedulePress from an official build."
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "What a connected assistant can do"
-msgstr ""
-
-#: includes/Admin/Settings/assets/js/admin.js:2
+#. translators: 1: posts shown in the table, 2: all posts in this tab
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:207
+#: includes/Admin/Settings/assets/js/dashboard.js:26
 #, js-format
-msgid "%d tools"
+msgid "Showing %1$d of %2$d post."
+msgid_plural "Showing %1$d of %2$d posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:210
+#: includes/Admin/Settings/assets/js/dashboard.js:26
+msgid "Open Calendar"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Turn on AI assistant access to generate a connection URL."
+#: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:8
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:82
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "SchedulePress Pro"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Connect an AI client"
+#: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:13
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "SchedulePress Pro Features"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Sign in (OAuth)"
+#: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:14
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Unlock advanced scheduling, republishing & priority support."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Editors & CLI"
+#: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:17
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "View All Features"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "These clients need only the URL above. They sign in through a one-time approval, so the token below never leaves this screen."
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:7
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Publish now?"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "These clients authenticate with the connection token. Treat it like a password anyone holding it can manage this site’s schedule."
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:9
+#: includes/Admin/Settings/assets/js/dashboard.js:10
+#, js-format
+msgid "“%s” goes live right away, ahead of its schedule. If social sharing is on for it, it is shared now too."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Manual setup"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:12
+#: includes/Admin/Settings/assets/js/dashboard.js:12
+#, js-format
+msgid "“%s” is published."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Token"
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:15
+#: includes/Admin/Settings/assets/js/dashboard.js:12
+msgid "Take it out of the schedule?"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Fallback URL (plain permalinks)"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:17
+#: includes/Admin/Settings/assets/js/dashboard.js:14
+#, js-format
+msgid "“%s” goes back to draft. Nothing is deleted; you can schedule it again from the editor or the Calendar."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Resetting disconnects every client using the token. Continue?"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:20
+#: includes/Admin/Settings/assets/js/dashboard.js:16
+#, js-format
+msgid "“%s” is back in drafts."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Couldn’t reset the connection token."
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:25
+#: includes/Admin/Settings/assets/js/dashboard.js:18
+#, js-format
+msgid "Pick a new date and time for “%s” (site time)."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-msgid "Reset"
+#. translators: %s: post title
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:28
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+#, js-format
+msgid "“%s” is rescheduled."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
-#: src/components/Content/SocialShare.js:442
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:62
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "That did not work. Reload the page and try again."
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:74
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "New date and time"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:82
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+#: src/components/common/Footer.js:155
+#: src/components/Content/SocialShare.js:483
 #: src/components/modals/socialTemplates/AICaptionDrawer.js:698
 msgid "Cancel"
 msgstr ""
 
+#: includes/Admin/Settings/app/Dashboard/RowAction.jsx:84
+#: includes/Admin/Settings/assets/js/dashboard.js:20
+msgid "Working…"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:13
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Welcome"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:14
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Platforms & Schedule"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:15
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:73
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Pro & Connect"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:19
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Free"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:24
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Setup · 2 minutes"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:26
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Welcome to"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:28
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Schedule your WordPress posts and share them to your social profiles, all from one place, without leaving your editor."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:30
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Smart Scheduling"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:30
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Publish on any date; Pro adds unpublish and republish"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:31
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Social Sharing"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:31
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Facebook, X, LinkedIn, Threads and more"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:32
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "AI Captions"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:32
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "A caption for each network, written with your OpenAI key"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:42
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Platforms & Scheduling"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:43
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "SchedulePress handles where and when your content gets published."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:46
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Social platforms"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:58
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Scheduling modes"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:60
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Auto Publish"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:60
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Pick a date and time; the post goes live on its own."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:61
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Auto Unpublish"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:61
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "The post goes back to draft on a set date, for time-limited offers and events."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:62
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Auto Republish"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:62
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Bring an older post back with a new date."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:63
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Schedule changes to a live post; it stays published until they go out."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:67
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Every network above is free with one profile each. Pro adds Google Business Profile and more than one profile per network."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:73
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Unlock More & Connect"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:75
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Check your license and connect your first social profile to start sharing."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:76
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "See what Pro adds and connect your first social profile to start sharing."
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:83
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Installed on this site"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:83
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Unlock full power"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:90
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Go to License"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:91
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:208
+#: includes/Admin/Settings/app/Shell/ProCard.jsx:16
 #: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:10
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+#: src/components/modals/ProPopup.js:34
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:94
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Connect a social profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:95
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Link an account to start sharing posts automatically. Add more anytime from Settings."
+msgstr ""
+
+#. translators: %s: social network name
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:104
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+#, js-format
+msgid "Connect %s"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:114
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "I'll connect later"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:142
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Takes about 2 minutes"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:142
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Step 2 of 3"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:142
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Almost done!"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:153
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Skip setup"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:158
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Setup steps"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:178
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Back"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:182
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Get Started"
+msgstr ""
+
+#: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:183
+#: includes/Admin/Settings/assets/js/onboarding.js:2
+msgid "Finish Setup"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:45
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Enabled"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:45
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Disabled"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:68
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Watch video"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:73
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Docs:"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:77
+#: includes/Admin/Settings/app/Shell/Footer.jsx:20
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:48
+#: includes/Admin/Settings/app/Shell/ProCard.jsx:17
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubFeature.jsx:86
+#: includes/Admin/Settings/assets/js/admin.js:16
+#, js-format
+msgid "%s: video walkthrough"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:22
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Auto Scheduler"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:23
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Manual Scheduler"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:28
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Scheduler to set up"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:32
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "On"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:38
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Only one scheduler can be on at a time."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/HubModes.jsx:39
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Both schedulers are off. Turn one on to let SchedulePress pick the time."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:11
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Profiles:"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:42
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "There are no profiles found on this account"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Modals/PlatformProfileList.jsx:52
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:150
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:439
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:557
+msgid "Save"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Profiles/PlatformProfile.jsx:53
+msgid "Add New"
+msgstr ""
+
+#. translators: %s: minimum required SchedulePress Pro version
+#: includes/Admin/Settings/app/Settings/fields/ProSocialPlatform.jsx:33
+#: includes/Admin/Settings/assets/js/admin.js:16
+#, js-format
+msgid "Update SchedulePress Pro to %s or newer to use this platform."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/ProSocialPlatform.jsx:55
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Update SchedulePress Pro"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:9
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Your profile or company page"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:10
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Pins featured images to boards"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:11
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Feed posts with captions"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:12
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Stories on your Medium profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:14
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Updates on your Business Profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:15
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Posts to your Bluesky account"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:16
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Posts to your Mastodon instance"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/meta.js:24
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Group"
+msgstr ""
+
+#. translators: 1: active profiles, 2: paused profiles
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:108
+#: includes/Admin/Settings/assets/js/admin.js:9
+#, js-format
+msgid "%1$d active · %2$d paused"
+msgstr ""
+
+#. translators: %d: number of connected profiles
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:122
+#: includes/Admin/Settings/assets/js/admin.js:10
+#, js-format
+msgid "%d connected profile"
+msgid_plural "%d connected profiles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:133
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "No profiles yet"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:138
+#: includes/Admin/Settings/assets/js/admin.js:10
+#, js-format
+msgid "Connect a %s profile to start sharing."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:146
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:23
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Off"
+msgstr ""
+
+#. translators: %s: network name
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:151
+#: includes/Admin/Settings/assets/js/admin.js:10
+#, js-format
+msgid "Turn it on to share to your %s profiles again."
+msgstr ""
+
+#. translators: %s: network name
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:152
+#: includes/Admin/Settings/assets/js/admin.js:10
+#, js-format
+msgid "Turn it on to connect %s profiles."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:160
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Available in Pro"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:164
+#: includes/Admin/Settings/assets/js/admin.js:10
+#, js-format
+msgid "Share your posts to %s with SchedulePress Pro."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:173
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Template"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:182
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Manage"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:192
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Connect"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:201
+#: includes/Admin/Settings/assets/js/admin.js:10
+msgid "Enable"
+msgstr ""
+
+#. translators: 1: number of profiles, 2: number of active profiles
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:238
+#: includes/Admin/Settings/assets/js/admin.js:11
+#, js-format
+msgid "%1$d profile · %2$d active"
+msgid_plural "%1$d profiles · %2$d active"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:250
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Account type"
+msgstr ""
+
+#. translators: 1: network name, 2: account type (Page, Group, Profile)
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:261
+#: includes/Admin/Settings/assets/js/admin.js:11
+#, js-format
+msgid "Connect a %1$s %2$s"
+msgstr ""
+
+#. translators: %s: network name
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:262
+#: includes/Admin/Settings/assets/js/admin.js:11
+#, js-format
+msgid "Connect a %s profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:268
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Search profiles…"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:268
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Search profiles"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:273
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Active"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:274
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Paused"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:287
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Connect your first profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:288
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "You will be asked to sign in and allow SchedulePress to post for you."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:293
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "No profiles match"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:294
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:59
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "Try a different search or filter."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/PlatformCard.jsx:323
+#: includes/Admin/Settings/assets/js/admin.js:11
+#, js-format
+msgid "Share to %s"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:21
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connected"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:22
+#: includes/Admin/Settings/assets/js/admin.js:2
+msgid "No profiles"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:36
+#: includes/Admin/Settings/assets/js/admin.js:2
+msgid "Search networks…"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:37
+#: includes/Admin/Settings/assets/js/admin.js:2
+msgid "Search networks"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:40
+#: includes/Admin/Settings/assets/js/admin.js:2
+msgid "Show networks"
+msgstr ""
+
+#. translators: %d: number of connected profiles on all networks
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:51
+#: includes/Admin/Settings/assets/js/admin.js:3
+#, js-format
+msgid "%d profile"
+msgid_plural "%d profiles"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Settings/app/Settings/fields/Social/SocialToolbar.jsx:58
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "No networks match"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:116
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:117
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Enabling this profile will deactivate other profile automatically."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialPlatform.jsx:126
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Yes, Enable it!"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:52
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "How to schedule posts with SchedulePress"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:53
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "A 5-minute guide to setting up automatic publishing on your WordPress site."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:54
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Scheduling posts saves hours every week. In this guide you set up your first schedule, connect your social profiles and let SchedulePress share each post the moment it goes live."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:101
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Post content"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:102
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Post link"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:103
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Hashtags"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:113
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Use default"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:128
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Add a tag"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:137
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "The template is empty, so posts are shared without text."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:142
+#: includes/Admin/Settings/assets/js/admin.js:16
+#, js-format
+msgid "%s is not a tag SchedulePress knows, so it is shared as typed."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:149
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Preview with a sample post"
+msgstr ""
+
+#. translators: %s: network name
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:160
+#: includes/Admin/Settings/assets/js/admin.js:16
+#, js-format
+msgid "Your %s profile"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:161
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Shared by SchedulePress"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:165
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Content Type is Link: Facebook shares only the link preview, so this template is not used."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:167
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "No text"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:171
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Pin title:"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:172
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Pin link:"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:172
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "No Pin link: add {url} to link the Pin to the post."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/SettingsShell.jsx:17
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: src/components/common/Footer.js:163
+msgid "Saving…"
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/SettingsShell.jsx:18
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "All changes are saved to your site database."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/SettingsShell.jsx:19
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "The last change could not be saved. Check your connection and change it again."
+msgstr ""
+
+#: includes/Admin/Settings/app/Settings/SettingsShell.jsx:74
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:11
+msgid "Back to Dashboard"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Footer.jsx:5
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Documentation"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Footer.jsx:6
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Get Support"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Footer.jsx:7
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Report a Bug"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Footer.jsx:8
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Show Your Love"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Footer.jsx:15
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Resources"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:21
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Dark mode"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:22
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Switch to light mode"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/PageHeader.jsx:22
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Switch to dark mode"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:6
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "General Settings"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:6
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Configure the core behavior of SchedulePress across your site."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:7
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Editorial Calendar"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:7
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Plan, drag-schedule, and publish across the entire month."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:8
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Email Notifications"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:8
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Decide who hears about each editorial event."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:9
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Let AI assistants schedule and manage your posts through this site’s MCP connection."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:10
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Turn on the networks your posts are shared to and connect their profiles."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:11
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Set how the shared text looks on each network."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:12
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Generate social media captions from your editor with your OpenAI account."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:13
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Quick-toggle features on the top, then choose how new posts get scheduled below."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/pages.js:14
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Activate your key to unlock SchedulePress Pro features and automatic updates."
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/ProCard.jsx:10
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Unlock Pro Features"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:5
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Auto / Manual Scheduler"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:6
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Missed Scheduler Handler"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:8
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Elementor Section Schedule"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:9
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Post Unpublish & Republish"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:11
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Enhanced Post Publishing & Sharing"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/proFeatures.js:12
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#: includes/Admin/Settings/assets/js/onboarding.js:1
+msgid "Multiple Social Profile Connection"
+msgstr ""
+
+#. translators: %s: version of the free SchedulePress plugin
+#: includes/Admin/Settings/app/Shell/Sidebar.jsx:27
+#: includes/Admin/Settings/assets/js/admin.js:1
+#: includes/Admin/Settings/assets/js/calendar.js:1
+#: includes/Admin/Settings/assets/js/dashboard.js:1
+#, js-format
+msgid "Core %s"
+msgstr ""
+
+#. translators: %s: version of SchedulePress Pro
+#: includes/Admin/Settings/app/Shell/Sidebar.jsx:35
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+#, js-format
+msgid "Pro %s"
+msgstr ""
+
+#: includes/Admin/Settings/app/Shell/Sidebar.jsx:44
+#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/dashboard.js:2
+msgid "Main"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Changes Saved Successfully"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: src/components/modals/ProPopup.js:28
+msgid "Opps!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: src/components/modals/ProPopup.js:29
+msgid "You Need SchedulePress PRO"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: src/components/modals/ProPopup.js:40
+msgid "Check Pricing Plans"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "You won't be able to revert this!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "error"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Yes, delete it!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Your post will be moved to the Trash. You can restore it at any time."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Move to Trash"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Yes, Delete it!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Your posts has been deleted"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Failed!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Your post can't be deleted."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Your post has been moved to trash"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Something went wrong!!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "warning"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Yes, Save it!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Redirect URI"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Copied"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Copy Redirect URI"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Copy"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "OpenID Connect"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "App ID"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "API ID"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "App Secret"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "API Secret Key"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Configuration ID"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "From your Meta app: Use cases › Manage messaging & content on Instagram › API setup with Unified login › Configure your app. Leave it empty only for an app that still uses Instagram Login."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Access Token"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Identifier / Handle"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "name.bsky.social"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "App Password"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "xxxx-xxxx-xxxx-xxxx"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Instance URL"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "https://mastodon.social/@username"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:3
+msgid "Your Mastodon access token"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:4
+#, js-format
+msgid "You'll sign in on %s and come back here to pick your profiles."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:4
+msgid "Paste the integration token from your Medium settings."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:4
+msgid "Use your handle and an App Password."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:4
+msgid "Use your instance URL and an access token."
+msgstr ""
+
+#. translators: %s: social network name
+#: includes/Admin/Settings/assets/js/admin.js:5
+#, js-format
+msgid "Enter the keys from your own %s app."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:5
+msgid "Read your basic profile information"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:5
+msgid "Post on your behalf when your posts are shared"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:5
+msgid "Read your boards so you can pick where to pin"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:5
+msgid "Post to the Pages you manage"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:6
+#, js-format
+msgid "Continue to %s"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:6
+msgid "Connect account"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:6
+msgid "Connect profile"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Connection method"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Connect Your Account"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "App Credentials"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "SchedulePress will be able to"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Connecting…"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "SchedulePress connects one profile per network."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Pages:"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Group:"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Profile:"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "It seems that there are no Pinterest Board associated to your Pinterest profile."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "It seems that there are no Instagram accounts associated to your Facebook profile."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Could not read the account. Please try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "No Section"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Edit board"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Choose profiles"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Generating Token & Fetching User Data"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Pick the section this board pins to."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Pick the profiles SchedulePress shares your posts to."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+#: src/components/Content/ShareNowStatusModal.js:32
+msgid "Board"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Connection expired"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Could not reconnect this profile. Please try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Reconnecting…"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "on"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:8
+msgid "Delete"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+msgid "LinkedIn Pages can't be turned on with one profile per network."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Deleting Advanced Scheduling will result in the loss of any changes made using this feature."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Your scheduled data has been deleted!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Delete Scheduled Data!"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "All categories"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "No categories"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Select Category"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Loading post data..."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Please wait while we fetch the post information"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "New Post has been Successfully Created"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Post has been Successfully Edited"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "New Draft Post has been Successfully Created"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Draft Post has been Successfully Edited"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Something went wrong"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Loading custom fields..."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Please wait while we fetch your custom field configuration"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Remove Image"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Change Image"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Click to upload an image"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "or drag and drop"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Replace All"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Add More"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Clear All"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Click to select images"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "You can select multiple images at once"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:362
+msgid "Saving..."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:2
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Unscheduled Posts"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "Close unscheduled posts"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "New Draft"
+msgstr ""
+
+#. translators: %d: number of posts not shown in the day
+#: includes/Admin/Settings/assets/js/admin.js:13
+#: includes/Admin/Settings/assets/js/calendar.js:4
+#, js-format
+msgid "%d more"
+msgstr ""
+
+#. translators: %s: date such as November 30, 2026
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+#, js-format
+msgid "Add a post on %s"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "All post types"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "No post types"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Post types"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Search posts on the calendar"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Search scheduled posts…"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Pick a month"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Month"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "Previous month"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:304
+msgid "Today"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:307
+msgid "Next month"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+#: includes/Admin/Settings/assets/js/calendar.js:6
+msgid "New Schedule"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Spreads posts over each day, between the start and end time, up to the number you set for that day."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Enabling Auto Scheduler will deactivate Manual Scheduler automatically."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Start Time"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "12:00 AM"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "End Time"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "11:45 PM"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Number of posts"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Uses the exact days and times you add below."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Enabling Manual Scheduler will deactivate Auto Scheduler automatically."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Add"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Your License is Successfully Deactivated."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Your License is Successfully Activated."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:15
+msgid "Please check your access token and try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Please check your handle and App Password and try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Please check your instance URL and access token and try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Not added"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Testing…"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Not working"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Added, not tested"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Get a key"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Hide API key"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Show API key"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connection successful."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connection failed."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connection failed. Please try again."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Test connection"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Remove key"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Key removed. Write With AI is off until a key is added."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Undo"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Copy to clipboard"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Couldn’t load the MCP connection status."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Couldn’t save the MCP setting."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Couldn’t copy to the clipboard. Select the text and copy it manually."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Read the editorial calendar and the scheduled queue"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Find missed schedules and empty slots in the calendar"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Schedule, reschedule and bulk-move posts"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Unschedule a post or publish it immediately"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Review connected social accounts and expiring tokens"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Read and edit per-post social share captions"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Check what has already been shared, and share a post"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Read and change SchedulePress settings"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Diagnose scheduling health (cron, timezone, tokens)"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Claude (web, mobile & desktop)"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "In Claude, open Settings → Connectors → Add custom connector."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Paste the connection URL above and name it SchedulePress."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Click Add, then approve access when Claude asks you to sign in."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "In ChatGPT, open Settings → Connectors → Add."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Enter a name (e.g. SchedulePress)."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Paste the connection URL above."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Save, then approve access when ChatGPT asks you to sign in."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "CLI"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Command"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Copy the command above."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Run it in your terminal from your project directory."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Add to Cursor"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Click the button above — Cursor opens with the server prefilled."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Confirm the install in Cursor."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Add to VS Code"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Click the button above — VS Code opens with the server prefilled."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Confirm the install in VS Code."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "AI assistant access"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Inactive"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connect an AI assistant to your content schedule. Ask it what is queued, move a week of posts, or find which social connections need reconnecting, all in plain language."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "The bundled AI runtime is missing from this installation, so assistants would connect but see no tools. Reinstall SchedulePress from an official build."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "What a connected assistant can do"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+#, js-format
+msgid "%d tools"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Turn on AI assistant access to generate a connection URL."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Connect an AI client"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Sign in (OAuth)"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Editors & CLI"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "These clients need only the URL above. They sign in through a one-time approval, so the token below never leaves this screen."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "These clients authenticate with the connection token. Treat it like a password anyone holding it can manage this site’s schedule."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Manual setup"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Token"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Fallback URL (plain permalinks)"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Resetting disconnects every client using the token. Continue?"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Couldn’t reset the connection token."
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
+msgid "Reset"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Reset token"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Connection health"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Couldn’t run the connection test."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Run test"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Calls this site the way an AI client would and reports exactly where it breaks."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Allow posting to social media"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Allowed"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Blocked"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Off by default. Sharing publishes to a real audience and cannot be undone, so an assistant can only do it when this is on, and even then it must confirm each share. Reading the schedule and rescheduling posts do not need this."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Connected AI apps"
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Couldn’t revoke that app."
 msgstr ""
 
-#: includes/Admin/Settings/assets/js/admin.js:2
+#: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Revoke"
+msgstr ""
+
+#. translators: %s: post type name such as Posts
+#: includes/Admin/Settings/assets/js/calendar.js:9
+#, js-format
+msgid "%s Calendar"
+msgstr ""
+
+#. translators: %s: post type name such as posts
+#: includes/Admin/Settings/assets/js/calendar.js:11
+#, js-format
+msgid "Plan, drag-schedule and publish your %s."
+msgstr ""
+
+#: src/components/common/Content.js:13
+#: src/components/common/Content.js:14
+msgid "Post preview"
+msgstr ""
+
+#: src/components/common/Footer.js:163
+msgid "Save Changes"
+msgstr ""
+
+#: src/components/Content/Settings.js:18
+msgid "Set publish, unpublish and republish dates."
 msgstr ""
 
 #: src/components/Content/ShareNowStatusModal.js:62
@@ -3870,61 +5565,44 @@ msgstr ""
 msgid "Failed"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:411
-msgid "Social Share Settings"
+#: src/components/Content/SocialShare.js:449
+msgid "Social Share"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:430
+#: src/components/Content/SocialShare.js:450
+msgid "Where and how this post is shared."
+msgstr ""
+
+#: src/components/Content/SocialShare.js:471
 msgid "The featured image will be used by default"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:439
+#: src/components/Content/SocialShare.js:480
 msgid "Remove Social Banner?"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:440
+#: src/components/Content/SocialShare.js:481
 msgid "Delete this banner image? The featured image will be used when sharing"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:443
+#: src/components/Content/SocialShare.js:484
 msgid "Yes, Remove"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:447
+#: src/components/Content/SocialShare.js:488
 msgid "Update Banner"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:448
+#: src/components/Content/SocialShare.js:489
 msgid "Remove Banner"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:453
-msgid "Add message for target platforms"
-msgstr ""
-
-#: src/components/Content/SocialShare.js:457
-#: src/components/Content/SocialShare.js:507
-msgid "Manage Social Sharing"
-msgstr ""
-
-#: src/components/Content/SocialShare.js:461
-msgid "Selected Social Platforms"
-msgstr ""
-
-#: src/components/Content/SocialShare.js:464
-msgid "Loading selected profiles..."
-msgstr ""
-
-#: src/components/Content/SocialShare.js:524
+#: src/components/Content/SocialShare.js:523
 msgid "Social sharing is disabled"
 msgstr ""
 
-#: src/components/Content/SocialShare.js:525
+#: src/components/Content/SocialShare.js:524
 msgid "Enable it to manage platforms."
-msgstr ""
-
-#: src/components/modals/ProPopup.js:34
-msgid "Upgrade to Pro"
 msgstr ""
 
 #: src/components/modals/socialTemplates/AICaptionDrawer.js:56
@@ -4073,105 +5751,101 @@ msgstr ""
 msgid "Generate Captions"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:293
-msgid "Today"
-msgstr ""
-
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:294
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:305
 msgid "Tomorrow"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:295
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:306
 msgid "Next week"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:296
-msgid "Next month"
-msgstr ""
-
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:297
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:308
 msgid "In __ days"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:298
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:307
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:309
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:318
 msgid "Choose a custom date..."
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:302
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:313
 msgid "Same day as publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:303
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:314
 msgid "The day after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:304
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:315
 msgid "A week after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:305
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:316
 msgid "A month after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:306
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:317
 msgid "__ days after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:317
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:328
 msgid "In one hour"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:318
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:329
 msgid "In three hours"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:319
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:330
 msgid "In five hours"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:320
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:331
 msgid "In __ hours"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:321
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:330
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:332
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:341
 msgid "Choose a custom time..."
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:325
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:336
 msgid "Same time as publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:326
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:337
 msgid "One hour after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:327
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:338
 msgid "Three hours after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:328
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:339
 msgid "Five hours after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:329
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:340
 msgid "__ hours after publication"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:351
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:362
 msgid "Updating..."
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:402
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:418
 msgid "Updated Successfully"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:402
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:418
 msgid "Saved Successfully"
 msgstr ""
 
-#: src/components/modals/socialTemplates/CustomTemplateModal.js:418
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:435
+msgid "The social share settings could not be saved."
+msgstr ""
+
+#: src/components/modals/socialTemplates/CustomTemplateModal.js:438
 msgid "Save Failed"
 msgstr ""
 

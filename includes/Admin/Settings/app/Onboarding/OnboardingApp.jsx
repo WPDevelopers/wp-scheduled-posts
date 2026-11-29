@@ -99,8 +99,11 @@ const Connect = ({ headingRef, isPro, upgradeUrl, licenseUrl, socialUrl, dashboa
                             <a href={socialUrl}>
                                 <img src={n.logo} alt="" />
                                 <span>
-                                    {/* translators: %s: social network name */}
-                                    <strong>{sprintf(__('Connect %s', 'wp-scheduled-posts'), n.label)}</strong>
+                                    <strong>{sprintf(
+                                        /* translators: %s: social network name */
+                                        __('Connect %s', 'wp-scheduled-posts'),
+                                        n.label
+                                    )}</strong>
                                     <small>{n.hint}</small>
                                 </span>
                                 <ArrowRightIcon />
