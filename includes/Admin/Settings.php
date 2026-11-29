@@ -1976,256 +1976,114 @@ class Settings
                     'priority' => 30,
                     'is_pro' => true,
                     'classes' => !defined('WPSP_PRO_VERSION') ? 'pro_feature' : '',
+                    // New design: Advanced and Missed Schedule as two cards, then Manage Schedule with an Auto / Manual switch.
+                    // Saved names are unchanged (is_delayed_schedule_active, is_active_missed_schedule, manage_schedule).
                     'fields' => apply_filters('wpsp_schedule_hub_fields', [
-                        'schedule_hub_features' => [
-                            'name' => 'schedule_hub_features',
-                            'type' => 'schedule-hub-features',
-                            'label' => null,
-                            'is_pro' => true,
-                            'fields' => []
-                        ],
-                        'section_scheduling_hub' => [
-                            'id' => 'section_scheduling_hub',
-                            'name' => 'section_scheduling_hub',
+                        'hub_features' => [
+                            'id' => 'hub_features',
+                            'name' => 'hub_features',
                             'type' => 'section',
+                            'label' => false,
+                            'classes' => 'wpsp-hub-features',
                             'priority' => 5,
-                            'showSubmit' => true,
                             'fields' => [
-                                'tab_scheduling_hub' => [
-                                    'id' => 'tab_scheduling_hub',
-                                    'name' => 'tab_scheduling_hub',
-                                    'type' => 'tab',
-                                    'priority' => 25,
-                                    'completionTrack' => true,
-                                    'sidebar' => false,
-                                    'title' => false,
-                                    'default' => 'layout_advance_schedule',
-                                    'submit' => [
-                                        'show' => false
+                                'is_delayed_schedule_active' => [
+                                    'id' => 'is_delayed_schedule_active',
+                                    'name' => 'is_delayed_schedule_active',
+                                    'type' => 'hub-feature',
+                                    'label' => __('Advanced Schedule', 'wp-scheduled-posts'),
+                                    'sub_title' => __('Schedule a published post while updating it.', 'wp-scheduled-posts'),
+                                    'description' => __('Get options to set the published post status when scheduling it. Keep the post published and the updated content will be published according to schedule, or move the post to Draft until it is published.', 'wp-scheduled-posts'),
+                                    'icon' => 'bolt',
+                                    'docs' => [
+                                        [
+                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-update-published-posts/'),
+                                            'text' => __('Gutenberg', 'wp-scheduled-posts'),
+                                        ],
+                                        [
+                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-in-classic-editor/'),
+                                            'text' => __('Classic Editor', 'wp-scheduled-posts'),
+                                        ],
+                                        [
+                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-in-elementor/'),
+                                            'text' => __('Elementor', 'wp-scheduled-posts'),
+                                        ],
                                     ],
-                                    'step' => [
-                                        'show' => false
+                                    'video' => esc_url('https://www.youtube.com/embed/1ohEsDzTJkA'),
+                                    'default' => false,
+                                    'is_pro' => true,
+                                    'priority' => 5,
+                                ],
+                                'is_active_missed_schedule' => [
+                                    'id' => 'is_active_missed_schedule',
+                                    'name' => 'is_active_missed_schedule',
+                                    'type' => 'hub-feature',
+                                    'label' => __('Missed Schedule', 'wp-scheduled-posts'),
+                                    'sub_title' => __('Publish posts that miss their schedule time.', 'wp-scheduled-posts'),
+                                    'description' => __('WordPress might miss the schedule for a post for various reasons. Turn on this option to let SchedulePress take care of this and publish the missed schedule.', 'wp-scheduled-posts'),
+                                    'icon' => 'alert',
+                                    'docs' => [
+                                        [
+                                            'link' => esc_url('https://wpdeveloper.com/manage-missed-schedule-wordpress/'),
+                                            'text' => __('Why schedules are missed', 'wp-scheduled-posts'),
+                                        ],
+                                        [
+                                            'link' => esc_url('https://wpdeveloper.com/docs/wp-scheduled-posts/how-to-handle-the-missed-schedule-error-using-wp-scheduled-post/'),
+                                            'text' => __('Set it up', 'wp-scheduled-posts'),
+                                        ],
                                     ],
+                                    'video' => esc_url('https://www.youtube.com/embed/t0zVpg5ALos'),
+                                    'default' => 0,
+                                    'is_pro' => true,
+                                    'priority' => 10,
+                                ],
+                            ],
+                        ],
+                        'layout_manage_schedule' => [
+                            'id' => 'manage-schedule',
+                            'name' => 'layout_manage_schedule',
+                            'type' => 'section',
+                            'label' => __('Manage Schedule', 'wp-scheduled-posts'),
+                            'sub_title' => __('Let SchedulePress pick the time when you schedule a post from the editor.', 'wp-scheduled-posts'),
+                            'classes' => 'wpsp-group wpsp-hub-manage',
+                            'priority' => 10,
+                            'is_pro' => true,
+                            'fields' => [
+                                'schedule_modes' => [
+                                    'id' => 'schedule_modes',
+                                    'name' => 'schedule_modes',
+                                    'type' => 'hub-modes',
+                                    'priority' => 1,
+                                ],
+                                'auto_scheduler_section' => [
+                                    'id' => 'auto_scheduler',
+                                    'name' => 'auto_scheduler',
+                                    'type' => 'section',
+                                    'label' => false,
+                                    'classes' => 'wpsp-hub-mode is-auto',
+                                    'priority' => 5,
                                     'fields' => [
-                                        'layout_advance_schedule' => [
-                                            'id' => 'layout_advance_schedule',
-                                            'name' => 'layout_advance_schedule',
-                                            'type' => 'section',
-                                            'label' => __('Advanced Schedule', 'wp-scheduled-posts'),
-                                            'priority' => 25,
-                                            'classes' => 'pro_feature',
-                                            'fields' => [
-                                                'advance_schedule_wrapper' => [
-                                                    'id' => 'advance_schedule_wrapper',
-                                                    'name' => 'advance_schedule_wrapper',
-                                                    'type' => 'section',
-                                                    'label' => false,
-                                                    'priority' => 5,
-                                                    'fields' => [
-                                                        'advance_switcher' => [
-                                                            'id' => 'advance_schedule_switcher',
-                                                            'name' => 'advance_schedule_switcher',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'fields' => [
-                                                                'is_delayed_schedule_active' => [
-                                                                    'id' => 'is_delayed_schedule_active',
-                                                                    'name' => 'is_delayed_schedule_active',
-                                                                    'type' => 'pro-toggle',
-                                                                    'title' => __('Advanced Schedule', 'wp-scheduled-posts'),
-                                                                    'sub_title' => __('Enable to get options of scheduling a published post while updating it.', 'wp-scheduled-posts'),
-                                                                    'default' => false,
-                                                                    'is_pro' => true,
-                                                                    'disabled_status' => "true",
-                                                                    'priority' => 5,
-                                                                ],
-                                                                'advance_switcher_desc' => [
-                                                                    'id' => 'advance_switcher_desc',
-                                                                    'name' => 'advance_switcher_desc',
-                                                                    'type' => 'html',
-                                                                    'html' => __('Get options to set the published post status when scheduling it. Keep the post published and the updated content will be published according to schedule, or move the post to Draft until it is published.', 'wp-scheduled-posts'),
-                                                                    'priority' => 10,
-                                                                ],
-                                                                'advance_switcher_list' => [
-                                                                    'id' => 'advance_switcher_list',
-                                                                    'name' => 'advance_switcher_list',
-                                                                    'type' => 'list',
-                                                                    'priority' => 15,
-                                                                    'label' => __('Read Detailed Documentation:', 'wp-scheduled-posts'),
-                                                                    'content' => [
-                                                                        [
-                                                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-in-elementor/'),
-                                                                            'text' => __('How To Configure SchedulerPress Advanced Schedule In Elementor?', 'wp-scheduled-posts'),
-                                                                            'target' => '_blank',
-                                                                        ],
-                                                                        [
-                                                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-update-published-posts/'),
-                                                                            'text' => __('How To Configure SchedulerPress Advanced Schedule In Gutenberg?', 'wp-scheduled-posts'),
-                                                                            'target' => '_blank',
-                                                                        ],
-                                                                        [
-                                                                            'link' => esc_url('https://wpdeveloper.com/docs/advanced-schedule-in-classic-editor/'),
-                                                                            'text' => __('How to Configure SchedulePress Advanced Schedule in Classic Editor?', 'wp-scheduled-posts'),
-                                                                            'target' => '_blank',
-                                                                        ],
-                                                                    ],
-                                                                ],
-                                                            ],
-                                                        ],
-                                                        'advance_video' => [
-                                                            'id' => 'advance_video',
-                                                            'name' => 'advance_video',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'priority' => 5,
-                                                            'fields' => [
-                                                                'advance_schedule_video' => [
-                                                                    'id' => 'advance_schedule_video',
-                                                                    'name' => 'advance_schedule_video',
-                                                                    'type' => 'video',
-                                                                    'label' => __('Watch The Video Walkthrough', 'wp-scheduled-posts'),
-                                                                    'priority' => 5,
-                                                                    'url' => esc_url('https://www.youtube.com/embed/1ohEsDzTJkA'),
-                                                                    'width' => 554,
-                                                                    'height' => 345,
-                                                                ],
-                                                            ],
-                                                        ],
-                                                    ]
-                                                ]
-                                            ]
+                                        'auto_scheduler' => [
+                                            'id' => 'auto_scheduler',
+                                            'name' => 'auto_schedule',
+                                            'type' => 'auto-scheduler',
+                                            'priority' => 5,
                                         ],
-                                        'layout_manage_schedule' => [
-                                            'id' => 'manage-schedule',
-                                            'name' => 'layout_manage_schedule',
-                                            'type' => 'section',
-                                            'label' => __('Manage Schedule', 'wp-scheduled-posts'),
-                                            'priority' => 30,
-                                            'is_pro' => true,
-                                            'classes' => 'pro_feature',
-                                            'fields' => [
-                                                'manage_schedule_wrapper' => [
-                                                    'id' => 'manage-schedule-wrapper',
-                                                    'type' => 'section',
-                                                    'name' => 'manage-schedule',
-                                                    'label' => false,
-                                                    'fields' => [
-                                                        'auto_scheduler_section' => [
-                                                            'id' => 'auto_scheduler',
-                                                            'name' => 'auto_scheduler',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'fields' => [
-                                                                'auto_scheduler' => [
-                                                                    'id' => 'auto_scheduler',
-                                                                    'name' => 'auto_schedule',
-                                                                    'type' => 'auto-scheduler',
-                                                                    'priority' => 5,
-                                                                ],
-                                                            ],
-                                                        ],
-                                                        'manual_scheduler_section' => [
-                                                            'id' => 'manual_scheduler',
-                                                            'name' => 'manual_scheduler',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'priority' => 5,
-                                                            'fields' => [
-                                                                'manual_scheduler' => [
-                                                                    'id' => 'manual_scheduler',
-                                                                    'name' => 'manual_schedule',
-                                                                    'type' => 'manual-scheduler',
-                                                                    'priority' => 5,
-                                                                ],
-                                                            ],
-                                                        ],
-                                                    ]
-                                                ]
-                                            ]
-                                        ],
-                                        'layout_missed_schedule' => [
-                                            'id' => 'layout_missed_schedule',
-                                            'name' => 'layout_missed_schedule',
-                                            'type' => 'section',
-                                            'label' => __('Missed Schedule', 'wp-scheduled-posts'),
-                                            'priority' => 40,
-                                            'classes' => 'pro_feature',
-                                            'fields' => [
-                                                'missed_schedule_wrapper' => [
-                                                    'id' => 'missed_schedule_wrapper',
-                                                    'name' => 'missed_schedule_wrapper',
-                                                    'type' => 'section',
-                                                    'label' => false,
-                                                    'priority' => 5,
-                                                    'classes' => 'pro_feature',
-                                                    'fields' => [
-                                                        'missed_switcher' => [
-                                                            'id' => 'missed_schedule_switcher',
-                                                            'name' => 'missed_schedule_switcher',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'fields' => [
-                                                                'is_active_missed_schedule' => [
-                                                                    'id' => 'is_active_missed_schedule',
-                                                                    'name' => 'is_active_missed_schedule',
-                                                                    'type' => 'pro-toggle',
-                                                                    'title' => __('Missed Schedule', 'wp-scheduled-posts'),
-                                                                    'sub_title' => __('Enable to publish posts randomly', 'wp-scheduled-posts'),
-                                                                    'default' => 0,
-                                                                    'is_pro' => true,
-                                                                    'disabled_status' => "true",
-                                                                    'priority' => 5,
-                                                                    'is_pro' => true,
-                                                                ],
-                                                                'missed_switcher_desc' => [
-                                                                    'id' => 'missed_switcher_desc',
-                                                                    'name' => 'missed_switcher_desc',
-                                                                    'type' => 'html',
-                                                                    'html' => __('WordPress might miss the schedule for a post for various reasons. Turn on this option to let SchedulePress take care of this and publish the missed schedule.', 'wp-scheduled-posts'),
-                                                                    'priority' => 10,
-                                                                ],
-                                                                'missed_switcher_list' => [
-                                                                    'id' => 'missed_switcher_list',
-                                                                    'name' => 'missed_switcher_list',
-                                                                    'type' => 'list',
-                                                                    'priority' => 15,
-                                                                    'label' => __('Read Detailed Documentation:', 'wp-scheduled-posts'),
-                                                                    'content' => [
-                                                                        [
-                                                                            'link' => esc_url('https://wpdeveloper.com/manage-missed-schedule-wordpress/'),
-                                                                            'text' => __('How To Manage The Missed Schedule Error In WordPress?', 'wp-scheduled-posts'),
-                                                                        ],
-                                                                        [
-                                                                            'link' => esc_url('https://wpdeveloper.com/docs/wp-scheduled-posts/how-to-handle-the-missed-schedule-error-using-wp-scheduled-post/'),
-                                                                            'text' => __('How To Configure SchedulePress To Handle Missed Schedule Errors?', 'wp-scheduled-posts'),
-                                                                        ],
-                                                                    ],
-                                                                ],
-                                                            ],
-                                                        ],
-                                                        'missed_video' => [
-                                                            'id' => 'missed_video',
-                                                            'name' => 'missed_video',
-                                                            'type' => 'section',
-                                                            'label' => false,
-                                                            'priority' => 5,
-                                                            'fields' => [
-                                                                'advance_schedule_video' => [
-                                                                    'id' => 'advance_schedule_video',
-                                                                    'name' => 'advance_schedule_video',
-                                                                    'type' => 'video',
-                                                                    'label' => __('Watch The Video Walkthrough', 'wp-scheduled-posts'),
-                                                                    'priority' => 5,
-                                                                    'url' => esc_url('https://www.youtube.com/embed/t0zVpg5ALos'),
-                                                                    'width' => 554,
-                                                                    'height' => 345,
-                                                                ],
-                                                            ],
-                                                        ],
-                                                    ]
-                                                ],
-
-                                            ]
+                                    ],
+                                ],
+                                'manual_scheduler_section' => [
+                                    'id' => 'manual_scheduler',
+                                    'name' => 'manual_scheduler',
+                                    'type' => 'section',
+                                    'label' => false,
+                                    'classes' => 'wpsp-hub-mode is-manual',
+                                    'priority' => 10,
+                                    'fields' => [
+                                        'manual_scheduler' => [
+                                            'id' => 'manual_scheduler',
+                                            'name' => 'manual_schedule',
+                                            'type' => 'manual-scheduler',
+                                            'priority' => 5,
                                         ],
                                     ],
                                 ],

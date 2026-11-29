@@ -28,6 +28,10 @@ import OpenAI from './OpenAI';
 import MCP from './MCP';
 // @ts-ignore: plain JSX module
 import SocialTemplate from './SocialTemplate';
+// @ts-ignore: plain JSX module
+import HubFeature from './HubFeature';
+// @ts-ignore: plain JSX module
+import HubModes from './HubModes';
 
 const Field = (ret, type, props) => {
 
@@ -86,6 +90,10 @@ const Field = (ret, type, props) => {
             return <MCP {...props} />;
         case "social-template":
             return <SocialTemplate {...props} />;
+        case "hub-feature":
+            return <HubFeature {...props} />;
+        case "hub-modes":
+            return <HubModes {...props} />;
         default:
             return ret;
     }

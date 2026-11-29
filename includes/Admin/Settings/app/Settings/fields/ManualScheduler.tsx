@@ -83,8 +83,9 @@ const ManualScheduler = (props) => {
       onChange({
         target: {
           type: 'manual-scheduler',
-          name: ['manage_schedule', name],
-          value: manualSchedulerData,
+          // The whole object, new, so quickbuilder sees a change (it was edited in place) and the autosave stores it.
+          name: ['manage_schedule'],
+          value: { ...manage_schedule },
           multiple,
         },
       });
@@ -104,7 +105,7 @@ const ManualScheduler = (props) => {
   const handleStatusChange = ( status ) => {
       let autoSchedulerData = {...builderContext.values['manage_schedule']?.['auto_schedule'] };
       autoSchedulerData['is_active_status'] = false;
-      builderContext.setFieldValue(['manage_schedule', 'auto_schedule'], [...autoSchedulerData]);
+      builderContext.setFieldValue(['manage_schedule', 'auto_schedule'], autoSchedulerData);
       setManualSchedulerStatus(status);
   };
 
@@ -120,9 +121,7 @@ const ManualScheduler = (props) => {
       <ProToggle
         key={'pro-toggle'}
         title={__('Manual Scheduler', 'wp-scheduled-posts')}
-        sub_title={__(
-          'To configure the Manual Scheduler Settings, check out this <a href="https://wpdeveloper.com/docs/wp-scheduled-posts/how-does-manual-scheduler-work/" target="_blank">Doc</a>'
-        )}
+        sub_title={__('Uses the exact days and times you add below.', 'wp-scheduled-posts') + ' <a href="https://wpdeveloper.com/docs/wp-scheduled-posts/how-does-manual-scheduler-work/" target="_blank" rel="noopener noreferrer">' + __('Read the docs', 'wp-scheduled-posts') + '</a>'}
         name={name}
         is_pro={!is_pro}
         value={ manualSchedulerStatus }

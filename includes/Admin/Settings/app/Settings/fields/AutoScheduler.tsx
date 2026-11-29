@@ -84,7 +84,8 @@ const AutoScheduler = (props) => {
 			target: {
 				type: "auto-scheduler",
 				name:["manage_schedule"],
-				value: manage_schedule,
+				// A new object, so quickbuilder sees a change and the autosave stores it.
+				value: { ...manage_schedule },
                 multiple
 			},
 		});
@@ -104,7 +105,7 @@ const AutoScheduler = (props) => {
     const handleStatusChange = ( status ) => {
         let manualSchedulerData = {...builderContext.values['manage_schedule']?.['manual_schedule'] };
         manualSchedulerData['is_active_status'] = false;
-        builderContext.setFieldValue( ['manage_schedule', 'manual_schedule'], [...manualSchedulerData,]);
+        builderContext.setFieldValue( ['manage_schedule', 'manual_schedule'], manualSchedulerData);
         setautoSchedulerStatus(status);
     };
 
@@ -112,7 +113,7 @@ const AutoScheduler = (props) => {
         <div className={classNames('wprf-control', 'wprf-auto-scheduler', `wprf-${props.name}-auto-scheduler`, props?.classes)}>
             <ProToggle
                 title={ __("Auto Scheduler",'wp-scheduled-posts') }
-                sub_title={ __('To configure the Auto Scheduler Settings, check out this <a href="https://wpdeveloper.com/docs/wp-scheduled-posts/how-does-auto-scheduler-work/ ">Doc</a>') }
+                sub_title={ __('Spreads posts over each day, between the start and end time, up to the number you set for that day.', 'wp-scheduled-posts') + ' <a href="https://wpdeveloper.com/docs/wp-scheduled-posts/how-does-auto-scheduler-work/" target="_blank" rel="noopener noreferrer">' + __('Read the docs', 'wp-scheduled-posts') + '</a>' }
                 name={name}
                 is_pro={!is_pro}
                 value={autoSchedulerStatus}

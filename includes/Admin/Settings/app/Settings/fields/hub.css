@@ -1,0 +1,628 @@
+/* Scheduling Hub: Advanced / Missed Schedule cards (HubFeature.jsx), then the Manage Schedule card (tabs.css .wpsp-group)
+   with the Auto / Manual switch (HubModes.jsx) and the two schedulers (AutoScheduler.tsx, ManualScheduler.tsx). */
+
+/* ---- feature cards ---- */
+.wpsp-dash .wprf-control-section.wpsp-hub-features {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-hub-features > .wprf-section-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-hub-feature {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px 22px;
+    border: 1px solid var(--d-line);
+    border-top: 3px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-hub-feature.is-on {
+    border-top-color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-hub-feature-head {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: start;
+}
+
+.wpsp-dash .wpsp-hub-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-hub-feature-title h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.wpsp-dash .wpsp-hub-feature-title p {
+    margin: 2px 0 0;
+    color: var(--d-muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+}
+
+.wpsp-dash .wpsp-hub-pro {
+    padding: 1px 6px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 5px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-hub-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 9px;
+    border: 1px solid var(--d-line);
+    border-radius: 999px;
+    background: var(--d-bg-2);
+    color: var(--d-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.wpsp-dash .wpsp-hub-state::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.wpsp-dash .wpsp-hub-state.is-on {
+    border-color: #a7e3c8;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+/* switch (role=switch button) */
+.wpsp-dash .wpsp-hub-switch {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #d5dbe5;
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.wpsp-dash .wpsp-hub-switch span {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(20, 26, 36, 0.2);
+    transition: transform 0.18s ease;
+}
+
+.wpsp-dash .wpsp-hub-switch[aria-checked="true"] {
+    background: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-hub-switch[aria-checked="true"] span {
+    transform: translateX(18px);
+}
+
+.wpsp-dash .wpsp-hub-feature-desc {
+    flex: 1;
+    margin: 14px 0 0;
+    color: var(--d-ink-2);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.wpsp-dash .wpsp-hub-feature-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--d-line-2);
+}
+
+.wpsp-dash .wpsp-hub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-hub-btn.is-primary {
+    border-color: var(--d-brand);
+    background: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-hub-btn.is-primary:hover {
+    border-color: var(--d-brand-hover);
+    background: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-hub-docs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-hub-docs a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-hub-docs a:hover {
+    text-decoration: underline;
+}
+
+.wpsp-dash :is(.wpsp-hub-switch, .wpsp-hub-btn, .wpsp-hub-seg button):focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+.wpsp-dash .wpsp-hub-video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.wpsp-dash .wpsp-hub-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---- Manage Schedule: the switch picks which scheduler shows ---- */
+.wpsp-dash .wpsp-hub-modes {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+.wpsp-dash .wpsp-hub-seg {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-hub-seg button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--d-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-hub-seg button:hover {
+    color: var(--d-ink);
+}
+
+.wpsp-dash .wpsp-hub-seg button.is-active {
+    background: var(--d-card);
+    color: var(--d-ink);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-hub-on {
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.wpsp-dash .wpsp-hub-modes-note {
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-hub-manage:not([data-mode="manual"]) .wpsp-hub-mode.is-manual,
+.wpsp-dash .wpsp-hub-manage[data-mode="manual"] .wpsp-hub-mode.is-auto {
+    display: none;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-section.wpsp-hub-mode {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-group .wprf-control-section.wpsp-hub-mode > .wprf-section-fields {
+    padding: 0;
+}
+
+/* react-select boxes (day, time): 40px like the other inputs */
+.wpsp-dash .wpsp-hub-mode .main-select > div[class*="-control"] {
+    min-height: 40px;
+    border-color: var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-hub-mode .main-select input {
+    min-height: 0;
+}
+
+.wpsp-dash .wpsp-hub-manage {
+    --wpsp-group-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f44d8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3Cpath d='M9 16l2 2 4-4'/%3E%3C/svg%3E");
+}
+
+/* ---- the schedulers: quickbuilder markup, so the generic cell rules of tabs.css are undone first ---- */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode :is(.wprf-auto-scheduler, .wprf-manual-scheduler) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode :is(.wprf-auto-scheduler, .wprf-manual-scheduler):hover {
+    border-color: transparent;
+}
+
+/* on/off row */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header > .wprf-control-label {
+    display: block;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header > .wprf-control-label > label {
+    display: block;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header .wprf-help {
+    display: block;
+    margin: 2px 0 0;
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header .wprf-help a {
+    color: var(--d-brand-hover);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header .wprf-help a:hover {
+    text-decoration: underline;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header > .wprf-control-wrapper {
+    display: block;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .header > .wprf-control-wrapper > .wprf-control-field {
+    display: block;
+}
+
+/* Auto: start and end time */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .set-timing {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .time-title h4 {
+    margin: 0;
+    padding: 0;
+    color: var(--d-ink);
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .time-title span {
+    display: block;
+    margin-top: 2px;
+    color: var(--d-muted);
+    font-size: 12px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .time .wprf-control.wprf-time {
+    display: block;
+    min-width: 140px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .time .wprf-control.wprf-time > .wprf-control-label {
+    display: none;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .time .wprf-control.wprf-time > .wprf-control-field {
+    display: block;
+}
+
+/* Auto: posts per day */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .weeks {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .week {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .week h6 {
+    order: -1;
+    margin: 0;
+    color: var(--d-muted-2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .week input {
+    width: 100%;
+    max-width: 80px;
+    min-height: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .week input:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .week span {
+    color: var(--d-muted);
+    font-size: 11px;
+}
+
+/* Manual: day + time + Add */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 8px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .content > button {
+    min-height: 38px;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid var(--d-brand);
+    border-radius: 9px;
+    background: var(--d-brand);
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .content > button:hover:not(:disabled) {
+    background: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .content > button:focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* Manual: one column per day with its times */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .weeks {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week {
+    min-height: 120px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week h6 {
+    margin: 0;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--d-line-2);
+    color: var(--d-muted-2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week-inner > span {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 4px 6px 4px 8px;
+    border: 1px solid var(--d-line);
+    border-radius: 7px;
+    background: var(--d-bg-2);
+    color: var(--d-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week-inner i {
+    flex: 0 0 auto;
+    color: var(--d-muted);
+    font-size: 8px;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .week-inner i:hover {
+    color: var(--d-danger);
+}
+
+/* Free: Pro mark after the card title, like the feature cards */
+.wpsp-dash .wpsp-hub-manage:has(.pro-deactivated) > .wprf-section-title h4::after {
+    content: "Pro";
+    display: inline-flex;
+    margin-inline-start: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 5px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-hover);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    vertical-align: 2px;
+}
+
+/* Free: the schedulers are shown but locked */
+.wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .pro-deactivated:not(.wprf-control-label) {
+    opacity: 0.6;
+}
+
+@container wpsp-main (max-width: 900px) {
+    .wpsp-dash .wpsp-hub-features > .wprf-section-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode :is(.wprf-auto-scheduler, .wprf-manual-scheduler) .weeks {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@container wpsp-main (max-width: 600px) {
+    .wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-auto-scheduler .content,
+    .wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode .wprf-manual-scheduler .content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wpsp-dash .wpsp-group.wpsp-hub-manage .wpsp-hub-mode :is(.wprf-auto-scheduler, .wprf-manual-scheduler) .weeks {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
