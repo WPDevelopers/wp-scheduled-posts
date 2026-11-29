@@ -6,9 +6,10 @@ import { ModalContent } from "./EditPost";
 import PostCard from "./EventRender";
 import { getValues } from "./Helpers";
 import { ModalProps, PostType, SidebarProps } from "./types";
+import { __ } from "@wordpress/i18n";
 
 const Sidebar = (
-  { selectedPostType, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postType, schedule_time, onSubmit }: SidebarProps,
+  { selectedPostType, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postType, schedule_time, onSubmit, onHasMore, onClose }: SidebarProps,
   draggableRef: MutableRefObject<HTMLDivElement>
 ) => {
   const [optionSelected, setOptionSelected] = useState([]);
@@ -43,8 +44,10 @@ const Sidebar = (
 
       if (data.length < postsPerPage) {
         setHasMore(false);
+        onHasMore?.(false);
       } else {
         setHasMore(true);
+        onHasMore?.(true);
       }
 
       if (pageNum === 1 || force) {
@@ -122,14 +125,20 @@ const Sidebar = (
       <div id="external-events">
         <div id="external-events-listing">
           <h4 className="unscheduled">
-            Unscheduled Posts <span className="spinner"></span>
+            {__('Unscheduled Posts', 'wp-scheduled-posts')} <span className="spinner"></span>
+            {onClose && (
+              <button type="button" className="wpsp-cal-side-close" onClick={onClose} aria-label={__('Close unscheduled posts', 'wp-scheduled-posts')}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+              </button>
+            )}
           </h4>
           <CategorySelect 
             selectedPostType={selectedPostType} 
             onChange={(value) => {
               setOptionSelected([...value]);
             }}
-            showTags 
+            showTags={!onClose}
+            summary={!!onClose}
           />
           <div className="event-wrapper" id="sidebar-post-wrapper">
             {posts
@@ -182,7 +191,7 @@ const Sidebar = (
               });
             }}
           >
-            New Draft
+            {__('New Draft', 'wp-scheduled-posts')}
           </a>
         </p>
       </div>

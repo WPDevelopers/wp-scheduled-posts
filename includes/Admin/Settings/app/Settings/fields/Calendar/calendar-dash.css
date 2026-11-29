@@ -1,0 +1,719 @@
+/* Calendar page in the new design (Calendar.tsx renderDash). Only the Settings page uses it; the per post type
+   calendar pages keep _calendar.scss. `.wpsp-cal.wprf-calender` is repeated in selectors to win over _calendar.scss. */
+
+.wpsp-dash .wpsp-cal.wprf-calender {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--d-ink-2);
+}
+
+/* ---- filters ---- */
+.wpsp-dash .wpsp-cal-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-cal-select,
+.wpsp-dash .wpsp-cal-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-cal-select > svg,
+.wpsp-dash .wpsp-cal-search > svg {
+    position: absolute;
+    left: 12px;
+    z-index: 1;
+    color: var(--d-muted);
+    pointer-events: none;
+}
+
+.wpsp-dash .wpsp-cal-select > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-cal-select .checkbox-select__control {
+    padding-left: 28px;
+}
+
+.wpsp-dash .wpsp-cal .checkbox-select__control {
+    min-height: 38px;
+    border-color: var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-cal .checkbox-select__placeholder {
+    overflow: hidden;
+    color: var(--d-ink-2);
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-cal .checkbox-select__indicator-separator {
+    display: none;
+}
+
+.wpsp-dash .wpsp-cal .checkbox-select__input-container input {
+    min-height: 0;
+}
+
+.wpsp-dash .wpsp-cal-search input {
+    width: 100%;
+    min-height: 0;
+    height: 38px;
+    margin: 0;
+    padding: 0 12px 0 38px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink);
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-cal-search input:focus {
+    border-color: var(--d-brand);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--d-brand-100);
+}
+
+.wpsp-dash .wpsp-cal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 14px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-cal-btn.is-primary {
+    border-color: var(--d-brand);
+    background: var(--d-brand);
+    color: #fff;
+}
+
+.wpsp-dash .wpsp-cal-btn.is-primary:hover,
+.wpsp-dash .wpsp-cal-btn.is-primary.is-pressed {
+    border-color: var(--d-brand-hover);
+    background: var(--d-brand-hover);
+}
+
+.wpsp-dash .wpsp-cal-count {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+}
+
+.wpsp-dash .wpsp-cal :is(.wpsp-cal-btn, .wpsp-cal-nav button, .wpsp-cal-add, .calender-selected-month, .wpsp-cal-side-close):focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 2px;
+}
+
+/* ---- body: calendar card + unscheduled column ---- */
+.wpsp-dash .wpsp-cal-body {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+}
+
+.wpsp-dash .wpsp-cal-card {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-cal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 14px;
+    padding: 16px 20px;
+}
+
+.wpsp-dash .wpsp-cal-today {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--d-line);
+    border-radius: 12px;
+    background: var(--d-card);
+    line-height: 1;
+}
+
+.wpsp-dash .wpsp-cal-today small {
+    color: var(--d-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-cal-today b {
+    margin-top: 3px;
+    color: var(--d-brand);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.wpsp-dash .wpsp-cal-title {
+    flex: 1;
+    min-width: 180px;
+}
+
+.wpsp-dash .wpsp-cal-title .calender-selected-month {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: var(--d-ink);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-cal-title .calender-selected-month .dashicons {
+    color: var(--d-muted);
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.wpsp-dash .wpsp-cal-title > small {
+    display: block;
+    margin-top: 3px;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-cal-nav {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+}
+
+.wpsp-dash .wpsp-cal-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-cal-nav button + button {
+    border-left: 1px solid var(--d-line);
+}
+
+.wpsp-dash .wpsp-cal-nav button:hover {
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+/* the section's own padding: the cards line up with the page title */
+.wpsp-dash #layout_calendar .calendar_section > .wprf-section-fields {
+    padding: 0;
+}
+
+/* ---- FullCalendar month grid ---- */
+.wpsp-dash .wpsp-cal .wprf-calendar-wrapper {
+    margin: 0;
+    padding: 0;
+}
+
+.wpsp-dash .wpsp-cal .fc-theme-standard .fc-scrollgrid,
+.wpsp-dash .wpsp-cal .fc-theme-standard td,
+.wpsp-dash .wpsp-cal .fc-theme-standard th {
+    border-color: var(--d-line);
+}
+
+.wpsp-dash .wpsp-cal .fc-theme-standard .fc-scrollgrid {
+    border-right: 0;
+    border-left: 0;
+}
+
+.wpsp-dash .wpsp-cal .fc-col-header-cell {
+    padding: 10px 0;
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-cal .fc-col-header-cell-cushion {
+    padding: 0;
+    color: var(--d-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-day-frame {
+    min-height: 116px;
+    padding: 6px;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-other {
+    background: var(--d-bg-2);
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-day-top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: 7px;
+    color: var(--d-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-other .fc-daygrid-day-number {
+    color: var(--d-muted-2);
+    opacity: 1;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-today {
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-today .fc-daygrid-day-frame.fc-scrollgrid-sync-inner {
+    background: transparent;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-today .fc-daygrid-day-number {
+    background: var(--d-brand);
+    color: #fff;
+}
+
+/* "Add New" on each day: a small + that shows on hover or focus */
+.wpsp-dash .wpsp-cal .wpsp-cal-add {
+    order: 1;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 7px;
+    background: var(--d-card);
+    color: transparent;
+    font-size: 0;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.12s;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-add::before {
+    content: "+";
+    color: var(--d-brand);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-day:not(.fc-day-other):hover .wpsp-cal-add,
+.wpsp-dash .wpsp-cal .wpsp-cal-add:focus-visible {
+    opacity: 1;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-other .wpsp-cal-add {
+    display: none;
+}
+
+/* events: one line each (bar, title, time); the menu opens from the dots */
+.wpsp-dash .wpsp-cal .fc-daygrid-day-events {
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-event-harness {
+    margin: 0 0 4px;
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-event,
+.wpsp-dash .wpsp-cal .fc-event {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card {
+    min-width: 0;
+    padding: 0;
+    border-radius: 7px;
+    /* _event-card.scss colours each post type with !important; the type colour stays on the bar only */
+    background: var(--d-bg-2) !important;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card::before {
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 3px;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 5px 6px 5px 10px;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content h3 {
+    flex: 1;
+    order: 1;
+    min-width: 28px;
+    margin: 0;
+    overflow: hidden;
+    color: var(--d-ink) !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .set-time {
+    order: 2;
+    margin: 0;
+    color: var(--d-muted) !important;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* no icons in the one-line chip: a published post's time is green */
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .set-time::before {
+    display: none !important;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .set-time.published {
+    color: #047857 !important;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .badge-wrapper {
+    display: none;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card-content .wpsp-dots {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 20px;
+    border-radius: 5px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    font-size: 11px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-50%);
+}
+
+/* the menu dots show on hover, over the time */
+.wpsp-dash .wpsp-cal .wpsp-cal-card .wpsp-event-card:hover .wpsp-dots {
+    opacity: 1;
+}
+
+.wpsp-dash .wpsp-cal .fc-day-past .wpsp-event-card .wpsp-event-card-content {
+    opacity: 0.75;
+}
+
+/* the View / Edit / Quick Edit / Delete menu */
+.wpsp-dash .wpsp-cal .wpsp-event-card .edit-area {
+    z-index: 20;
+    min-width: 140px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow-md);
+}
+
+.wpsp-dash .wpsp-cal .wpsp-event-card .edit-area li {
+    margin: 0;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-event-card .edit-area .components-button {
+    justify-content: flex-start;
+    width: 100%;
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+}
+
+.wpsp-dash .wpsp-cal .wpsp-event-card .edit-area .components-button:hover {
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+}
+
+.wpsp-dash .wpsp-cal .fc-daygrid-more-link {
+    margin: 2px 0 0 4px;
+    color: var(--d-brand-hover);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-cal .fc-popover {
+    z-index: 30;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 12px;
+    box-shadow: var(--d-shadow-md);
+}
+
+.wpsp-dash .wpsp-cal .fc-popover-header {
+    padding: 8px 10px;
+    background: var(--d-bg-2);
+    color: var(--d-ink);
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-cal .fc-popover-body {
+    min-width: 220px;
+    padding: 8px;
+}
+
+/* ---- unscheduled column ---- */
+.wpsp-dash .wpsp-cal-side {
+    flex: 0 0 300px;
+    min-width: 0;
+}
+
+.wpsp-dash .wpsp-cal-side[hidden] {
+    display: none;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side .sidebar {
+    position: sticky;
+    top: calc(var(--d-bar) + 12px);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--d-bar) - var(--d-foot) - 24px);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: var(--d-shadow);
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side #external-events {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side #external-events-listing {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 14px 14px 0;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side .unscheduled {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    color: var(--d-ink);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.wpsp-dash .wpsp-cal-side-close {
+    display: inline-flex;
+    margin: 0 0 0 auto;
+    padding: 6px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--d-brand-50);
+    color: var(--d-brand);
+    cursor: pointer;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side .event-wrapper {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 120px;
+    max-height: none;
+    margin: 0;
+    padding: 0 2px 10px 0;
+    overflow-y: auto;
+}
+
+.wpsp-dash .wpsp-cal-side .fc-event {
+    cursor: grab;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card {
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card) !important;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card::before {
+    display: none;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card .set-time {
+    margin-bottom: 4px;
+    color: var(--d-muted) !important;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card .set-time::before {
+    color: var(--d-muted) !important;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card h3 {
+    margin: 0 0 6px;
+    color: var(--d-ink) !important;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.wpsp-dash .wpsp-cal-side .wpsp-event-card .badge-wrapper span {
+    padding: 1px 6px;
+    border: 1px solid var(--d-line) !important;
+    border-radius: 5px;
+    background: var(--d-bg-2) !important;
+    color: var(--d-muted) !important;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side p {
+    margin: 0;
+    padding: 12px 14px;
+    border-top: 1px solid var(--d-line-2);
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side .sidebar p .btn-draft-post-create {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 0;
+    border-radius: 9px;
+    background: var(--d-brand);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wpsp-dash .wpsp-cal.wprf-calender .wpsp-cal-side .sidebar p .btn-draft-post-create:hover {
+    background: var(--d-brand-hover);
+}
+
+/* ---- narrower plugin area ---- */
+@container wpsp-main (max-width: 860px) {
+    .wpsp-dash .wpsp-cal-filters {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .wpsp-dash .wpsp-cal-side {
+        flex-basis: 260px;
+    }
+}
+
+@container wpsp-main (max-width: 820px) {
+    .wpsp-dash .wpsp-cal-body {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .wpsp-dash .wpsp-cal-side {
+        flex-basis: auto;
+    }
+
+    .wpsp-dash .wpsp-cal .fc-daygrid-day-frame {
+        min-height: 90px;
+    }
+}

@@ -60,6 +60,8 @@ export type SidebarProps = {
     postType: string;
     schedule_time: string;
     onSubmit: (data: any, oldData: any) => void;
+    onHasMore?: (more: boolean) => void;
+    onClose?: () => void;
   }
 
 

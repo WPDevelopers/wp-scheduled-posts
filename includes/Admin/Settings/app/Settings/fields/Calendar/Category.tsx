@@ -4,9 +4,11 @@ import { addQueryArgs } from "@wordpress/url";
 import React, { useEffect, useState } from "react";
 import ReactSelectWrapper, { addAllOption, getOptionsFlatten } from "./ReactSelectWrapper";
 import { Option } from "./types";
+import { summarize } from "./Helpers";
 import CategorySelectWrapper from "./CategorySelect";
 
-const CategorySelect = ({ selectedPostType, onChange, showTags = false }) => {
+// `summary`: the box names what is picked (All categories / News, Tips) instead of showing tags under it.
+const CategorySelect = ({ selectedPostType, onChange, showTags = false, summary = false }) => {
   const [categoryOptions, setCategoryOptions] = useState<Option[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<Option[]>([]);
 
@@ -32,7 +34,7 @@ const CategorySelect = ({ selectedPostType, onChange, showTags = false }) => {
             setSelectedCategories([...value]);
             onChange([...value]);
         }}
-        placeholder={__("Select Category", "wp-scheduled-posts")}
+        placeholder={summary ? summarize(selectedCategories, __("All categories", "wp-scheduled-posts"), __("No categories", "wp-scheduled-posts")) : __("Select Category", "wp-scheduled-posts")}
         showTags={showTags}
       />
     </>
