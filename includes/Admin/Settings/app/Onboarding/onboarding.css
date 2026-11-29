@@ -1,0 +1,844 @@
+/* First-run setup screen (OnboardingApp.jsx), sizes from the new design. This file loads only on that screen,
+   so the wp-admin chrome rules below touch nothing else. Colours are the shell tokens (light + dark). */
+
+/* full screen, as in the design: no WP admin bar, menu or footer here */
+html.wp-toolbar {
+    padding-top: 0 !important; /* wp-admin's phone rule sets 46px for the hidden bar */
+}
+
+#wpadminbar,
+#adminmenumain,
+#wpfooter,
+#screen-meta,
+#screen-meta-links {
+    display: none;
+}
+
+#wpwrap #wpcontent,
+#wpwrap #wpbody,
+#wpwrap #wpbody-content {
+    margin: 0;
+    padding: 0;
+}
+
+#wpbody-content > :not(#wpsp-onboarding-page) {
+    display: none; /* notices another plugin prints outside the usual hooks */
+}
+
+.wpsp-ob {
+    --ob-ai: var(--d-brand);
+    --ob-ai-2: #8d86ff;
+    position: relative;
+    min-height: 100vh;
+    background:
+        radial-gradient(600px 400px at 85% 10%, var(--d-brand-50), transparent 70%),
+        radial-gradient(500px 360px at 8% 90%, var(--d-brand-50), transparent 70%),
+        var(--d-canvas);
+    color: var(--d-ink-2);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wpsp-ob *,
+.wpsp-ob *::before,
+.wpsp-ob *::after {
+    box-sizing: border-box;
+}
+
+.wpsp-ob :where(h1, h2, h3, p, ul, ol, li) {
+    margin: 0;
+    padding: 0; /* :where keeps this below the class rules; wp-admin's own h1/p/li margins are reset */
+}
+
+.wpsp-ob ul,
+.wpsp-ob ol {
+    list-style: none;
+}
+
+.wpsp-ob a {
+    text-decoration: none;
+}
+
+.wpsp-ob svg {
+    flex-shrink: 0;
+}
+
+/* ---- top bar ---- */
+.wpsp-ob-top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--d-line);
+    background: color-mix(in srgb, var(--d-canvas) 82%, transparent);
+    backdrop-filter: blur(16px);
+}
+
+.wpsp-ob-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--d-ink);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.wpsp-ob-brand img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.wpsp-ob-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wpsp-ob .wpsp-d-btn.wpsp-d-theme {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-card);
+    color: var(--d-ink-2);
+    cursor: pointer;
+}
+
+.wpsp-ob-skip {
+    padding: 5px 13px;
+    border: 1px solid var(--d-line);
+    border-radius: 8px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.wpsp-ob-skip:hover,
+.wpsp-ob .wpsp-d-theme:hover {
+    color: var(--d-ink);
+}
+
+/* ---- card ---- */
+.wpsp-ob-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 57px);
+    padding: 32px 20px 48px;
+}
+
+.wpsp-ob-card {
+    width: 100%;
+    max-width: 740px;
+    overflow: hidden;
+    border: 1px solid var(--d-line);
+    border-radius: 14px;
+    background: var(--d-card);
+    box-shadow: 0 24px 60px rgba(20, 26, 36, 0.12), 0 2px 6px rgba(20, 26, 36, 0.05);
+}
+
+.wpsp-dash[data-theme="dark"].wpsp-ob .wpsp-ob-card {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--d-line);
+}
+
+/* progress: a bar per step, label under it */
+.wpsp-ob-steps {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 20px 0;
+}
+
+.wpsp-ob-steps ol {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.wpsp-ob-steps button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 2px;
+    border: 0;
+    background: none;
+    color: var(--d-muted-2);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+}
+
+.wpsp-ob-seg {
+    display: block;
+    width: 100%;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--d-line);
+}
+
+.wpsp-ob-seg span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--ob-ai), var(--ob-ai-2));
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.wpsp-ob-steps li.is-done .wpsp-ob-seg span,
+.wpsp-ob-steps li.is-current .wpsp-ob-seg span {
+    width: 100%;
+}
+
+.wpsp-ob-steps li.is-done button {
+    color: var(--d-ok);
+}
+
+.wpsp-ob-steps li.is-current button {
+    color: var(--d-brand-text);
+}
+
+.wpsp-ob-count {
+    padding-top: 13px;
+    color: var(--d-muted);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wpsp-ob-body {
+    padding: 20px 24px;
+    animation: wpsp-ob-in 0.32s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes wpsp-ob-in {
+    from { opacity: 0; transform: translateX(28px); }
+    to { opacity: 1; transform: none; }
+}
+
+.wpsp-ob :is(.wpsp-ob-title, .wpsp-ob-h2):focus {
+    outline: none;
+}
+
+.wpsp-ob :is(.wpsp-ob-title, .wpsp-ob-h2):focus-visible {
+    outline: 2px solid var(--d-brand);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* shared bits */
+.wpsp-ob-ic {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--ob-ai), var(--ob-ai-2));
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.wpsp-ob-ic.is-ok {
+    background: linear-gradient(135deg, #047857, #24e2ac);
+}
+
+.wpsp-ob-tag {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 1px 6px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    vertical-align: 1px;
+}
+
+.wpsp-ob-tag.is-free {
+    border-color: var(--d-ok-border);
+    background: var(--d-ok-soft);
+    color: var(--d-ok);
+}
+
+.wpsp-ob-tag.is-pro {
+    border-color: var(--d-brand-100);
+    background: var(--d-brand-50);
+    color: var(--d-brand-text);
+}
+
+.wpsp-ob-h2 {
+    margin-bottom: 5px;
+    color: var(--d-ink);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.wpsp-ob-sub {
+    margin-bottom: 16px;
+    color: var(--d-muted);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.wpsp-ob-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    color: var(--d-muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.wpsp-ob-label svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* ---- step 1 ---- */
+.wpsp-ob-s1 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 24px;
+    align-items: center;
+}
+
+.wpsp-ob-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 20px;
+    background: var(--d-brand-50);
+    color: var(--d-brand-text);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.wpsp-ob-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: wpsp-ob-blink 2s ease-in-out infinite;
+}
+
+@keyframes wpsp-ob-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.wpsp-ob-title {
+    margin-bottom: 10px;
+    color: var(--d-ink);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+}
+
+.wpsp-ob-title span {
+    background: linear-gradient(135deg, #5b50f0 0%, #6c62ff 50%, #8d86ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.wpsp-dash[data-theme="dark"].wpsp-ob .wpsp-ob-title span {
+    background-image: linear-gradient(135deg, #9a93ff 0%, #b4aeff 100%);
+}
+
+.wpsp-ob-lead {
+    margin-bottom: 18px;
+    color: var(--d-muted);
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+.wpsp-ob-feats {
+    display: grid;
+    gap: 8px;
+}
+
+.wpsp-ob-feats li,
+.wpsp-ob-modes li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-bg-2);
+    transition: border-color 0.15s;
+}
+
+.wpsp-ob-feats li:hover,
+.wpsp-ob-modes li:hover {
+    border-color: var(--d-brand-100);
+}
+
+.wpsp-ob-feats strong,
+.wpsp-ob-modes strong {
+    display: block;
+    color: var(--d-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.wpsp-ob-feats li > span:last-child,
+.wpsp-ob-modes li > span:last-child {
+    color: var(--d-muted);
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+.wpsp-ob-illus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wpsp-ob-illus svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    filter: drop-shadow(0 12px 32px rgba(91, 80, 240, 0.18));
+}
+
+.wpsp-ob-illus .illus-card {
+    animation: wpsp-ob-float 4s ease-in-out infinite;
+}
+
+@keyframes wpsp-ob-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.wpsp-ob-illus .illus-plat {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wpsp-ob-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.wpsp-ob-illus .illus-plat:nth-of-type(2) { animation-delay: 0.1s; }
+.wpsp-ob-illus .illus-plat:nth-of-type(3) { animation-delay: 0.2s; }
+.wpsp-ob-illus .illus-plat:nth-of-type(4) { animation-delay: 0.3s; }
+.wpsp-ob-illus .illus-plat:nth-of-type(5) { animation-delay: 0.4s; }
+.wpsp-ob-illus .illus-plat:nth-of-type(6) { animation-delay: 0.5s; }
+
+@keyframes wpsp-ob-pop {
+    from { opacity: 0; transform: scale(0); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.wpsp-ob-illus .illus-line {
+    stroke-dasharray: 80;
+    stroke-dashoffset: 80;
+    animation: wpsp-ob-draw 0.5s ease forwards 0.2s;
+}
+
+@keyframes wpsp-ob-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+/* ---- step 2 ---- */
+.wpsp-ob-s2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.wpsp-ob-plats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.wpsp-ob-plats li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+}
+
+.wpsp-ob-plats img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.wpsp-ob-plats li > span:first-of-type {
+    min-width: 0;
+    color: var(--d-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+/* black marks (Threads, Medium, X) on a white tile in dark */
+.wpsp-dash[data-theme="dark"].wpsp-ob :is(.wpsp-ob-plats, .wpsp-ob-conn) img {
+    padding: 2px;
+    background: #fff;
+}
+
+.wpsp-ob-modes {
+    display: grid;
+    gap: 6px;
+}
+
+.wpsp-ob-modes li {
+    align-items: flex-start;
+    padding: 9px 11px;
+    background: var(--d-card);
+}
+
+.wpsp-ob-modes .wpsp-ob-ic {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+}
+
+.wpsp-ob-modes .wpsp-ob-ic svg {
+    width: 15px;
+    height: 15px;
+}
+
+.wpsp-ob-modes .wpsp-ob-tag {
+    margin-left: 4px;
+}
+
+.wpsp-ob-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border: 1px solid var(--d-brand-100);
+    border-radius: 9px;
+    background: var(--d-brand-50);
+    color: var(--d-ink-2);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.wpsp-ob-note svg {
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    color: var(--d-brand-text);
+}
+
+/* ---- step 3 ---- */
+.wpsp-ob-s3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.wpsp-ob-pro {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1.5px solid var(--d-brand-100);
+    border-radius: 12px;
+    background: linear-gradient(160deg, var(--d-card) 0%, var(--d-brand-50) 100%);
+}
+
+.wpsp-ob-pro-hd {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border-bottom: 1px solid var(--d-brand-100);
+}
+
+.wpsp-ob-crown {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--ob-ai), var(--ob-ai-2));
+    color: #fff;
+}
+
+.wpsp-ob-pro-hd strong {
+    display: block;
+    color: var(--d-ink);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.wpsp-ob-pro-hd small {
+    color: var(--d-brand-text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.wpsp-ob-pro-list {
+    display: grid;
+    gap: 8px;
+    padding: 14px 14px 16px;
+}
+
+.wpsp-ob-pro-list li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--d-ink-2);
+    font-size: 12.5px;
+}
+
+.wpsp-ob-pro-list svg {
+    width: 13px;
+    height: 13px;
+    color: var(--d-ok);
+}
+
+.wpsp-ob-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--d-brand);
+    flex-shrink: 0;
+}
+
+.wpsp-ob-pro .wpsp-ob-btn {
+    margin: auto 14px 14px;
+}
+
+.wpsp-ob-conn h3 {
+    margin-bottom: 6px;
+    color: var(--d-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.wpsp-ob-conn > p {
+    margin-bottom: 14px;
+    color: var(--d-muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.wpsp-ob-conn ul {
+    display: grid;
+    gap: 8px;
+}
+
+.wpsp-ob-conn li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--d-line);
+    border-radius: 10px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.wpsp-ob-conn li a:hover {
+    border-color: var(--d-brand-100);
+    color: var(--d-brand-text);
+    transform: translateX(2px);
+}
+
+.wpsp-ob-conn img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.wpsp-ob-conn li a > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.wpsp-ob-conn strong {
+    display: block;
+    color: var(--d-ink);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.wpsp-ob-conn small {
+    color: var(--d-muted);
+    font-size: 11px;
+}
+
+.wpsp-ob-later {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 12px;
+    color: var(--d-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wpsp-ob-later:hover {
+    color: var(--d-ink);
+}
+
+.wpsp-ob-later svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* ---- footer ---- */
+.wpsp-ob-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--d-line);
+    background: var(--d-bg-2);
+}
+
+.wpsp-ob-foot-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--d-muted);
+    font-size: 12.5px;
+}
+
+.wpsp-ob-foot-note svg {
+    width: 13px;
+    height: 13px;
+}
+
+.wpsp-ob-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 0;
+    padding: 9px 16px;
+    border: 1px solid var(--d-line);
+    border-radius: 9px;
+    background: var(--d-card);
+    color: var(--d-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.wpsp-ob-btn:hover:not(:disabled) {
+    color: var(--d-ink);
+}
+
+.wpsp-ob-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.wpsp-ob-btn.is-primary {
+    padding: 10px 22px;
+    border: 0;
+    background: linear-gradient(135deg, var(--ob-ai), var(--ob-ai-2));
+    box-shadow: 0 4px 14px rgba(91, 80, 240, 0.3);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+.wpsp-ob-btn.is-primary:hover {
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(91, 80, 240, 0.4);
+    transform: translateY(-1px);
+}
+
+.wpsp-ob-btn.is-wide {
+    width: calc(100% - 28px);
+}
+
+.wpsp-ob-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ---- small screens ---- */
+@media (max-width: 760px) {
+    .wpsp-ob-s1,
+    .wpsp-ob-s2,
+    .wpsp-ob-s3 {
+        grid-template-columns: 1fr;
+    }
+
+    .wpsp-ob-illus {
+        display: none;
+    }
+
+    .wpsp-ob-stage {
+        align-items: flex-start;
+        padding: 16px 12px 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wpsp-ob-plats {
+        grid-template-columns: 1fr;
+    }
+
+    .wpsp-ob-steps button {
+        font-size: 0; /* bars only; the count says where you are */
+        gap: 0;
+    }
+
+    .wpsp-ob-foot-note {
+        display: none;
+    }
+
+    .wpsp-ob-top {
+        padding: 10px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wpsp-ob *,
+    .wpsp-ob *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .wpsp-ob-illus .illus-line {
+        stroke-dashoffset: 0;
+    }
+}

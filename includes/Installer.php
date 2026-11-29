@@ -30,10 +30,30 @@ class Installer
 
     public function plugin_redirect()
     {
+        if (get_option('wpsp_do_onboarding_redirect', false)) {
+            $this->onboarding_redirect();
+        }
         if (get_option('wpsp_do_activation_redirect', false)) {
             delete_option('wpsp_do_activation_redirect');
             wp_safe_redirect(admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG));
         }
+    }
+
+    /**
+     * First install: open the setup screen once, on the activating admin's next normal admin page
+     * (not AJAX, cron, REST or WP-CLI). A bulk activation or the network admin drops it without a redirect.
+     */
+    private function onboarding_redirect()
+    {
+        if (!is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI) || !current_user_can('manage_options')) {
+            return;
+        }
+        delete_option('wpsp_do_onboarding_redirect');
+        if (isset($_GET['activate-multi']) || is_network_admin()) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            return;
+        }
+        wp_safe_redirect(admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-onboarding'));
+        exit;
     }
 
 

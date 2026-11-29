@@ -16,6 +16,24 @@ class Assets
         $this->settings = $settings;
         // settings enqueue
         add_action('admin_enqueue_scripts', [$this, 'settings_scripts']);
+        add_action('current_screen', [$this, 'onboarding_screen']);
+    }
+
+    /**
+     * The setup screen is full screen: no admin notices over it (they show again on the next page).
+     */
+    public function onboarding_screen($screen)
+    {
+        if (!$screen || !$this->is_onboarding_hook($screen->id)) {
+            return;
+        }
+        // the page has no menu item, so WordPress has no title for it
+        $GLOBALS['title'] = __('SchedulePress Setup', 'wp-scheduled-posts');
+        remove_all_actions('admin_notices');
+        remove_all_actions('all_admin_notices');
+        add_filter('admin_body_class', function ($classes) {
+            return $classes . ' wpsp-onboarding-screen';
+        });
     }
 
     public function settings_scripts($hook)
@@ -48,6 +66,11 @@ class Assets
 
         if ($this->is_dashboard_hook($hook)) {
             $this->dashboard_scripts();
+            return;
+        }
+
+        if ($this->is_onboarding_hook($hook)) {
+            $this->onboarding_scripts();
             return;
         }
 
@@ -109,6 +132,46 @@ class Assets
     {
         $suffix = '_page_' . WPSP_SETTINGS_SLUG . '-dashboard';
         return substr($hook, -strlen($suffix)) === $suffix;
+    }
+
+    private function is_onboarding_hook($hook)
+    {
+        $suffix = '_page_' . WPSP_SETTINGS_SLUG . '-onboarding';
+        return substr($hook, -strlen($suffix)) === $suffix;
+    }
+
+    private function onboarding_scripts()
+    {
+        $dep = include WPSCP_ADMIN_DIR_PATH . 'Settings/assets/js/onboarding.asset.php';
+        wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION);
+        wp_enqueue_style(WPSP_PLUGIN_SLUG . '-onboarding', WPSP_ADMIN_URL . 'Settings/assets/css/onboarding.css', array('wpsp-inter-font'), $dep['version']);
+        wp_enqueue_script(WPSP_PLUGIN_SLUG . '-onboarding', WPSP_ADMIN_URL . 'Settings/assets/js/onboarding.js', $dep['dependencies'], $dep['version']);
+        wp_set_script_translations(WPSP_PLUGIN_SLUG . '-onboarding', 'wp-scheduled-posts');
+        $settings = admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG);
+        $img = WPSP_ASSETS_URI . 'images/';
+        // Networks as the Social Profile tab has them (one profile each in Free; Google Business Profile is Pro).
+        $networks = array(
+            array('key' => 'facebook', 'label' => __('Facebook', 'wp-scheduled-posts'), 'logo' => $img . 'facebook.svg', 'hint' => __('Pages and groups', 'wp-scheduled-posts')),
+            array('key' => 'twitter', 'label' => __('X (Twitter)', 'wp-scheduled-posts'), 'logo' => $img . 'twitter.svg', 'hint' => __('Posts with link cards', 'wp-scheduled-posts')),
+            array('key' => 'linkedin', 'label' => __('LinkedIn', 'wp-scheduled-posts'), 'logo' => $img . 'linkedin.svg', 'hint' => __('Profile or company page', 'wp-scheduled-posts')),
+            array('key' => 'threads', 'label' => __('Threads', 'wp-scheduled-posts'), 'logo' => $img . 'threads.svg', 'hint' => __('Posts to your Threads profile', 'wp-scheduled-posts')),
+            array('key' => 'instagram', 'label' => __('Instagram', 'wp-scheduled-posts'), 'logo' => $img . 'instagram.png'),
+            array('key' => 'pinterest', 'label' => __('Pinterest', 'wp-scheduled-posts'), 'logo' => $img . 'pinterest.svg'),
+            array('key' => 'medium', 'label' => __('Medium', 'wp-scheduled-posts'), 'logo' => $img . 'medium.svg'),
+            array('key' => 'bluesky', 'label' => __('Bluesky', 'wp-scheduled-posts'), 'logo' => $img . 'bluesky.svg'),
+            array('key' => 'mastodon', 'label' => __('Mastodon', 'wp-scheduled-posts'), 'logo' => $img . 'mastodon.svg'),
+            array('key' => 'google_business', 'label' => __('Google Business', 'wp-scheduled-posts'), 'logo' => $img . 'google-my-business-logo.svg', 'pro' => true),
+        );
+        wp_localize_script(WPSP_PLUGIN_SLUG . '-onboarding', 'wpspOnboardingGlobal', apply_filters('wpsp_onboarding_global', array(
+            'is_pro'        => defined('WPSP_PRO_VERSION'),
+            'logo'          => WPSP_ASSETS_URI . 'images/wpsp-logo.png',
+            'dashboard_url' => admin_url('admin.php?page=' . WPSP_SETTINGS_SLUG . '-dashboard'),
+            'social_url'    => add_query_arg('tab', 'layout_social_profile', $settings),
+            'license_url'   => add_query_arg('tab', 'layout_license', $settings),
+            'upgrade_url'   => 'https://schedulepress.com/#pricing',
+            'networks'      => $networks,
+            'connect'       => array_slice($networks, 0, 4),
+        )));
     }
 
     private function dashboard_scripts()

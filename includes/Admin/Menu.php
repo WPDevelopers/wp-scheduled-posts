@@ -38,6 +38,8 @@ class Menu
         add_submenu_page(WPSP_SETTINGS_SLUG, __('Dashboard', 'wp-scheduled-posts'), __('Dashboard', 'wp-scheduled-posts'), 'manage_options', WPSP_SETTINGS_SLUG . '-dashboard', [$this, 'load_dashboard_template']);
         add_submenu_page(WPSP_SETTINGS_SLUG, __('Settings', 'wp-scheduled-posts'), __('Settings', 'wp-scheduled-posts'), 'manage_options', WPSP_SETTINGS_SLUG, [$this, 'load_settings_template']);
         add_submenu_page(WPSP_SETTINGS_SLUG, 'Calendar', 'Calendar', 'manage_options', WPSP_SETTINGS_SLUG . '-calendar', array($this, 'load_settings_template'));
+        // First-run setup: no menu item (empty parent), opened once after a fresh install (Installer::plugin_redirect).
+        add_submenu_page('', __('SchedulePress Setup', 'wp-scheduled-posts'), '', 'manage_options', WPSP_SETTINGS_SLUG . '-onboarding', [$this, 'load_onboarding_template']);
         $this->remove_duplicate_top_level_submenu();
         if( Helper::is_user_allow() ) {
             $this->add_sub_menu_for_calendar_supported_post_type();
@@ -100,6 +102,11 @@ class Menu
     public function load_dashboard_template()
     {
         echo '<div id="wpsp-dashboard-page"></div>';
+    }
+
+    public function load_onboarding_template()
+    {
+        echo '<div id="wpsp-onboarding-page"></div>';
     }
 
 

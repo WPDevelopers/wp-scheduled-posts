@@ -14,6 +14,7 @@ module.exports = {
             'admin': path.resolve(__dirname, 'app/admin.jsx'),
             'calendar': path.resolve(__dirname, 'app/Calendar.jsx'),
             'dashboard': path.resolve(__dirname, 'app/Dashboard.jsx'),
+            'onboarding': path.resolve(__dirname, 'app/Onboarding.jsx'),
         },
 
         output: {

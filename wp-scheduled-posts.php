@@ -333,6 +333,12 @@ final class WPSP
 	 */
 	public function activate()
 	{
+		// No saved version = first install on this site: open the setup screen once instead of Settings.
+		// Its own option: Pro's Installer also reads (and deletes) wpsp_do_activation_redirect.
+		if (false === get_option('wpsp_version')) {
+			update_option('wpsp_do_onboarding_redirect', 1, false);
+			return;
+		}
 		update_option('wpsp_do_activation_redirect', true);
 	}
 
