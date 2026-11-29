@@ -1,5 +1,10 @@
-/* Calendar page in the new design (Calendar.tsx renderDash). Only the Settings page uses it; the per post type
-   calendar pages keep _calendar.scss. `.wpsp-cal.wprf-calender` is repeated in selectors to win over _calendar.scss. */
+/* Calendar in the new design (Calendar.tsx): the Settings calendar and each post type's own calendar page.
+   `.wpsp-cal.wprf-calender` is repeated in some selectors to win over the older _calendar.scss. */
+
+/* wpscp-admin.css pads the page wrapper on the right (settings-shell.css undoes it on Settings; this covers a post type's calendar) */
+#wpsp-dashboard-body {
+    padding-right: 0;
+}
 
 .wpsp-dash .wpsp-cal.wprf-calender {
     flex: 1;
@@ -25,6 +30,11 @@
     border-radius: 14px;
     background: var(--d-card);
     box-shadow: var(--d-shadow);
+}
+
+/* a post type's own calendar: no post type box */
+.wpsp-dash .wpsp-cal-filters.is-one-type {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
 }
 
 .wpsp-dash .wpsp-cal-select,

@@ -48,9 +48,8 @@ export default function Calendar(props) {
     setEvents([...newEvents, data]);
   };
 
-  // The Settings page's calendar uses the new design; the per post type calendar pages (props.postType) keep the old one.
-  const dash = !props.postType;
-  const [sidebarToggle, setSidebarToggle] = useState(!dash);
+  // The unscheduled posts column starts closed; its button shows how many there are.
+  const [sidebarToggle, setSidebarToggle] = useState(false);
   const [search, setSearch] = useState("");
   const [draftsMore, setDraftsMore] = useState(false);
   const [editAreaToggle, setEditAreaToggle] = useState({});
@@ -165,8 +164,8 @@ export default function Calendar(props) {
       timeZone={timeZone}
       initialView="dayGridMonth"
       height="auto"
-      headerToolbar={dash ? false : undefined}
-      fixedWeekCount={!dash}
+      headerToolbar={false}
+      fixedWeekCount={false}
       plugins={[momentTimezonePlugin, dayGridPlugin, interactionPlugin]}
       // weekends={true}
       // firstDay={props.firstDay}
@@ -179,11 +178,11 @@ export default function Calendar(props) {
       eventDurationEditable={false}
       dragRevertDuration={0}
       // headerToolbar={false}
-      dayMaxEvents={dash ? 2 : 1}
+      dayMaxEvents={2}
       dayPopoverFormat={{ day: "numeric" }}
       moreLinkContent={(arg) => {
         // translators: %d: number of posts not shown in the day
-        return dash ? <>{sprintf(__("%d more", "wp-scheduled-posts"), arg.num)}</> : <>View {arg.num} More</>;
+        return <>{sprintf(__("%d more", "wp-scheduled-posts"), arg.num)}</>;
       }}
       eventContent={(eventInfo: EventContentArg) => {
         const post: PostType = getPostFromEvent(eventInfo.event);
@@ -207,12 +206,10 @@ export default function Calendar(props) {
 
         const button = document.createElement("button");
         button.innerHTML = "Add New";
-        if (dash) {
-          button.type = "button";
-          button.className = "wpsp-cal-add";
-          // translators: %s: date such as November 30, 2026
-          button.setAttribute("aria-label", sprintf(__("Add a post on %s", "wp-scheduled-posts"), format(dateSettings.formats.date, args.date)));
-        }
+        button.type = "button";
+        button.className = "wpsp-cal-add";
+        // translators: %s: date such as November 30, 2026
+        button.setAttribute("aria-label", sprintf(__("Add a post on %s", "wp-scheduled-posts"), format(dateSettings.formats.date, args.date)));
         button.addEventListener("click", (event) => {
           if (dayTop.parentElement?.parentElement?.classList.contains("fc-day-other")) {
             event.preventDefault();
@@ -316,6 +313,7 @@ export default function Calendar(props) {
     />
   );
 
+  // One layout for both: the Settings calendar and a post type's own calendar page (props.postType).
   function renderDash() {
     const view = calendar.current?.getApi().view;
     const lastDay = view ? new Date(view.currentEnd.getTime() - 86400000) : null;
@@ -325,8 +323,9 @@ export default function Calendar(props) {
     );
     return (
       <div className={classNames("wprf-control", "wprf-calender", "wpsp-cal", `wprf-${props.name}-calender`, props?.classes, { "is-side-open": sidebarToggle })}>
-        <div className="wpsp-cal-filters">
-          <div className="wpsp-cal-select">
+        <div className={"wpsp-cal-filters" + (props.postType ? " is-one-type" : "")}>
+          {/* A post type's own calendar (props.postType) has nothing to pick here. */}
+          {!props.postType && <div className="wpsp-cal-select">
             {icon(<><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></>)}
             <ReactSelectWrapper
               isDisabled={props.disablePostType}
@@ -336,7 +335,7 @@ export default function Calendar(props) {
               placeholder={summarize(selectedPostType, __("All post types", "wp-scheduled-posts"), __("No post types", "wp-scheduled-posts"))}
               aria-label={__("Post types", "wp-scheduled-posts")}
             />
-          </div>
+          </div>}
           <div className="wpsp-cal-select">
             {icon(<><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" /><line x1="7" y1="7" x2="7.01" y2="7" /></>)}
             <CategorySelect selectedPostType={selectedPostType} onChange={(value) => setSelectedCategories([...value])} summary />
@@ -418,158 +417,6 @@ export default function Calendar(props) {
     );
   }
 
-  if (dash) {
-    return renderDash();
-  }
+  return renderDash();
 
-
-  return (
-    <div
-      className={classNames(
-        "wprf-control",
-        "wprf-calender",
-        `wprf-${props.name}-calender`,
-        props?.classes
-      )}
-    >
-      <div className="wpsp-calender-header">
-        <div className="wpsp-post-select">
-          <ReactSelectWrapper
-            isDisabled={props.disablePostType}
-            options={Object.values(props.post_types || [])}
-            value={selectedPostType}
-            onChange={setSelectedPostType}
-            placeholder={__("Select Post Type", "wp-scheduled-posts")}
-            showTags={true}
-          />
-        </div>
-        <div className="wpsp-post-search">
-          <input type="text" placeholder="Search" />
-          <i className="wpsp-icon wpsp-search"></i>
-        </div>
-      </div>
-      <div className="wpsp-calender-content main-content-wrapper">
-        <div className={`main-content ${!sidebarToggle ? "basis-100" : ""}`}>
-          <div className="toolbar">
-            <div className="left">
-              <CategorySelect
-                selectedPostType={selectedPostType}
-                onChange={(value) => {
-                  setSelectedCategories([...value]);
-                }}
-              />
-            </div>
-            <div className="middle">
-              {/* calendar dropdown */}
-              {/* <input type="month" id="start" name="start"
-              min="2018-03" value="2018-05"></input> */}
-
-              {/* needed wrapper component so that month picker can work when Year prop is changed. */}
-              <MyWrapperComponent
-                locale="en"
-                month={yearMonth.month}
-                year={yearMonth.year}
-              >
-                <MonthPicker
-                  ref={monthPicker}
-                  onChange={({ year, month }) => {
-                    setYearMonth({ month, year });
-                    const date = `${year}-${month < 10 ? "0" + month : month}-01`;
-
-                    calendar.current
-                      ?.getApi()
-                      .gotoDate(date);
-                  }}
-                >
-                  <div className="calender-selected-month">
-                    {calendar.current && calendar.current.getApi().view.title}
-                    <span className="dashicons dashicons-arrow-down-alt2"></span>
-                  </div>
-                </MonthPicker>
-              </MyWrapperComponent>
-            </div>
-            <div className="right">
-              <div className="button-control-month">
-                <button
-                  type="button"
-                  className="wpsp-prev-button wpsp-button-primary"
-                  onClick={() => {
-                    calendar.current?.getApi().prev();
-                  }}
-                >
-                  <i className="wpsp-icon wpsp-prev"></i>
-                </button>
-                <button
-                  type="button"
-                  className="wpsp-next-button wpsp-button-primary"
-                  onClick={() => {
-                    calendar.current?.getApi().next();
-                  }}
-                >
-                  <i className="wpsp-icon wpsp-next"></i>
-                </button>
-              </div>
-              <button
-              className="today-btn"
-                onClick={() => {
-                  calendar.current?.getApi().today();
-                }}
-              >
-                Today
-              </button>
-              <i
-                onClick={handleSlidebarToggle}
-                className={`calendar-btn wpsp-icon wpsp-sidebar ${
-                  !sidebarToggle ? "inactive" : ""
-                }`}
-              />
-            </div>
-          </div>
-          <div className="wprf-calendar-wrapper">
-            <div className="button-control-month">
-              <button
-                type="button"
-                className="wpsp-prev-button wpsp-button-primary"
-                onClick={() => {
-                  calendar.current?.getApi().prev();
-                }}
-              >
-                <i className="wpsp-icon wpsp-prev"></i>
-              </button>
-              <button
-                type="button"
-                className="wpsp-next-button wpsp-button-primary"
-                onClick={() => {
-                  calendar.current?.getApi().next();
-                }}
-              >
-                <i className="wpsp-icon wpsp-next"></i>
-              </button>
-            </div>
-            {fullCalendar}
-          </div>
-        </div>
-        {sidebarToggle && (
-            <Sidebar
-              ref={RefSidebar}
-              calendar={calendar}
-              selectedPostType={selectedPostType}
-              draftEvents={draftEvents}
-              setDraftEvents={setDraftEvents}
-              getPostTypeColor={getPostTypeColor}
-              postType={props.postType}
-              schedule_time={props.schedule_time}
-              onSubmit={onSubmit}
-            />
-        )}
-      </div>
-      <ModalContent
-        modalData={modalData}
-        setModalData={openModal}
-        onSubmit={onSubmit}
-        selectedPostType={selectedPostType}
-        schedule_time={props.schedule_time}
-      />
-    </div>
-  );
 }

@@ -95,7 +95,13 @@ class Assets
                 'timeZone'      => wp_timezone_string(),
                 'image_path'    => WPSP_PLUGIN_ROOT_URI.'assets/images/',
                 'post_types'    => array_values(Settings::normalize_options(\WPSP\Helper::get_allow_post_types())),
+                // The same page frame as the Dashboard and Settings (sidebar, header, footer).
+                'shell'         => $this->shell_data(),
+                'nav'           => $this->dashboard_nav(),
+                'free_version'  => WPSP_VERSION,
+                'pro_version'   => (defined('WPSP_PRO_VERSION') ? WPSP_PRO_VERSION : ''),
             )));
+            wp_set_script_translations(WPSP_PLUGIN_SLUG, 'wp-scheduled-posts');
         }
     }
 
