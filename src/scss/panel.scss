@@ -528,6 +528,205 @@ $m: '#wpsp-post-panel-modal.wpsp-post-panel-modal';
         }
     }
 
+    // ---- footer: Share Now on the left (portal from SocialShare), Cancel + Save on the right ----
+    .wpsp-post-panel .wpsp-modal--footer-share {
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+    }
+
+    .wpsp-post-panel .wpsp-modal--footer .wpsp-share-now-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        margin: 0;
+        padding: 0 16px;
+        border: 1px solid var(--p-brand-100);
+        border-radius: 9px;
+        background: var(--p-brand-50);
+        color: var(--p-brand-hover);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            border-color: var(--p-brand);
+        }
+
+        &:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--p-brand);
+            outline-offset: 2px;
+        }
+    }
+
+    // the old button box under the editor is empty now
+    .wpsp-post-panel .wpsp-modal-social-share .wpsp-social-btn--wrapper:not(:has(*)) {
+        display: none;
+    }
+
+    // ---- network switch: icons in a grey track, the picked one on a white tile ----
+    .wpsp-inline-templates .wpsp-platform-icons {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin: 0 0 14px;
+        padding: 4px;
+        border-radius: 10px;
+        background: var(--p-bg-2);
+    }
+
+    .wpsp-inline-templates .wpsp-platform-icons .wpsp-platform-icon-button-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+
+        &.active {
+            width: 34px;
+            height: 34px;
+            border: 0;
+            background: var(--p-card);
+            box-shadow: 0 1px 3px rgba(20, 26, 36, 0.12);
+        }
+
+        .wpsp-platform-icon::after {
+            display: none;
+        }
+    }
+
+    // ---- AI caption drawer, in the new colours ----
+    .wpsp-ai-drawer {
+        width: 420px;
+        border-left: 1px solid var(--p-line);
+        border-radius: 0;
+        box-shadow: -12px 0 40px rgba(20, 26, 36, 0.16);
+    }
+
+    .wpsp-ai-drawer-overlay {
+        background: rgba(20, 26, 36, 0.28);
+    }
+
+    .wpsp-ai-drawer__glow {
+        display: none;
+    }
+
+    .wpsp-ai-drawer__header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--p-line);
+    }
+
+    .wpsp-ai-drawer__title {
+        color: var(--p-ink);
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .wpsp-ai-drawer__header-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: var(--p-brand-50);
+    }
+
+    .wpsp-ai-drawer__close {
+        width: 32px;
+        height: 32px;
+        border: 1px solid var(--p-line);
+        border-radius: 8px;
+        background: var(--p-card);
+        color: var(--p-muted);
+    }
+
+    .wpsp-ai-drawer__body {
+        background: var(--p-bg-2);
+    }
+
+    .wpsp-ai-drawer__card {
+        border: 1px solid var(--p-line);
+        border-radius: 12px;
+        background: var(--p-card);
+        box-shadow: none;
+    }
+
+    .wpsp-ai-drawer__card-title {
+        color: var(--p-ink);
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .wpsp-ai-drawer__textarea {
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+        color: var(--p-ink);
+        font-size: 13px;
+
+        &:focus {
+            border-color: var(--p-brand);
+            outline: none;
+            box-shadow: 0 0 0 3px var(--p-brand-100);
+        }
+    }
+
+    .wpsp-ai-select__trigger {
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+    }
+
+    .wpsp-ai-checkbox__box {
+        border-radius: 5px;
+    }
+
+    .wpsp-ai-drawer__footer {
+        gap: 10px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--p-line);
+        background: var(--p-card);
+    }
+
+    .wpsp-ai-drawer__cancel {
+        min-height: 38px;
+        padding: 0 16px;
+        border: 1px solid var(--p-line);
+        border-radius: 9px;
+        background: var(--p-card);
+        color: var(--p-ink-2);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .wpsp-ai-drawer__generate {
+        min-height: 38px;
+        padding: 0 16px;
+        border: 1px solid var(--p-brand);
+        border-radius: 9px;
+        background: var(--p-brand);
+        background-image: none;
+        box-shadow: none;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+
+        &:hover:not(:disabled) {
+            background: var(--p-brand-hover);
+        }
+    }
+
+    :is(.wpsp-ai-drawer__close, .wpsp-ai-drawer__cancel, .wpsp-ai-drawer__generate):focus-visible {
+        outline: 2px solid var(--p-brand);
+        outline-offset: 2px;
+    }
+
     // ---- narrow screens: one column ----
     @media (max-width: 900px) {
         .wpsp-post-panel .wpsp-post-panel-modal-content {

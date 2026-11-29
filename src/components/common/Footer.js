@@ -149,6 +149,8 @@ const Footer = () => {
 
     return (
         <div className="wpsp-modal--footer">
+            {/* Share Now (SocialShare renders it here through a portal) */}
+            <div className="wpsp-modal--footer-share" id="wpsp-panel-share-slot" />
             <button type="button" className="btn secondary-btn" onClick={handleCancel} disabled={isSaving}>
                 {__('Cancel', 'wp-scheduled-posts')}
             </button>

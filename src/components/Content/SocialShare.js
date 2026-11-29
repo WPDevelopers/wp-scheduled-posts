@@ -1,4 +1,5 @@
 import React, { useContext, useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { AppContext } from '../../context/AppContext';
 import {
     facebook,
@@ -93,6 +94,7 @@ const SocialShare = () => {
     const [templatesSavedTick, setTemplatesSavedTick] = useState(0);
     const [previewTarget, setPreviewTarget] = useState(null);
     const [drawerTarget, setDrawerTarget] = useState(null);
+    const [shareSlot, setShareSlot] = useState(null);
     useEffect(() => {
         const modal = document.getElementById('wpsp-post-panel-modal');
         if (!modal) {
@@ -113,6 +115,7 @@ const SocialShare = () => {
         if (panelOpened) {
             setPreviewTarget(document.getElementById('wpsp-panel-preview'));
             setDrawerTarget(document.getElementById('wpsp-post-panel'));
+            setShareSlot(document.getElementById('wpsp-panel-share-slot'));
         }
     }, [panelOpened]);
     const { state, dispatch } = useContext(AppContext);
@@ -498,7 +501,11 @@ const SocialShare = () => {
                     )}
                     <div className='wpsp-social-platforms-card-wrapper'>
                         <div className='wpsp-social-btn--wrapper'>
-                            <ShareNowButton selectedProfilesByPlatform={selectedProfilesByPlatform} postId={resolvedPostId} hasSavedSocialMessage={hasSavedSocialMessage} />
+                            {(() => {
+                                const shareNow = <ShareNowButton selectedProfilesByPlatform={selectedProfilesByPlatform} postId={resolvedPostId} hasSavedSocialMessage={hasSavedSocialMessage} />;
+                                // In the window's footer, next to Save, as in the new design.
+                                return shareSlot ? createPortal(shareNow, shareSlot) : shareNow;
+                            })()}
                         </div>
                     </div>
                     {isSocialShareDisabled &&
