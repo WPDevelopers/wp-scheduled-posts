@@ -273,6 +273,11 @@ $m: '#wpsp-post-panel-modal.wpsp-post-panel-modal';
         }
     }
 
+    // Pro leaves Manage Schedule empty for a post that is already scheduled: no empty block then
+    .wpsp-post-panel .wpsp-post-panel-modal-settings > .wpsp-post-panel-modal-settings-schedule:not(:has(.wpsp-post--items)):not(:has(.wpsp-post--card-publish-on)) {
+        display: none;
+    }
+
     .wpsp-post-panel .wpsp-post-panel-modal-settings > .wpsp-post-panel-modal-settings-schedule:last-child .wpsp-post--card {
         border-bottom: 0;
     }
