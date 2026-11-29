@@ -410,6 +410,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                                     savedProfile={addSavedProfile}
                                     singlePinterestBoard={singlePinterestBoard}
                                     setProfileEditModal={setProfileEditModal}
+                                    closeModal={closeProfileDataModal}
                                 />
                               ),
                               instagram: (
