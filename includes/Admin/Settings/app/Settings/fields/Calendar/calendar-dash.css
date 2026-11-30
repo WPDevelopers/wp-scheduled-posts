@@ -788,3 +788,86 @@ body.wpsp-dark .ReactModalPortal .modal_wrapper .components-toggle-group-control
 body.wpsp-dark .ReactModalPortal .modal_wrapper .components-toggle-group-control [aria-checked="true"] * {
     color: #fff !important;
 }
+
+/* ---- post type colour dot (filter options, Add window): the colour of the type's bar on the events ---- */
+.wpsp-type-dot {
+    display: inline-block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: var(--d-muted, #8a94a6);
+}
+.checkbox-select__option .wpsp-type-dot {
+    margin-right: 0;
+}
+.wpsp-type-dot-0 { background: #e8821e; }
+.wpsp-type-dot-1 { background: #5ba6a5; }
+.wpsp-type-dot-2 { background: #7f55dc; }
+.wpsp-type-dot-3 { background: #64aa3c; }
+.wpsp-type-dot-4 { background: #418cfd; }
+.wpsp-type-dot-5 { background: #e2a50c; }
+.wpsp-type-dot-6 { background: #aa3c64; }
+.wpsp-type-dot-7 { background: #fb754e; }
+.wpsp-type-dot-8 { background: #cc3de3; }
+.wpsp-type-dot-9 { background: #26d39e; }
+
+/* ---- Add / Edit window ---- */
+/* the hours:minutes box had no right edge (its old style expected AM/PM buttons joined to it) */
+.ReactModalPortal .modal_wrapper .components-datetime__time fieldset:first-child .components-datetime__time-field-time {
+    border-right: 1px solid #989fab;
+    border-radius: 4px;
+}
+
+.ReactModalPortal .modal_wrapper .wpsp-cal-type-field {
+    display: flex;
+    align-items: center;
+    padding-left: 14px;
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.ReactModalPortal .modal_wrapper .wpsp-cal-type-field select {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    max-width: none;
+    padding: 0 36px 0 0;
+    border: 0;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231b1b50' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px;
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+    color: #1b1b50;
+    font-size: 15px;
+}
+
+.ReactModalPortal .modal_wrapper .wpsp-cal-type-field:focus-within {
+    border-color: #6c62ff;
+}
+
+.ReactModalPortal .modal_wrapper .wpsp-cal-past-note {
+    margin: 4px 0 0;
+    padding: 8px 12px;
+    border: 1px solid var(--d-warn-border, #f3d9a4);
+    border-radius: 6px;
+    background: var(--d-warn-soft, #fff8e8);
+    color: var(--d-warn-ink, #7a4b00);
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .components-datetime__time fieldset:first-child .components-datetime__time-field-time,
+body.wpsp-dark .ReactModalPortal .modal_wrapper .wpsp-cal-type-field {
+    border-color: var(--d-line);
+    background: var(--d-card);
+}
+
+body.wpsp-dark .ReactModalPortal .modal_wrapper .wpsp-cal-type-field select {
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9d1dd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center / 16px 16px !important;
+    color: var(--d-ink) !important;
+}

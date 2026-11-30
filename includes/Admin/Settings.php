@@ -242,6 +242,30 @@ class Settings
         return $arr;
     }
 
+    /**
+     * Post type or taxonomy names with their labels, so the selects show "Posts", not "post".
+     * A label used twice gets its name added, e.g. "Templates (wp_template)". Saved values stay the names.
+     *
+     * @param string[] $names
+     * @param callable $get_object get_post_type_object or get_taxonomy.
+     * @return array name => label
+     */
+    private static function with_labels($names, $get_object)
+    {
+        $labels = [];
+        foreach ($names as $name) {
+            $object        = call_user_func($get_object, $name);
+            $labels[$name] = ($object && !empty($object->label)) ? $object->label : $name;
+        }
+        $counts = array_count_values($labels);
+        foreach ($labels as $name => $label) {
+            if ($counts[$label] > 1) {
+                $labels[$name] = $label . ' (' . $name . ')';
+            }
+        }
+        return $labels;
+    }
+
     public static function normalize_options($fields, $key = '', $value = [], $return = [])
     {
 
@@ -388,7 +412,7 @@ class Settings
                                     'multiple' => true,
                                     'priority' => 7,
                                     'icon_classes' => 'wpsp-icon wpsp-close',
-                                    'option' => self::normalize_options(\WPSP\Helper::get_all_post_type()),
+                                    'option' => self::normalize_options(self::with_labels(\WPSP\Helper::get_all_post_type(), 'get_post_type_object')),
                                     'default' => ['post'],
                                 ],
                                 'allow_taxonomy_as_tags' => [
@@ -399,7 +423,7 @@ class Settings
                                     'multiple' => true,
                                     'priority' => 7.5,
                                     'icon_classes' => 'wpsp-icon wpsp-close',
-                                    'option' => self::normalize_options(\WPSP\Helper::get_all_taxonomies()),
+                                    'option' => self::normalize_options(self::with_labels(\WPSP\Helper::get_all_taxonomies(), 'get_taxonomy')),
                                     'default' => ['category', 'post_tag'],
                                 ],
                                 'allow_categories' => [
@@ -522,7 +546,7 @@ class Settings
                                             'multiple' => true,
                                             'priority' => 55,
                                             'icon_classes' => 'wpsp-icon wpsp-close',
-                                            'option' => self::normalize_options(\WPSP\Helper::get_all_post_type()),
+                                            'option' => self::normalize_options(self::with_labels(\WPSP\Helper::get_all_post_type(), 'get_post_type_object')),
                                             'default' => ['post'],
                                             'rules' => Rules::logicalRule([
                                                 Rules::is('set_future_date_on_post_publish', true),

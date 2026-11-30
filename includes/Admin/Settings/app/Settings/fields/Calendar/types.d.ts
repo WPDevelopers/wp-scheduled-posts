@@ -57,6 +57,8 @@ export type SidebarProps = {
     calendar: React.MutableRefObject<FullCalendar>;
     setDraftEvents: (posts: Array<PostType>) => void;
     getPostTypeColor: (postType: string) => string;
+    postTypes?: Option[];
+    typeDot?: (postType: string) => string;
     postType: string;
     schedule_time: string;
     onSubmit: (data: any, oldData: any) => void;
@@ -72,4 +74,5 @@ export type SidebarProps = {
     onChange?: (selectedOption: Option[] | null) => void;
     showTags?: boolean;
     placeholder?: string;
+    dotClass?: (value: string) => string;
   };

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T02:18:32+00:00\n"
+"POT-Creation-Date: 2026-11-30T07:44:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-scheduled-posts\n"
@@ -710,7 +710,7 @@ msgid "Republish On"
 msgstr ""
 
 #: includes/Admin.php:666
-#: includes/Admin/Settings.php:1994
+#: includes/Admin/Settings.php:2018
 #: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:63
 #: includes/Admin/Settings/app/Shell/proFeatures.js:7
 #: includes/Admin/Settings/assets/js/admin.js:2
@@ -916,7 +916,7 @@ msgstr ""
 
 #: includes/Admin/Menu.php:88
 #: includes/Admin/Menu.php:91
-#: includes/Admin/Settings.php:571
+#: includes/Admin/Settings.php:595
 #: includes/Admin/Settings/Assets.php:223
 msgid "Calendar"
 msgstr ""
@@ -1006,157 +1006,157 @@ msgstr ""
 msgid "Click a tag to add it. Each tag starts a new line in the shared text."
 msgstr ""
 
-#: includes/Admin/Settings.php:273
+#: includes/Admin/Settings.php:297
 msgid "Layout"
 msgstr ""
 
-#: includes/Admin/Settings.php:295
+#: includes/Admin/Settings.php:319
 #: includes/Admin/Settings/Assets.php:222
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Settings.php:303
+#: includes/Admin/Settings.php:327
 msgid "Visibility & Dashboard Display"
 msgstr ""
 
-#: includes/Admin/Settings.php:304
+#: includes/Admin/Settings.php:328
 msgid "Where scheduled posts appear inside the WP admin."
 msgstr ""
 
-#: includes/Admin/Settings.php:313
+#: includes/Admin/Settings.php:337
 msgid "Show Scheduled Posts in Dashboard Widget"
 msgstr ""
 
-#: includes/Admin/Settings.php:314
+#: includes/Admin/Settings.php:338
 msgid "Display a quick widget on the WordPress dashboard."
 msgstr ""
 
-#: includes/Admin/Settings.php:321
+#: includes/Admin/Settings.php:345
 msgid "Show Scheduled Posts in Sitewide Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:322
+#: includes/Admin/Settings.php:346
 msgid "Appears on the front-end admin bar across the site."
 msgstr ""
 
-#: includes/Admin/Settings.php:329
+#: includes/Admin/Settings.php:353
 msgid "Show Scheduled Posts in Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:330
+#: includes/Admin/Settings.php:354
 msgid "Quick access dropdown inside the WP admin top bar."
 msgstr ""
 
-#: includes/Admin/Settings.php:337
+#: includes/Admin/Settings.php:361
 msgid "Custom Item Template for Admin Bar"
 msgstr ""
 
-#: includes/Admin/Settings.php:348
+#: includes/Admin/Settings.php:372
 msgid "Item template"
 msgstr ""
 
-#: includes/Admin/Settings.php:349
+#: includes/Admin/Settings.php:373
 msgid "Use %TITLE% for the post title, %AUTHOR% for the author and %DATE% for the scheduled time. HTML is allowed."
 msgstr ""
 
-#: includes/Admin/Settings.php:357
+#: includes/Admin/Settings.php:381
 msgid "Title length"
 msgstr ""
 
-#: includes/Admin/Settings.php:358
+#: includes/Admin/Settings.php:382
 msgid "Maximum characters shown per item."
 msgstr ""
 
-#: includes/Admin/Settings.php:366
+#: includes/Admin/Settings.php:390
 msgid "Date format"
 msgstr ""
 
-#: includes/Admin/Settings.php:367
+#: includes/Admin/Settings.php:391
 msgid "PHP date format for the scheduled time."
 msgstr ""
 
-#: includes/Admin/Settings.php:378
+#: includes/Admin/Settings.php:402
 msgid "Content & Taxonomy Filters"
 msgstr ""
 
-#: includes/Admin/Settings.php:379
+#: includes/Admin/Settings.php:403
 msgid "Pick which post types and taxonomies SchedulePress should manage."
 msgstr ""
 
-#: includes/Admin/Settings.php:385
-#: includes/Admin/Settings.php:519
+#: includes/Admin/Settings.php:409
+#: includes/Admin/Settings.php:543
 msgid "Show Post Types"
 msgstr ""
 
-#: includes/Admin/Settings.php:386
+#: includes/Admin/Settings.php:410
 msgid "SchedulePress will load for the selected post types only."
 msgstr ""
 
-#: includes/Admin/Settings.php:396
+#: includes/Admin/Settings.php:420
 msgid "Allow Taxonomy as Tags"
 msgstr ""
 
-#: includes/Admin/Settings.php:397
+#: includes/Admin/Settings.php:421
 msgid "Terms of these taxonomies are added as hashtags when a post is shared."
 msgstr ""
 
-#: includes/Admin/Settings.php:407
+#: includes/Admin/Settings.php:431
 msgid "Show Categories"
 msgstr ""
 
-#: includes/Admin/Settings.php:408
+#: includes/Admin/Settings.php:432
 msgid "Limit the categories offered in the Calendar."
 msgstr ""
 
-#: includes/Admin/Settings.php:420
+#: includes/Admin/Settings.php:444
 msgid "Elementor Integration"
 msgstr ""
 
-#: includes/Admin/Settings.php:421
+#: includes/Admin/Settings.php:445
 msgid "Behavior of SchedulePress inside the Elementor editor."
 msgstr ""
 
-#: includes/Admin/Settings.php:428
+#: includes/Admin/Settings.php:452
 msgid "Show Scheduled Posts in Elementor"
 msgstr ""
 
-#: includes/Admin/Settings.php:429
+#: includes/Admin/Settings.php:453
 msgid "Adds the SchedulePress panel to the Elementor editor."
 msgstr ""
 
-#: includes/Admin/Settings.php:436
+#: includes/Admin/Settings.php:460
 msgid "Show Elementor Section Schedule"
 msgstr ""
 
-#: includes/Admin/Settings.php:437
+#: includes/Admin/Settings.php:461
 msgid "Schedule any section of a page or post in Elementor."
 msgstr ""
 
-#: includes/Admin/Settings.php:440
-#: includes/Admin/Settings.php:459
-#: includes/Admin/Settings.php:468
-#: includes/Admin/Settings.php:502
-#: includes/Admin/Settings.php:512
+#: includes/Admin/Settings.php:464
+#: includes/Admin/Settings.php:483
+#: includes/Admin/Settings.php:492
+#: includes/Admin/Settings.php:526
+#: includes/Admin/Settings.php:536
 msgid "Upgrade to Premium"
 msgstr ""
 
-#: includes/Admin/Settings.php:448
+#: includes/Admin/Settings.php:472
 msgid "Publishing Controls"
 msgstr ""
 
-#: includes/Admin/Settings.php:449
+#: includes/Admin/Settings.php:473
 msgid "Fine-tune how and when content goes live, and manage republishing behaviour."
 msgstr ""
 
-#: includes/Admin/Settings.php:456
+#: includes/Admin/Settings.php:480
 msgid "Post Republish and Unpublish"
 msgstr ""
 
-#: includes/Admin/Settings.php:457
+#: includes/Admin/Settings.php:481
 msgid "Schedule a post to be republished or taken down at a set time."
 msgstr ""
 
-#: includes/Admin/Settings.php:466
+#: includes/Admin/Settings.php:490
 #: includes/Admin/Settings/app/Shell/proFeatures.js:10
 #: includes/Admin/Settings/assets/js/admin.js:2
 #: includes/Admin/Settings/assets/js/calendar.js:2
@@ -1165,180 +1165,180 @@ msgstr ""
 msgid "Active Republish Social Share"
 msgstr ""
 
-#: includes/Admin/Settings.php:467
+#: includes/Admin/Settings.php:491
 msgid "Share the post to your social profiles again each time it is republished."
 msgstr ""
 
-#: includes/Admin/Settings.php:476
+#: includes/Admin/Settings.php:500
 msgid "Show Publish Post Immediately Button"
 msgstr ""
 
-#: includes/Admin/Settings.php:477
+#: includes/Admin/Settings.php:501
 msgid "Adds a one-click \"Publish now\" button to scheduled posts."
 msgstr ""
 
-#: includes/Admin/Settings.php:484
+#: includes/Admin/Settings.php:508
 msgid "Add UTM Tags to Shared Links"
 msgstr ""
 
-#: includes/Admin/Settings.php:485
+#: includes/Admin/Settings.php:509
 msgid "Tags each shared link so Google Analytics shows which network sent the visit. Links that already have UTM tags are left as they are."
 msgstr ""
 
-#: includes/Admin/Settings.php:492
+#: includes/Admin/Settings.php:516
 msgid "Enhanced Post Publishing & Sharing Options"
 msgstr ""
 
-#: includes/Admin/Settings.php:500
+#: includes/Admin/Settings.php:524
 msgid "Publish Now with Future Date"
 msgstr ""
 
-#: includes/Admin/Settings.php:501
+#: includes/Admin/Settings.php:525
 msgid "Publish the post now while it shows the future date you picked."
 msgstr ""
 
-#: includes/Admin/Settings.php:510
+#: includes/Admin/Settings.php:534
 msgid "Auto-Share upon Publishing"
 msgstr ""
 
-#: includes/Admin/Settings.php:511
+#: includes/Admin/Settings.php:535
 msgid "Share to your connected social profiles when a post goes live."
 msgstr ""
 
-#: includes/Admin/Settings.php:520
+#: includes/Admin/Settings.php:544
 msgid "The two options above work for these post types."
 msgstr ""
 
-#: includes/Admin/Settings.php:539
+#: includes/Admin/Settings.php:563
 msgid "Defaults & Permissions"
 msgstr ""
 
-#: includes/Admin/Settings.php:540
+#: includes/Admin/Settings.php:564
 msgid "Default schedule timing and who can use SchedulePress."
 msgstr ""
 
-#: includes/Admin/Settings.php:546
+#: includes/Admin/Settings.php:570
 msgid "Allow Users"
 msgstr ""
 
-#: includes/Admin/Settings.php:547
+#: includes/Admin/Settings.php:571
 msgid "User roles that can access SchedulePress features."
 msgstr ""
 
-#: includes/Admin/Settings.php:558
+#: includes/Admin/Settings.php:582
 msgid "Calendar Default Schedule Time"
 msgstr ""
 
-#: includes/Admin/Settings.php:559
+#: includes/Admin/Settings.php:583
 msgid "New posts on the Calendar use this time by default."
 msgstr ""
 
-#: includes/Admin/Settings.php:598
+#: includes/Admin/Settings.php:622
 #: includes/Admin/Settings/Assets.php:224
 msgid "Email Notify"
 msgstr ""
 
-#: includes/Admin/Settings.php:606
+#: includes/Admin/Settings.php:630
 msgid "Editorial Workflow"
 msgstr ""
 
-#: includes/Admin/Settings.php:607
+#: includes/Admin/Settings.php:631
 msgid "Alerts triggered while a post moves through review."
 msgstr ""
 
-#: includes/Admin/Settings.php:621
+#: includes/Admin/Settings.php:645
 msgid "Post submitted for Review"
 msgstr ""
 
-#: includes/Admin/Settings.php:622
+#: includes/Admin/Settings.php:646
 msgid "Emails the people below when a post is submitted for review."
 msgstr ""
 
-#: includes/Admin/Settings.php:629
-#: includes/Admin/Settings.php:719
+#: includes/Admin/Settings.php:653
+#: includes/Admin/Settings.php:743
 msgid "Send to"
 msgstr ""
 
-#: includes/Admin/Settings.php:636
-#: includes/Admin/Settings.php:726
+#: includes/Admin/Settings.php:660
+#: includes/Admin/Settings.php:750
 msgid "Roles"
 msgstr ""
 
-#: includes/Admin/Settings.php:637
-#: includes/Admin/Settings.php:727
+#: includes/Admin/Settings.php:661
+#: includes/Admin/Settings.php:751
 msgid "Everyone with these roles."
 msgstr ""
 
-#: includes/Admin/Settings.php:651
-#: includes/Admin/Settings.php:741
+#: includes/Admin/Settings.php:675
+#: includes/Admin/Settings.php:765
 msgid "Specific users"
 msgstr ""
 
-#: includes/Admin/Settings.php:652
-#: includes/Admin/Settings.php:742
+#: includes/Admin/Settings.php:676
+#: includes/Admin/Settings.php:766
 msgid "Users picked by username."
 msgstr ""
 
-#: includes/Admin/Settings.php:666
-#: includes/Admin/Settings.php:756
+#: includes/Admin/Settings.php:690
+#: includes/Admin/Settings.php:780
 msgid "Emails"
 msgstr ""
 
-#: includes/Admin/Settings.php:667
-#: includes/Admin/Settings.php:757
+#: includes/Admin/Settings.php:691
+#: includes/Admin/Settings.php:781
 msgid "Users picked by email address."
 msgstr ""
 
-#: includes/Admin/Settings.php:685
+#: includes/Admin/Settings.php:709
 msgid "Post Rejected after Review"
 msgstr ""
 
-#: includes/Admin/Settings.php:686
+#: includes/Admin/Settings.php:710
 msgid "Emails the author when a post under review is moved to the trash."
 msgstr ""
 
-#: includes/Admin/Settings.php:695
+#: includes/Admin/Settings.php:719
 msgid "Scheduling & Publishing"
 msgstr ""
 
-#: includes/Admin/Settings.php:696
+#: includes/Admin/Settings.php:720
 msgid "Alerts triggered when content is queued or goes live."
 msgstr ""
 
-#: includes/Admin/Settings.php:711
+#: includes/Admin/Settings.php:735
 msgid "Post Scheduled"
 msgstr ""
 
-#: includes/Admin/Settings.php:712
+#: includes/Admin/Settings.php:736
 msgid "Emails the people below and the author when a post is scheduled."
 msgstr ""
 
-#: includes/Admin/Settings.php:775
+#: includes/Admin/Settings.php:799
 msgid "Scheduled Post went Live"
 msgstr ""
 
-#: includes/Admin/Settings.php:776
+#: includes/Admin/Settings.php:800
 msgid "Emails the author when a scheduled post goes live."
 msgstr ""
 
-#: includes/Admin/Settings.php:783
+#: includes/Admin/Settings.php:807
 msgid "Post Published"
 msgstr ""
 
-#: includes/Admin/Settings.php:784
+#: includes/Admin/Settings.php:808
 msgid "Emails the author whenever a post is published."
 msgstr ""
 
-#: includes/Admin/Settings.php:795
-#: includes/Admin/Settings.php:802
+#: includes/Admin/Settings.php:819
+#: includes/Admin/Settings.php:826
 #: includes/Admin/Settings/Assets.php:226
 #: includes/Admin/Settings/app/Shell/pages.js:10
 #: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Social Profile"
 msgstr ""
 
-#: includes/Admin/Settings.php:810
-#: includes/Admin/Settings.php:1033
+#: includes/Admin/Settings.php:834
+#: includes/Admin/Settings.php:1057
 #: includes/Admin/Settings/Assets.php:154
 #: includes/Social/Facebook.php:485
 #: includes/Social/InstantShare.php:113
@@ -1346,90 +1346,90 @@ msgid "Facebook"
 msgstr ""
 
 #. translators: %s is the URL of the documentation page for configuring Facebook Social Profile.
-#: includes/Admin/Settings.php:814
+#: includes/Admin/Settings.php:838
 #, php-format
 msgid "You can enable/disable Facebook social share. To configure Facebook Social Profile, check out this <a target=\"_blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:817
+#: includes/Admin/Settings.php:841
 msgid "Copy this and paste it in your facebook app Callback url field."
 msgstr ""
 
 #. translators: 1: URL of the documentation page for Facebook configuration. 2: URL of the Facebook Developers page to retrieve API keys.
-#: includes/Admin/Settings.php:823
+#: includes/Admin/Settings.php:847
 #, php-format
 msgid "For details on Facebook configuration, check out this <a target=\"_blank\" href=\"%1$s\">Doc</a>.<br> <a target=\"_blank\" href=\"%2$s\">Click here</a> to Retrieve Your API Keys from your Facebook account."
 msgstr ""
 
-#: includes/Admin/Settings.php:834
-#: includes/Admin/Settings.php:1154
+#: includes/Admin/Settings.php:858
+#: includes/Admin/Settings.php:1178
 #: includes/Social/InstantShare.php:131
 msgid "Twitter"
 msgstr ""
 
 #. translators: %s is the URL of the documentation page for configuring Twitter Social Profile.
-#: includes/Admin/Settings.php:839
+#: includes/Admin/Settings.php:863
 #, php-format
 msgid "You can enable/disable Twitter social share. To configure Twitter Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:844
+#: includes/Admin/Settings.php:868
 msgid "Copy this and paste it in your twitter app Callback url field."
 msgstr ""
 
 #. translators: 1: URL of the documentation page for Twitter configuration. 2: URL of the Twitter Developers page to retrieve API keys.
-#: includes/Admin/Settings.php:850
+#: includes/Admin/Settings.php:874
 #, php-format
 msgid "For details on Twitter configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Twitter account."
 msgstr ""
 
-#: includes/Admin/Settings.php:861
-#: includes/Admin/Settings.php:1252
+#: includes/Admin/Settings.php:885
+#: includes/Admin/Settings.php:1276
 #: includes/Admin/Settings/Assets.php:156
 msgid "LinkedIn"
 msgstr ""
 
 #. translators: %s: Link to documentation for LinkedIn social share
-#: includes/Admin/Settings.php:865
+#: includes/Admin/Settings.php:889
 #, php-format
 msgid "You can enable/disable LinkedIn social share. To configure LinkedIn Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:868
+#: includes/Admin/Settings.php:892
 msgid "Copy this and paste it in your linkedin app Callback url field."
 msgstr ""
 
 #. translators: 1: Link to documentation for LinkedIn configuration, 2: Link to LinkedIn developer portal
-#: includes/Admin/Settings.php:870
+#: includes/Admin/Settings.php:894
 #, php-format
 msgid "For details on LinkedIn configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your LinkedIn account."
 msgstr ""
 
-#: includes/Admin/Settings.php:878
-#: includes/Admin/Settings.php:1363
+#: includes/Admin/Settings.php:902
+#: includes/Admin/Settings.php:1387
 #: includes/Admin/Settings/Assets.php:159
 #: includes/Social/InstantShare.php:176
 msgid "Pinterest"
 msgstr ""
 
 #. translators: %s: Link to documentation for Pinterest social share
-#: includes/Admin/Settings.php:882
+#: includes/Admin/Settings.php:906
 #, php-format
 msgid "You can enable/disable Pinterest social share. To configure Pinterest Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:885
+#: includes/Admin/Settings.php:909
 msgid "Add this URL in the Redirect URLs field of your Pinterest app."
 msgstr ""
 
 #. translators: 1: Link to documentation for Pinterest configuration, 2: Link to Pinterest developer portal
-#: includes/Admin/Settings.php:887
+#: includes/Admin/Settings.php:911
 #, php-format
 msgid "For details on Pinterest configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Pinterest account."
 msgstr ""
 
-#: includes/Admin/Settings.php:895
-#: includes/Admin/Settings.php:1462
+#: includes/Admin/Settings.php:919
+#: includes/Admin/Settings.php:1486
 #: includes/Admin/Settings/Assets.php:158
 #: includes/Social/Facebook.php:485
 #: includes/Social/InstantShare.php:227
@@ -1437,547 +1437,547 @@ msgid "Instagram"
 msgstr ""
 
 #. translators: %s: Link to documentation for Instagram social share
-#: includes/Admin/Settings.php:899
+#: includes/Admin/Settings.php:923
 #, php-format
 msgid "You can enable/disable Instagram social share. To configure Instagram Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:902
+#: includes/Admin/Settings.php:926
 msgid "Add this URL as the redirect URL of your Meta app's Unified Login configuration, and to Facebook Login for Business › Valid OAuth Redirect URIs."
 msgstr ""
 
 #. translators: 1: Link to documentation for Instagram configuration, 2: Link to Facebook developer portal
-#: includes/Admin/Settings.php:904
+#: includes/Admin/Settings.php:928
 #, php-format
 msgid "For details on Instagram configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Instagram account."
 msgstr ""
 
-#: includes/Admin/Settings.php:912
-#: includes/Admin/Settings.php:1552
+#: includes/Admin/Settings.php:936
+#: includes/Admin/Settings.php:1576
 #: includes/Admin/Settings/Assets.php:160
 #: includes/Social/InstantShare.php:248
 msgid "Medium"
 msgstr ""
 
 #. translators: %s: Link to documentation for Medium social share
-#: includes/Admin/Settings.php:916
+#: includes/Admin/Settings.php:940
 #, php-format
 msgid "You can enable/disable Medium social share. To configure Medium Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:919
-#: includes/Admin/Settings.php:936
+#: includes/Admin/Settings.php:943
+#: includes/Admin/Settings.php:960
 msgid "Add this URL in the Redirect URLs field of your Medium app."
 msgstr ""
 
 #. translators: 1: Link to documentation for Medium configuration, 2: Link to Medium settings
-#: includes/Admin/Settings.php:921
+#: includes/Admin/Settings.php:945
 #, php-format
 msgid "Medium no longer issues new integration tokens, so only an account that already has one can connect. For details on Medium configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to find your existing integration token in your Medium settings."
 msgstr ""
 
-#: includes/Admin/Settings.php:929
-#: includes/Admin/Settings.php:1642
+#: includes/Admin/Settings.php:953
+#: includes/Admin/Settings.php:1666
 #: includes/Admin/Settings/Assets.php:157
 #: includes/Social/InstantShare.php:268
 msgid "Threads"
 msgstr ""
 
 #. translators: %s: Link to documentation for Threads social share
-#: includes/Admin/Settings.php:933
+#: includes/Admin/Settings.php:957
 #, php-format
 msgid "You can enable/disable Threads social share. To configure Threads Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
 #. translators: 1: Link to documentation for Threads configuration, 2: Link to Facebook developer portal
-#: includes/Admin/Settings.php:938
+#: includes/Admin/Settings.php:962
 #, php-format
 msgid "For details on Threads configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Threads account."
 msgstr ""
 
-#: includes/Admin/Settings.php:951
+#: includes/Admin/Settings.php:975
 #: includes/Social/Platforms.php:309
 msgid "Google Business Profile"
 msgstr ""
 
 #. translators: %s: Link to documentation for Google Business Profile social share
-#: includes/Admin/Settings.php:956
+#: includes/Admin/Settings.php:980
 #, php-format
 msgid "Share your posts to Google Business Profile automatically with SchedulePress Pro. <a target=\"__blank\" href=\"%s\">Learn more</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:963
-#: includes/Admin/Settings.php:1731
+#: includes/Admin/Settings.php:987
+#: includes/Admin/Settings.php:1755
 #: includes/Admin/Settings/Assets.php:161
 #: includes/Social/InstantShare.php:288
 msgid "Bluesky"
 msgstr ""
 
 #. translators: %s: Link to documentation for Bluesky social share
-#: includes/Admin/Settings.php:967
+#: includes/Admin/Settings.php:991
 #, php-format
 msgid "You can enable/disable Bluesky social share. To configure your Bluesky Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:970
+#: includes/Admin/Settings.php:994
 msgid "Connect using your Bluesky handle and an App Password."
 msgstr ""
 
 #. translators: 1: Link to documentation for Bluesky configuration, 2: Link to Bluesky App Passwords settings
-#: includes/Admin/Settings.php:972
+#: includes/Admin/Settings.php:996
 #, php-format
 msgid "Enter your Bluesky handle (e.g. <strong>name.bsky.social</strong>) and an <strong>App Password</strong>. For details, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to create an App Password from your Bluesky account settings."
 msgstr ""
 
-#: includes/Admin/Settings.php:980
-#: includes/Admin/Settings.php:1821
+#: includes/Admin/Settings.php:1004
+#: includes/Admin/Settings.php:1845
 #: includes/Admin/Settings/Assets.php:162
 #: includes/Social/InstantShare.php:308
 msgid "Mastodon"
 msgstr ""
 
 #. translators: %s: Link to documentation for Mastodon social share
-#: includes/Admin/Settings.php:984
+#: includes/Admin/Settings.php:1008
 #, php-format
 msgid "You can enable/disable Mastodon social share. To configure your Mastodon Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:987
+#: includes/Admin/Settings.php:1011
 msgid "Copy this and paste it in your mastodon app Callback url field."
 msgstr ""
 
 #. translators: 1: Link to documentation for Mastodon configuration, 2: Link to the Mastodon docs on creating an access token
-#: includes/Admin/Settings.php:989
+#: includes/Admin/Settings.php:1013
 #, php-format
 msgid "Enter your Mastodon instance URL (e.g. <strong>https://mastodon.social</strong>) and an <strong>access token</strong>. For details, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to create a token from <strong>Preferences &rarr; Development</strong>."
 msgstr ""
 
-#: includes/Admin/Settings.php:1002
+#: includes/Admin/Settings.php:1026
 #: includes/Admin/Settings/Assets.php:227
 #: includes/Admin/Settings/app/Shell/pages.js:11
 #: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Social Templates"
 msgstr ""
 
-#: includes/Admin/Settings.php:1040
+#: includes/Admin/Settings.php:1064
 msgid "Facebook Status Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Facebook configuration
-#: includes/Admin/Settings.php:1043
+#: includes/Admin/Settings.php:1067
 #, php-format
 msgid "To configure the Facebook Status Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1056
+#: includes/Admin/Settings.php:1080
 msgid "Facebook Meta Data"
 msgstr ""
 
-#: includes/Admin/Settings.php:1057
+#: includes/Admin/Settings.php:1081
 msgid "Add Open Graph metadata to your site head section and other social networks use this data when your pages are shared."
 msgstr ""
 
-#: includes/Admin/Settings.php:1062
-#: includes/Admin/Settings.php:1271
+#: includes/Admin/Settings.php:1086
+#: includes/Admin/Settings.php:1295
 msgid "Content Type:"
 msgstr ""
 
-#: includes/Admin/Settings.php:1069
-#: includes/Admin/Settings.php:1278
+#: includes/Admin/Settings.php:1093
+#: includes/Admin/Settings.php:1302
 msgid "Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:1073
-#: includes/Admin/Settings.php:1282
+#: includes/Admin/Settings.php:1097
+#: includes/Admin/Settings.php:1306
 msgid "Status"
 msgstr ""
 
-#: includes/Admin/Settings.php:1077
+#: includes/Admin/Settings.php:1101
 msgid "Status + Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:1086
-#: includes/Admin/Settings.php:1185
-#: includes/Admin/Settings.php:1295
-#: includes/Admin/Settings.php:1395
-#: includes/Admin/Settings.php:1485
-#: includes/Admin/Settings.php:1575
-#: includes/Admin/Settings.php:1665
-#: includes/Admin/Settings.php:1754
-#: includes/Admin/Settings.php:1844
+#: includes/Admin/Settings.php:1110
+#: includes/Admin/Settings.php:1209
+#: includes/Admin/Settings.php:1319
+#: includes/Admin/Settings.php:1419
+#: includes/Admin/Settings.php:1509
+#: includes/Admin/Settings.php:1599
+#: includes/Admin/Settings.php:1689
+#: includes/Admin/Settings.php:1778
+#: includes/Admin/Settings.php:1868
 msgid "The categories you select will be used as tags."
 msgstr ""
 
-#: includes/Admin/Settings.php:1087
-#: includes/Admin/Settings.php:1186
-#: includes/Admin/Settings.php:1296
-#: includes/Admin/Settings.php:1394
-#: includes/Admin/Settings.php:1484
-#: includes/Admin/Settings.php:1574
-#: includes/Admin/Settings.php:1664
-#: includes/Admin/Settings.php:1753
-#: includes/Admin/Settings.php:1843
+#: includes/Admin/Settings.php:1111
+#: includes/Admin/Settings.php:1210
+#: includes/Admin/Settings.php:1320
+#: includes/Admin/Settings.php:1418
+#: includes/Admin/Settings.php:1508
+#: includes/Admin/Settings.php:1598
+#: includes/Admin/Settings.php:1688
+#: includes/Admin/Settings.php:1777
+#: includes/Admin/Settings.php:1867
 msgid "Add Category as tags"
 msgstr ""
 
-#: includes/Admin/Settings.php:1092
-#: includes/Admin/Settings.php:1199
-#: includes/Admin/Settings.php:1301
-#: includes/Admin/Settings.php:1400
-#: includes/Admin/Settings.php:1490
-#: includes/Admin/Settings.php:1580
-#: includes/Admin/Settings.php:1670
-#: includes/Admin/Settings.php:1768
-#: includes/Admin/Settings.php:1858
+#: includes/Admin/Settings.php:1116
+#: includes/Admin/Settings.php:1223
+#: includes/Admin/Settings.php:1325
+#: includes/Admin/Settings.php:1424
+#: includes/Admin/Settings.php:1514
+#: includes/Admin/Settings.php:1604
+#: includes/Admin/Settings.php:1694
+#: includes/Admin/Settings.php:1792
+#: includes/Admin/Settings.php:1882
 msgid "Content Source:"
 msgstr ""
 
-#: includes/Admin/Settings.php:1099
-#: includes/Admin/Settings.php:1206
-#: includes/Admin/Settings.php:1308
-#: includes/Admin/Settings.php:1407
-#: includes/Admin/Settings.php:1497
-#: includes/Admin/Settings.php:1587
-#: includes/Admin/Settings.php:1677
-#: includes/Admin/Settings.php:1775
-#: includes/Admin/Settings.php:1865
+#: includes/Admin/Settings.php:1123
+#: includes/Admin/Settings.php:1230
+#: includes/Admin/Settings.php:1332
+#: includes/Admin/Settings.php:1431
+#: includes/Admin/Settings.php:1521
+#: includes/Admin/Settings.php:1611
+#: includes/Admin/Settings.php:1701
+#: includes/Admin/Settings.php:1799
+#: includes/Admin/Settings.php:1889
 #: includes/Admin/Settings/app/Settings/fields/SocialTemplate.jsx:101
 #: includes/Admin/Settings/assets/js/admin.js:16
 msgid "Excerpt"
 msgstr ""
 
-#: includes/Admin/Settings.php:1103
-#: includes/Admin/Settings.php:1210
-#: includes/Admin/Settings.php:1312
-#: includes/Admin/Settings.php:1411
-#: includes/Admin/Settings.php:1501
-#: includes/Admin/Settings.php:1591
-#: includes/Admin/Settings.php:1681
-#: includes/Admin/Settings.php:1779
-#: includes/Admin/Settings.php:1869
+#: includes/Admin/Settings.php:1127
+#: includes/Admin/Settings.php:1234
+#: includes/Admin/Settings.php:1336
+#: includes/Admin/Settings.php:1435
+#: includes/Admin/Settings.php:1525
+#: includes/Admin/Settings.php:1615
+#: includes/Admin/Settings.php:1705
+#: includes/Admin/Settings.php:1803
+#: includes/Admin/Settings.php:1893
 msgid "Content"
 msgstr ""
 
-#: includes/Admin/Settings.php:1112
-#: includes/Admin/Settings.php:1321
-#: includes/Admin/Settings.php:1420
-#: includes/Admin/Settings.php:1510
-#: includes/Admin/Settings.php:1600
-#: includes/Admin/Settings.php:1690
-#: includes/Admin/Settings.php:1788
-#: includes/Admin/Settings.php:1878
+#: includes/Admin/Settings.php:1136
+#: includes/Admin/Settings.php:1345
+#: includes/Admin/Settings.php:1444
+#: includes/Admin/Settings.php:1534
+#: includes/Admin/Settings.php:1624
+#: includes/Admin/Settings.php:1714
+#: includes/Admin/Settings.php:1812
+#: includes/Admin/Settings.php:1902
 msgid "Status Template Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:1121
-#: includes/Admin/Settings.php:1330
-#: includes/Admin/Settings.php:1429
-#: includes/Admin/Settings.php:1519
-#: includes/Admin/Settings.php:1609
-#: includes/Admin/Settings.php:1699
-#: includes/Admin/Settings.php:1797
-#: includes/Admin/Settings.php:1887
+#: includes/Admin/Settings.php:1145
+#: includes/Admin/Settings.php:1354
+#: includes/Admin/Settings.php:1453
+#: includes/Admin/Settings.php:1543
+#: includes/Admin/Settings.php:1633
+#: includes/Admin/Settings.php:1723
+#: includes/Admin/Settings.php:1821
+#: includes/Admin/Settings.php:1911
 msgid "Status Limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:1125
+#: includes/Admin/Settings.php:1149
 msgid "Max: 63206"
 msgstr ""
 
-#: includes/Admin/Settings.php:1131
-#: includes/Admin/Settings.php:1229
-#: includes/Admin/Settings.php:1340
-#: includes/Admin/Settings.php:1439
-#: includes/Admin/Settings.php:1529
-#: includes/Admin/Settings.php:1619
-#: includes/Admin/Settings.php:1709
-#: includes/Admin/Settings.php:1807
-#: includes/Admin/Settings.php:1897
+#: includes/Admin/Settings.php:1155
+#: includes/Admin/Settings.php:1253
+#: includes/Admin/Settings.php:1364
+#: includes/Admin/Settings.php:1463
+#: includes/Admin/Settings.php:1553
+#: includes/Admin/Settings.php:1643
+#: includes/Admin/Settings.php:1733
+#: includes/Admin/Settings.php:1831
+#: includes/Admin/Settings.php:1921
 msgid "How often to share a post?"
 msgstr ""
 
-#: includes/Admin/Settings.php:1134
-#: includes/Admin/Settings.php:1232
-#: includes/Admin/Settings.php:1343
-#: includes/Admin/Settings.php:1442
-#: includes/Admin/Settings.php:1532
-#: includes/Admin/Settings.php:1622
-#: includes/Admin/Settings.php:1712
-#: includes/Admin/Settings.php:1810
-#: includes/Admin/Settings.php:1900
+#: includes/Admin/Settings.php:1158
+#: includes/Admin/Settings.php:1256
+#: includes/Admin/Settings.php:1367
+#: includes/Admin/Settings.php:1466
+#: includes/Admin/Settings.php:1556
+#: includes/Admin/Settings.php:1646
+#: includes/Admin/Settings.php:1736
+#: includes/Admin/Settings.php:1834
+#: includes/Admin/Settings.php:1924
 msgid "Keep zero for no limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:1140
-#: includes/Admin/Settings.php:1538
+#: includes/Admin/Settings.php:1164
+#: includes/Admin/Settings.php:1562
 msgid "Remove CSS from content"
 msgstr ""
 
 #. translators: %s: Link to documentation for Twitter configuration
-#: includes/Admin/Settings.php:1163
+#: includes/Admin/Settings.php:1187
 #, php-format
 msgid "To configure the Twitter Tweet Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1164
+#: includes/Admin/Settings.php:1188
 msgid "Twitter Tweet Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:1176
+#: includes/Admin/Settings.php:1200
 msgid "Tweet Template Settings"
 msgstr ""
 
-#: includes/Admin/Settings.php:1177
+#: includes/Admin/Settings.php:1201
 msgid "Define how to share the content on Twitter by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1194
+#: includes/Admin/Settings.php:1218
 msgid "Show Post Thumbnail"
 msgstr ""
 
-#: includes/Admin/Settings.php:1219
+#: includes/Admin/Settings.php:1243
 msgid "Tweet Limit"
 msgstr ""
 
-#: includes/Admin/Settings.php:1223
+#: includes/Admin/Settings.php:1247
 msgid "Max: 280"
 msgstr ""
 
-#: includes/Admin/Settings.php:1259
+#: includes/Admin/Settings.php:1283
 msgid "LinkedIn Status Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for LinkedIn configuration
-#: includes/Admin/Settings.php:1261
+#: includes/Admin/Settings.php:1285
 #, php-format
 msgid "To configure the LinkedIn Status Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1286
+#: includes/Admin/Settings.php:1310
 msgid "Media"
 msgstr ""
 
-#: includes/Admin/Settings.php:1323
+#: includes/Admin/Settings.php:1347
 msgid "Define how to share the content on LinkedIn by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1334
+#: includes/Admin/Settings.php:1358
 msgid "Max: 1300"
 msgstr ""
 
-#: includes/Admin/Settings.php:1370
+#: includes/Admin/Settings.php:1394
 msgid "Pinterest Pin Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Pinterest configuration
-#: includes/Admin/Settings.php:1372
+#: includes/Admin/Settings.php:1396
 #, php-format
 msgid "To configure the Pinterest Pin Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1385
+#: includes/Admin/Settings.php:1409
 msgid "Add Image Link"
 msgstr ""
 
-#: includes/Admin/Settings.php:1386
+#: includes/Admin/Settings.php:1410
 msgid "Enable if you want to add the Image link on Pinterest. "
 msgstr ""
 
-#: includes/Admin/Settings.php:1421
+#: includes/Admin/Settings.php:1445
 msgid "Define how to share the content on Pinterest by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1433
-#: includes/Admin/Settings.php:1891
+#: includes/Admin/Settings.php:1457
+#: includes/Admin/Settings.php:1915
 msgid "Max: 500"
 msgstr ""
 
-#: includes/Admin/Settings.php:1469
+#: includes/Admin/Settings.php:1493
 msgid "Instagram Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Instagram configuration
-#: includes/Admin/Settings.php:1471
+#: includes/Admin/Settings.php:1495
 #, php-format
 msgid "To configure the Instagram Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1511
-#: includes/Admin/Settings.php:1601
-#: includes/Admin/Settings.php:1691
+#: includes/Admin/Settings.php:1535
+#: includes/Admin/Settings.php:1625
+#: includes/Admin/Settings.php:1715
 msgid "Define how to share the content on Instagram by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1523
+#: includes/Admin/Settings.php:1547
 msgid "Max: 2100"
 msgstr ""
 
-#: includes/Admin/Settings.php:1559
+#: includes/Admin/Settings.php:1583
 msgid "Medium Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Medium configuration
-#: includes/Admin/Settings.php:1561
+#: includes/Admin/Settings.php:1585
 #, php-format
 msgid "To configure the Medium Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1613
+#: includes/Admin/Settings.php:1637
 msgid "Max: 45000"
 msgstr ""
 
-#: includes/Admin/Settings.php:1649
+#: includes/Admin/Settings.php:1673
 msgid "Threads Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Threads configuration
-#: includes/Admin/Settings.php:1651
+#: includes/Admin/Settings.php:1675
 #, php-format
 msgid "To configure the Threads Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1703
+#: includes/Admin/Settings.php:1727
 msgid "Max: 480"
 msgstr ""
 
-#: includes/Admin/Settings.php:1738
+#: includes/Admin/Settings.php:1762
 msgid "Bluesky Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Bluesky configuration
-#: includes/Admin/Settings.php:1740
+#: includes/Admin/Settings.php:1764
 #, php-format
 msgid "To configure the Bluesky Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1762
-#: includes/Admin/Settings.php:1852
+#: includes/Admin/Settings.php:1786
+#: includes/Admin/Settings.php:1876
 msgid "Show Featured Image"
 msgstr ""
 
-#: includes/Admin/Settings.php:1763
+#: includes/Admin/Settings.php:1787
 msgid "Attach the featured image to the Bluesky post."
 msgstr ""
 
-#: includes/Admin/Settings.php:1789
+#: includes/Admin/Settings.php:1813
 msgid "Define how to share the content on Bluesky by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1801
+#: includes/Admin/Settings.php:1825
 msgid "Max: 300"
 msgstr ""
 
-#: includes/Admin/Settings.php:1828
+#: includes/Admin/Settings.php:1852
 msgid "Mastodon Settings"
 msgstr ""
 
 #. translators: %s: Link to documentation for Mastodon configuration
-#: includes/Admin/Settings.php:1830
+#: includes/Admin/Settings.php:1854
 #, php-format
 msgid "To configure the Mastodon Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1853
+#: includes/Admin/Settings.php:1877
 msgid "Attach the featured image to the Mastodon post."
 msgstr ""
 
-#: includes/Admin/Settings.php:1879
+#: includes/Admin/Settings.php:1903
 msgid "Define how to share the content on Mastodon by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1911
+#: includes/Admin/Settings.php:1935
 #: includes/Admin/Settings/Assets.php:163
 msgid "Google Business"
 msgstr ""
 
-#: includes/Admin/Settings.php:1922
+#: includes/Admin/Settings.php:1946
 msgid "Google Business Settings"
 msgstr ""
 
 #. translators: %s: SchedulePress pricing page
-#: includes/Admin/Settings.php:1932
+#: includes/Admin/Settings.php:1956
 #, php-format
 msgid "<p>Google Business Profile templates are part of SchedulePress Pro. <a target=\"_blank\" href=\"%s\">Check pricing plans</a> to share your posts there automatically.</p>"
 msgstr ""
 
-#: includes/Admin/Settings.php:1947
+#: includes/Admin/Settings.php:1971
 #: includes/Admin/Settings/Assets.php:228
 #: includes/Admin/Settings/app/Shell/pages.js:12
 #: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Write With AI"
 msgstr ""
 
-#: includes/Admin/Settings.php:1954
+#: includes/Admin/Settings.php:1978
 msgid "AI Caption Writing"
 msgstr ""
 
-#: includes/Admin/Settings.php:1955
+#: includes/Admin/Settings.php:1979
 msgid "In a post, open Manage Social Sharing and click Write With AI to get a caption for each network."
 msgstr ""
 
-#: includes/Admin/Settings.php:1963
+#: includes/Admin/Settings.php:1987
 msgid "OpenAI API key"
 msgstr ""
 
-#: includes/Admin/Settings.php:1964
+#: includes/Admin/Settings.php:1988
 msgid "Saved on this site and sent only to OpenAI when captions are written."
 msgstr ""
 
-#: includes/Admin/Settings.php:1975
+#: includes/Admin/Settings.php:1999
 #: includes/Admin/Settings/Assets.php:229
 #: includes/Admin/Settings/app/Shell/pages.js:13
 #: includes/Admin/Settings/assets/js/admin.js:3
 msgid "Scheduling Hub"
 msgstr ""
 
-#: includes/Admin/Settings.php:1995
+#: includes/Admin/Settings.php:2019
 msgid "Schedule a published post while updating it."
 msgstr ""
 
-#: includes/Admin/Settings.php:1996
+#: includes/Admin/Settings.php:2020
 msgid "Get options to set the published post status when scheduling it. Keep the post published and the updated content will be published according to schedule, or move the post to Draft until it is published."
 msgstr ""
 
-#: includes/Admin/Settings.php:2001
+#: includes/Admin/Settings.php:2025
 msgid "Gutenberg"
 msgstr ""
 
-#: includes/Admin/Settings.php:2005
+#: includes/Admin/Settings.php:2029
 msgid "Classic Editor"
 msgstr ""
 
-#: includes/Admin/Settings.php:2009
+#: includes/Admin/Settings.php:2033
 msgid "Elementor"
 msgstr ""
 
-#: includes/Admin/Settings.php:2021
+#: includes/Admin/Settings.php:2045
 #: includes/Admin/Settings/app/Dashboard/Kpi.jsx:43
 #: includes/Admin/Settings/assets/js/dashboard.js:8
 msgid "Missed Schedule"
 msgstr ""
 
-#: includes/Admin/Settings.php:2022
+#: includes/Admin/Settings.php:2046
 msgid "Publish posts that miss their schedule time."
 msgstr ""
 
-#: includes/Admin/Settings.php:2023
+#: includes/Admin/Settings.php:2047
 msgid "WordPress might miss the schedule for a post for various reasons. Turn on this option to let SchedulePress take care of this and publish the missed schedule."
 msgstr ""
 
-#: includes/Admin/Settings.php:2028
+#: includes/Admin/Settings.php:2052
 msgid "Why schedules are missed"
 msgstr ""
 
-#: includes/Admin/Settings.php:2032
+#: includes/Admin/Settings.php:2056
 msgid "Set it up"
 msgstr ""
 
-#: includes/Admin/Settings.php:2046
+#: includes/Admin/Settings.php:2070
 #: src/components/Settings/ManageSchedule.js:12
 msgid "Manage Schedule"
 msgstr ""
 
-#: includes/Admin/Settings.php:2047
+#: includes/Admin/Settings.php:2071
 msgid "Let SchedulePress pick the time when you schedule a post from the editor."
 msgstr ""
 
@@ -3562,6 +3562,8 @@ msgstr ""
 
 #: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:162
 #: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:189
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
 #: includes/Admin/Settings/assets/js/dashboard.js:25
 msgid "Post type"
 msgstr ""
@@ -5074,6 +5076,11 @@ msgstr ""
 #: includes/Admin/Settings/assets/js/admin.js:11
 #: includes/Admin/Settings/assets/js/calendar.js:2
 msgid "You can select multiple images at once"
+msgstr ""
+
+#: includes/Admin/Settings/assets/js/admin.js:11
+#: includes/Admin/Settings/assets/js/calendar.js:2
+msgid "This time has already passed, so the post will be published right away."
 msgstr ""
 
 #: includes/Admin/Settings/assets/js/admin.js:11

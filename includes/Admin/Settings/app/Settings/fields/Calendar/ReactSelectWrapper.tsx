@@ -24,6 +24,7 @@ const ReactSelectWrapper: React.FC<SelectWrapperProps> = ({
   value,
   onChange,
   showTags = false,
+  dotClass,
   ...rest
 }) => {
   const allOption = useMemo(() => addAllOption(options), [options]);
@@ -38,7 +39,8 @@ const ReactSelectWrapper: React.FC<SelectWrapperProps> = ({
     return (
       <div className="checkbox-select-menu-list-item">
         <components.Option {...props}>
-          <span>{props.label}</span>
+          {/* every span here is drawn as a checkbox, so the dot is an <i> inside the label */}
+          <span>{dotClass && props.data.value !== 'all' && <i className={'wpsp-type-dot ' + dotClass(props.data.value)} aria-hidden="true" />}{props.label}</span>
         </components.Option>
       </div>
     );

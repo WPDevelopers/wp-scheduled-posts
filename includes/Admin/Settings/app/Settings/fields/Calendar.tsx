@@ -141,6 +141,11 @@ export default function Calendar(props) {
     return x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
   };
 
+  // The same colour as the type's bar on the events, as a dot (filter, Add window).
+  const typeDot = (postType: string) => (getPostTypeColor(postType) || '').replace('wpsp-event-card-', 'wpsp-type-dot-');
+  // A post type's own calendar has one type; elsewhere the Add window lists the allowed ones.
+  const pickTypes = props.postType ? [] : Object.values(props.post_types || []) as Option[];
+
   const getPostTypeColor = (postType: string) => {
     let index = (props._post_types || props.post_types).findIndex((type) => type.value === postType);
     if (index !== -1) {
@@ -330,6 +335,7 @@ export default function Calendar(props) {
             <ReactSelectWrapper
               isDisabled={props.disablePostType}
               options={Object.values(props.post_types || [])}
+              dotClass={typeDot}
               value={selectedPostType}
               onChange={setSelectedPostType}
               placeholder={summarize(selectedPostType, __("All post types", "wp-scheduled-posts"))}
@@ -404,6 +410,8 @@ export default function Calendar(props) {
               draftEvents={draftEvents}
               setDraftEvents={setDraftEvents}
               getPostTypeColor={getPostTypeColor}
+              postTypes={pickTypes}
+              typeDot={typeDot}
               postType={props.postType}
               schedule_time={props.schedule_time}
               onSubmit={onSubmit}
@@ -412,7 +420,7 @@ export default function Calendar(props) {
             />
           </div>
         </div>
-        <ModalContent modalData={modalData} setModalData={openModal} onSubmit={onSubmit} selectedPostType={selectedPostType} schedule_time={props.schedule_time} />
+        <ModalContent modalData={modalData} setModalData={openModal} onSubmit={onSubmit} selectedPostType={selectedPostType} schedule_time={props.schedule_time} postTypes={pickTypes} typeDot={typeDot} />
       </div>
     );
   }

@@ -6,7 +6,7 @@
 .wpsp-dash .wprf-control-section.wpsp-group {
     margin: 0 0 18px;
     padding: 0;
-    overflow: hidden;
+    /* no overflow: hidden, it cut off dropdowns near the card's bottom; the header rounds its own corners */
     border: 1px solid var(--d-line);
     border-radius: 14px;
     background: var(--d-card);
@@ -21,6 +21,7 @@
     margin: 0;
     padding: 18px 22px;
     border-bottom: 1px solid var(--d-line-2);
+    border-radius: 13px 13px 0 0;
     background: linear-gradient(180deg, var(--d-bg-2) 0%, var(--d-card) 100%);
 }
 

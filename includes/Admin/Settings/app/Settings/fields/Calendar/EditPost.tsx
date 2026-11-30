@@ -10,7 +10,7 @@ import React, { useEffect, useState } from "react";
 import Modal from "react-modal";
 import { SweetAlertToaster } from "../../ToasterMsg";
 import { getPostType } from "./Helpers";
-import { PostType, WP_Error } from "./types";
+import { Option, PostType, WP_Error } from "./types";
 import { MediaUpload } from '@wordpress/media-utils';
 
 interface Post {
@@ -32,6 +32,16 @@ export const ModalContent = ({
   onSubmit,
   selectedPostType,
   schedule_time,
+  postTypes = [],
+  typeDot,
+}: {
+  modalData: any;
+  setModalData: any;
+  onSubmit: any;
+  selectedPostType: any;
+  schedule_time: any;
+  postTypes?: Option[];
+  typeDot?: (postType: string) => string;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -174,6 +184,13 @@ export const ModalContent = ({
     if (!postData.post_type) return;
     fetchScfFields(postData.post_type, postData.ID, !!modalData?.post);
   }, [postData.post_type, postData.ID]);
+
+  // A new post can pick its type here (it starts from the Calendar filter); an edit keeps its own type.
+  const showTypePick = !modalData?.post && postTypes.length > 1;
+  // WordPress publishes a scheduled post whose time has already passed right away.
+  const pickedTime = (postData.post_date || '').replace(' ', 'T').slice(0, 16);
+  const timePassed = ['addEvent', 'editEvent'].includes(modalData?.eventType) && postData.post_status !== 'publish'
+    && pickedTime !== '' && pickedTime <= date('Y-m-d\\TH:i', undefined, undefined);
 
   const closeModal = () => {
     setModalData(false);
@@ -715,6 +732,24 @@ export const ModalContent = ({
             handleSubmit(event).then();
           }}>
             <div className="modal-fields">
+              {showTypePick && (
+                <div className="form-group wpsp-cal-type-pick">
+                  <label htmlFor="wpsp-cal-post-type">{__('Post type', 'wp-scheduled-posts')}</label>
+                  <span className="wpsp-cal-type-field">
+                    {typeDot && <i className={'wpsp-type-dot ' + typeDot(postData.post_type)} aria-hidden="true" />}
+                    <select
+                      id="wpsp-cal-post-type"
+                      value={postData.post_type}
+                      onChange={(event) => {
+                        const post_type = event.target.value;
+                        setPostData((postData) => ({ ...postData, post_type }));
+                      }}
+                    >
+                      {postTypes.map((type) => <option key={type.value} value={type.value}>{type.label}</option>)}
+                    </select>
+                  </span>
+                </div>
+              )}
               <div className="form-group">
                 <Input
                   type="text"
@@ -774,6 +809,11 @@ export const ModalContent = ({
                 onChange={(date: string) => setPostData((postData) => ({...postData, post_date: date}))}
                 is12Hour
               />
+              {timePassed && (
+                <p className="wpsp-cal-past-note" role="status">
+                  {__('This time has already passed, so the post will be published right away.', 'wp-scheduled-posts')}
+                </p>
+              )}
             </div>
             <div className="wpsp-modal-footer">
               <button

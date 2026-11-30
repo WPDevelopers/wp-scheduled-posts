@@ -9,7 +9,7 @@ import { ModalProps, PostType, SidebarProps } from "./types";
 import { __ } from "@wordpress/i18n";
 
 const Sidebar = (
-  { selectedPostType, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postType, schedule_time, onSubmit, onHasMore, onClose }: SidebarProps,
+  { selectedPostType, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postTypes, typeDot, postType, schedule_time, onSubmit, onHasMore, onClose }: SidebarProps,
   draggableRef: MutableRefObject<HTMLDivElement>
 ) => {
   const [optionSelected, setOptionSelected] = useState([]);
@@ -201,6 +201,8 @@ const Sidebar = (
         onSubmit={onSubmitHandler}
         selectedPostType={selectedPostType}
         schedule_time={schedule_time}
+        postTypes={postTypes}
+        typeDot={typeDot}
       />
     </div>
   );
