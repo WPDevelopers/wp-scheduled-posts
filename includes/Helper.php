@@ -362,6 +362,19 @@ class Helper
     }
 
     /**
+     * Version for a file in assets/: the plugin version plus the file's time, so a reinstall
+     * that keeps the version number still loads the new file instead of the browser's copy.
+     *
+     * @param string $file Path inside assets/, for example 'css/app.min.css'.
+     * @return string
+     */
+    public static function asset_version($file)
+    {
+        $path = WPSP_ASSETS_DIR_PATH . $file;
+        return file_exists($path) ? WPSP_VERSION . '.' . filemtime($path) : WPSP_VERSION;
+    }
+
+    /**
      * Whether the running SchedulePress Pro is older than this release expects.
      *
      * Pure, so the version matrix is testable without booting WordPress.

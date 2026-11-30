@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T22:48:43+00:00\n"
+"POT-Creation-Date: 2026-11-30T02:18:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-scheduled-posts\n"
@@ -1951,7 +1951,7 @@ msgid "Elementor"
 msgstr ""
 
 #: includes/Admin/Settings.php:2021
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:39
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:43
 #: includes/Admin/Settings/assets/js/dashboard.js:8
 msgid "Missed Schedule"
 msgstr ""
@@ -3356,43 +3356,6 @@ msgid "%s%%"
 msgstr ""
 
 #: includes/Admin/Settings/app/Dashboard/Kpi.jsx:35
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "At a glance"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:36
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Scheduled Posts"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:37
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Published This Month"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:37
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Compared with the same days last month"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:38
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Going Live Today"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:39
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Needs review"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:40
-#: includes/Admin/Settings/assets/js/dashboard.js:8
-msgid "Advanced Schedules"
-msgstr ""
-
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:40
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:41
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:42
 #: includes/Admin/Settings/app/Dashboard/PostsPanel.jsx:154
 #: includes/Admin/Settings/app/Dashboard/ProPromo.jsx:13
 #: includes/Admin/Settings/app/Onboarding/OnboardingApp.jsx:18
@@ -3407,12 +3370,57 @@ msgstr ""
 msgid "Pro"
 msgstr ""
 
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:35
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Update Pro"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:36
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Update SchedulePress Pro to see this number"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:39
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "At a glance"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:40
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Scheduled Posts"
+msgstr ""
+
 #: includes/Admin/Settings/app/Dashboard/Kpi.jsx:41
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Published This Month"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:41
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Compared with the same days last month"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:42
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Going Live Today"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:43
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Needs review"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:44
+#: includes/Admin/Settings/assets/js/dashboard.js:8
+msgid "Advanced Schedules"
+msgstr ""
+
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:45
 #: includes/Admin/Settings/assets/js/dashboard.js:8
 msgid "Scheduled to Unpublish"
 msgstr ""
 
-#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:42
+#: includes/Admin/Settings/app/Dashboard/Kpi.jsx:46
 #: includes/Admin/Settings/assets/js/dashboard.js:8
 msgid "Scheduled to Republish"
 msgstr ""

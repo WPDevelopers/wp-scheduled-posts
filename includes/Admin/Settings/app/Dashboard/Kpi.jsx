@@ -30,6 +30,10 @@ const Kpi = ({ data, loading, isPro }) => {
     const next = data && data.upcoming.length ? data.upcoming[0] : null;
     const proValue = (key) => (pro && pro[key] !== undefined && pro[key] !== null ? pro[key] : '–');
     const locked = !isPro;
+    // Pro older than this page sends no numbers: say why the cell is empty.
+    const outdated = !!data && isPro && proValue('advanced_scheduled') === '–';
+    const proChip = locked ? __('Pro', 'wp-scheduled-posts') : (outdated ? __('Update Pro', 'wp-scheduled-posts') : '');
+    const proTitle = outdated ? __('Update SchedulePress Pro to see this number', 'wp-scheduled-posts') : undefined;
 
     return (
         <section className="wpsp-d-glance" aria-label={__('At a glance', 'wp-scheduled-posts')}>
@@ -37,9 +41,9 @@ const Kpi = ({ data, loading, isPro }) => {
             <Cell loading={loading} icon={<CheckIcon />} value={kpi.published_this_month} label={__('Published This Month', 'wp-scheduled-posts')} chip={trend(kpi.published_this_month, kpi.published_last_month)} chipTitle={__('Compared with the same days last month', 'wp-scheduled-posts')} />
             <Cell loading={loading} icon={<ClockIcon />} value={kpi.going_live_today} label={__('Going Live Today', 'wp-scheduled-posts')} chip={kpi.going_live_today > 0 && next ? relative(next.date_gmt) : ''} />
             <Cell loading={loading} icon={<AlertIcon />} tone="miss" value={kpi.missed} label={__('Missed Schedule', 'wp-scheduled-posts')} chip={kpi.missed > 0 ? __('Needs review', 'wp-scheduled-posts') : ''} chipTone="miss" />
-            <Cell loading={loading} locked={locked} icon={<CalendarCheckIcon />} value={locked ? '–' : proValue('advanced_scheduled')} label={__('Advanced Schedules', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
-            <Cell loading={loading} locked={locked} icon={<BellOffIcon />} value={locked ? '–' : proValue('unpublish_pending')} label={__('Scheduled to Unpublish', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
-            <Cell loading={loading} locked={locked} icon={<RefreshIcon />} value={locked ? '–' : proValue('republish_pending')} label={__('Scheduled to Republish', 'wp-scheduled-posts')} chip={locked ? __('Pro', 'wp-scheduled-posts') : ''} />
+            <Cell loading={loading} locked={locked} icon={<CalendarCheckIcon />} value={locked ? '–' : proValue('advanced_scheduled')} label={__('Advanced Schedules', 'wp-scheduled-posts')} chip={proChip} chipTitle={proTitle} />
+            <Cell loading={loading} locked={locked} icon={<BellOffIcon />} value={locked ? '–' : proValue('unpublish_pending')} label={__('Scheduled to Unpublish', 'wp-scheduled-posts')} chip={proChip} chipTitle={proTitle} />
+            <Cell loading={loading} locked={locked} icon={<RefreshIcon />} value={locked ? '–' : proValue('republish_pending')} label={__('Scheduled to Republish', 'wp-scheduled-posts')} chip={proChip} chipTitle={proTitle} />
         </section>
     );
 };
