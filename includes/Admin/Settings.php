@@ -244,7 +244,8 @@ class Settings
 
     /**
      * Post type or taxonomy names with their labels, so the selects show "Posts", not "post".
-     * A label used twice gets its name added, e.g. "Templates (wp_template)". Saved values stay the names.
+     * When another plugin uses the same label, its entry gets the name added, e.g. "Templates (templately_library)";
+     * WordPress's own ones keep the plain label. Saved values stay the names.
      *
      * @param string[] $names
      * @param callable $get_object get_post_type_object or get_taxonomy.
@@ -252,14 +253,16 @@ class Settings
      */
     private static function with_labels($names, $get_object)
     {
-        $labels = [];
+        $labels  = [];
+        $builtin = [];
         foreach ($names as $name) {
-            $object        = call_user_func($get_object, $name);
-            $labels[$name] = ($object && !empty($object->label)) ? $object->label : $name;
+            $object         = call_user_func($get_object, $name);
+            $labels[$name]  = ($object && !empty($object->label)) ? $object->label : $name;
+            $builtin[$name] = $object && !empty($object->_builtin);
         }
         $counts = array_count_values($labels);
         foreach ($labels as $name => $label) {
-            if ($counts[$label] > 1) {
+            if ($counts[$label] > 1 && !$builtin[$name]) {
                 $labels[$name] = $label . ' (' . $name . ')';
             }
         }
