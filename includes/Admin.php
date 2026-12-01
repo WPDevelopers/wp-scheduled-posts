@@ -33,6 +33,7 @@ class Admin
         add_filter('plugin_row_meta', array($this, 'insert_plugin_row_meta'), 10, 2);
         $this->usage_tracker();
         $this->load_dashboard_widgets();
+        new Admin\CronHealth();
         $this->load_settings();
         $this->load_elementor_panel_icon();
         if (!$this->pro_enabled) {
@@ -58,6 +59,10 @@ class Admin
 
     public function wpsp_register_metabox()
     {
+        // The panel app loads only for "Allow users" roles; others got a button that did nothing (6850).
+        if ( ! Helper::is_user_allow() ) {
+            return;
+        }
         $allowed_post_types = \WPSP\Helper::get_all_allowed_post_type(); // Fetch allowed post types
         foreach ($allowed_post_types as $post_type) {
            add_meta_box(
@@ -380,6 +385,30 @@ class Admin
             ]
         );
 
+        // wpsp_black_friday_2026 notice (dates and link follow the company's BFCM 2026 campaign)
+        $notice_text = "<p>🛍️ <strong>Black Friday Sale:</strong> Optimize your content workflow. Schedule, auto-share &amp; write captions with AI – <strong>now up to 40% OFF!</strong></p>
+                        <div class='wpsp-notice-action-button' style='display: inline-flex;column-gap:5px;'>
+                            <a class='button button-primary' href='https://schedulepress.com/bfcm2026/admin-notice' target='_blank'>Upgrade To Pro Now</a> <button class='wpsp-notice-action-dismiss dismiss-btn' data-dismiss='true'>I Want To Pay Full Price</button>
+                        </div>";
+        $_wpsp_black_friday_2026 = [
+            'thumbnail' => $_asset_url . 'images/wpsp-logo-full.svg',
+            'html'      => $notice_text,
+        ];
+        $notices->add(
+            'wpsp_black_friday_2026',
+            $_wpsp_black_friday_2026,
+            [
+                // Early on purpose: the library shows the earliest-start notice, so an old undismissed review notice would hide this one.
+                'start'       => strtotime( '2020-01-01 00:00:00' ),
+                'recurrence'  => false,
+                'dismissible' => true,
+                'refresh'     => WPSP_VERSION,
+                'screens'     => [ 'dashboard' ],
+                "expire"      => strtotime( '2026-12-14 23:59:59' ),
+                'display_if'  => !is_array( $notices->is_installed( 'wp-scheduled-posts-pro/wp-scheduled-posts-pro.php' ) )
+            ]
+        );
+
         self::$cache_bank->create_account( $notices );
         self::$cache_bank->calculate_deposits( $notices );
     }
@@ -410,6 +439,14 @@ class Admin
 
     public function schedulepress_el_tab()
     {
+        // Same as the metabox: no button or modal markup for roles outside "Allow users" (6850).
+        if ( ! Helper::is_user_allow() ) {
+            return;
+        }
+        // No modal markup for post types outside Show Post Types (85074).
+        if ( ! Assets::is_elementor_post_type_allowed() ) {
+            return;
+        }
         $allow_post_types = \WPSP\Helper::get_all_allowed_post_type();
         ?>
         <div id="wpsp-post-panel-modal" class="wpsp-post-panel-modal">
@@ -1304,6 +1341,13 @@ class Admin
             // The modal only schedules or publishes; ignore any other posted status.
             if (!in_array($args['post_status'], ['future', 'publish'], true)) {
                 $args['post_status'] = 'future';
+            }
+
+            // Scheduling turns the post `future`, and it is then published publicly.
+            if (!empty($args['id']) && $args['post_status'] === 'future' && \WPSP\Helper::is_private_post(absint($args['id']))) {
+                wp_send_json_error([
+                    'msg' => \WPSP\Helper::private_post_schedule_message()
+                ]);
             }
 
             do_action('wpsp_el_action_before', $args);

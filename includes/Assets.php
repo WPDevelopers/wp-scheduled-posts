@@ -23,6 +23,10 @@ class Assets
             if (!Helper::is_user_allow()) {
                 return;
             }
+            // Like classic and Gutenberg: no button or panel for post types outside Show Post Types (85074).
+            if (!self::is_elementor_post_type_allowed()) {
+                return;
+            }
             $post_id = isset($_GET['post']) ? absint($_GET['post']) : get_the_ID();
             $post = get_post($post_id);
             $post_type = $post ? $post->post_type : get_post_type(get_the_ID());
@@ -44,7 +48,7 @@ class Assets
             wp_enqueue_script('wpscp-el-editor', WPSP_ASSETS_URI . 'js/elementor-editor.js', array('jquery', 'tipsy'), WPSP_VERSION, true);
             wp_enqueue_style('jquery-kylefoxModal', WPSP_ASSETS_URI . 'css/vendor/jquery.modal.min.css', array(), WPSP_VERSION, 'all');
             wp_enqueue_style('wpscp-el-editor', WPSP_ASSETS_URI . 'css/elementor-editor.css', array(), WPSP_VERSION, 'all');
-            wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', array(), WPSP_VERSION, 'all');
+            wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION, 'all');
             wp_enqueue_style('wpsp-post-panel', WPSP_ASSETS_URI . 'css/wpsp-post-panel.css', array(), WPSP_VERSION, 'all');
             wp_enqueue_style('wpsp-react-app', WPSP_ASSETS_URI . 'css/app.min.css', array(), WPSP_VERSION, 'all');
             wp_enqueue_script('wpsp-react-app', WPSP_ASSETS_URI . 'js/app.min.js', array('wp-element','wp-components','wp-data', 'wp-i18n', 'wp-hooks'), WPSP_VERSION, true);
@@ -100,6 +104,20 @@ class Assets
     }
 
     /**
+     * Whether the post open in the Elementor editor is a type SchedulePress manages.
+     *
+     * @return bool
+     */
+    public static function is_elementor_post_type_allowed()
+    {
+        $allow_post_types = \WPSP\Helper::get_all_allowed_post_type();
+        $allow_post_types = (!empty($allow_post_types) ? $allow_post_types : array('post'));
+        $post_id = isset($_GET['post']) ? absint($_GET['post']) : get_the_ID();
+        $post_type = $post_id ? get_post_type($post_id) : get_post_type();
+        return in_array($post_type, $allow_post_types, true);
+    }
+
+    /**
      * Gutten Support
      * @since 1.2.0
      */
@@ -130,7 +148,7 @@ class Assets
         $featured_img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
 
 
-        wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap', array(), WPSP_VERSION, 'all');
+        wp_enqueue_style('wpsp-inter-font', WPSP_ASSETS_URI . 'css/wpsp-inter-font.css', array(), WPSP_VERSION, 'all');
         wp_enqueue_style('wps-publish-button', WPSP_ASSETS_URI . 'css/wpspl-admin.css', array(), WPSP_VERSION, 'all');
         wp_enqueue_style('wpsp-post-panel', WPSP_ASSETS_URI . 'css/wpsp-post-panel.css', array(), WPSP_VERSION, 'all');
         wp_enqueue_style(WPSP_PLUGIN_SLUG . '-icon', WPSP_ADMIN_URL . 'Settings/assets/icon/style.css', array(), WPSP_VERSION);
@@ -198,6 +216,10 @@ class Assets
 
     public function gutenberg_sidebar_script()
     {
+        // Only adds the panel button and sidebar, whose app is not loaded for roles outside "Allow users" (6850).
+        if ( ! Helper::is_user_allow() ) {
+            return;
+        }
         wp_enqueue_script(
             'wpsp-gutenberg-sidebar',
             WPSP_ASSETS_URI . 'js/gutenberg.js',
