@@ -318,7 +318,7 @@ namespace WPSP\Tests\Stubs {
 			if ( self::$failUpdateWith ) {
 				return new \WP_Error( self::$failUpdateWith, 'Simulated update failure.' );
 			}
-			foreach ( array( 'post_status', 'post_date', 'post_date_gmt' ) as $field ) {
+			foreach ( array( 'post_status', 'post_date', 'post_date_gmt', 'post_author', 'post_type' ) as $field ) {
 				if ( isset( $args[ $field ] ) ) {
 					self::$posts[ $id ]->{$field} = $args[ $field ];
 				}
@@ -365,6 +365,46 @@ namespace WPSP\Tests\Stubs {
 
 		public static function has( $cap ) {
 			return ! empty( self::$caps[ $cap ] );
+		}
+	}
+
+	/**
+	 * The logged-in user and SchedulePress's "Allow users" roles, the two
+	 * things Helper::is_user_allow() reads.
+	 */
+	class UserStore {
+
+		public static function login( $id, ...$roles ) {
+			$GLOBALS['current_user'] = (object) array( 'ID' => $id, 'roles' => $roles );
+		}
+
+		public static function allowRoles( ...$roles ) {
+			if ( ! defined( 'WPSP_SETTINGS_NAME' ) ) {
+				define( 'WPSP_SETTINGS_NAME', 'wpsp_settings_v5' );
+			}
+			OptionStore::seed( WPSP_SETTINGS_NAME, json_encode( array( 'allow_user_by_role' => $roles ) ) );
+		}
+	}
+
+	/**
+	 * Thrown by the wp_send_json_* stubs where WordPress would print and die.
+	 */
+	class JsonResponse extends \Exception {
+
+		/** @var bool */
+		public $success;
+
+		/** @var mixed */
+		public $data;
+
+		/** @var int|null */
+		public $status;
+
+		public function __construct( $success, $data, $status ) {
+			parent::__construct( 'wp_send_json' );
+			$this->success = $success;
+			$this->data    = $data;
+			$this->status  = $status;
 		}
 	}
 }
@@ -439,6 +479,53 @@ namespace {
 	if ( ! function_exists( 'current_user_can' ) ) {
 		function current_user_can( $capability, ...$args ) {
 			return \WPSP\Tests\Stubs\CapStore::has( $capability );
+		}
+	}
+
+	if ( ! function_exists( 'get_post_type_object' ) ) {
+		// Posts and pages with WordPress's own capability names; any other type does not exist.
+		function get_post_type_object( $post_type ) {
+			$plural = array( 'post' => 'posts', 'page' => 'pages' );
+			if ( ! is_scalar( $post_type ) || ! isset( $plural[ $post_type ] ) ) {
+				return null;
+			}
+			$p = $plural[ $post_type ];
+			return (object) array(
+				'name'  => $post_type,
+				'label' => ucfirst( $p ),
+				'cap'   => (object) array( 'create_posts' => "edit_$p", 'edit_posts' => "edit_$p", 'publish_posts' => "publish_$p" ),
+			);
+		}
+	}
+
+	if ( ! function_exists( 'is_super_admin' ) ) {
+		// On a single site WordPress counts anyone who can delete users.
+		function is_super_admin( $user_id = false ) {
+			return \WPSP\Tests\Stubs\CapStore::has( 'delete_users' );
+		}
+	}
+
+	if ( ! function_exists( 'absint' ) ) {
+		function absint( $maybeint ) {
+			return abs( (int) $maybeint );
+		}
+	}
+
+	if ( ! function_exists( 'wp_parse_args' ) ) {
+		function wp_parse_args( $args, $defaults = array() ) {
+			return array_merge( $defaults, (array) $args );
+		}
+	}
+
+	if ( ! function_exists( 'check_ajax_referer' ) ) {
+		function check_ajax_referer( $action = -1, $query_arg = false, $stop = true ) {
+			return 1;
+		}
+	}
+
+	if ( ! function_exists( 'wp_send_json_error' ) ) {
+		function wp_send_json_error( $data = null, $status_code = null, $flags = 0 ) {
+			throw new \WPSP\Tests\Stubs\JsonResponse( false, $data, $status_code );
 		}
 	}
 
@@ -538,9 +625,17 @@ namespace WPSP\Tests\Stubs {
 		/** @var string[] URLs requested, in order */
 		public static $requests = array();
 
+		/** @var array[] Bodies sent with wp_remote_post(), in order */
+		public static $bodies = array();
+
+		/** @var array[] Arguments sent with wp_remote_request(), in order */
+		public static $args = array();
+
 		public static function reset() {
 			self::$routes   = array();
 			self::$requests = array();
+			self::$bodies   = array();
+			self::$args     = array();
 		}
 
 		public static function on( $url_prefix, array $responses ) {
@@ -567,6 +662,20 @@ namespace {
 
 	if ( ! function_exists( 'wp_remote_get' ) ) {
 		function wp_remote_get( $url, $args = array() ) {
+			return \WPSP\Tests\Stubs\HttpStore::get( $url );
+		}
+	}
+
+	if ( ! function_exists( 'wp_remote_post' ) ) {
+		function wp_remote_post( $url, $args = array() ) {
+			\WPSP\Tests\Stubs\HttpStore::$bodies[] = isset( $args['body'] ) ? $args['body'] : array();
+			return \WPSP\Tests\Stubs\HttpStore::get( $url );
+		}
+	}
+
+	if ( ! function_exists( 'wp_remote_request' ) ) {
+		function wp_remote_request( $url, $args = array() ) {
+			\WPSP\Tests\Stubs\HttpStore::$args[] = $args;
 			return \WPSP\Tests\Stubs\HttpStore::get( $url );
 		}
 	}
@@ -677,6 +786,38 @@ namespace {
 				'args'   => $args,
 				'queued' => \WPSP\Tests\Stubs\CronStore::is_queued( $hook, $args ),
 			);
+		}
+	}
+}
+
+namespace WPSP\Tests\Stubs {
+
+	/**
+	 * Permalinks by post ID, for get_permalink().
+	 */
+	class PermalinkStore {
+
+		/** @var array<int,string> */
+		public static $links = array();
+
+		public static function reset() {
+			self::$links = array();
+		}
+	}
+}
+
+namespace {
+
+	if ( ! function_exists( 'get_permalink' ) ) {
+		function get_permalink( $post = 0, $leavename = false ) {
+			$id = is_object( $post ) ? (int) $post->ID : (int) $post;
+			return isset( \WPSP\Tests\Stubs\PermalinkStore::$links[ $id ] ) ? \WPSP\Tests\Stubs\PermalinkStore::$links[ $id ] : false;
+		}
+	}
+
+	if ( ! function_exists( 'esc_url_raw' ) ) {
+		function esc_url_raw( $url, $protocols = null ) {
+			return (string) $url;
 		}
 	}
 }

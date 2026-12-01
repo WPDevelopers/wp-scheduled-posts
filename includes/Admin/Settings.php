@@ -24,6 +24,7 @@ class Settings
     {
         new Settings\Assets($this->slug, $this);
         add_action('wpsp_save_settings_default_value', array($this, 'save_option_value'));
+        add_action('wpsp_backfill_missing_defaults', array($this, 'backfill_missing_defaults'));
         add_filter('wpsp_settings_before_save', [$this, 'wpsp_update_settings']);
     }
 
@@ -326,6 +327,14 @@ class Settings
                                     'default' => 1,
                                     'info' => __('Immediately Publish Button only shows for Scheduled Post, after Enabling this option', 'wp-scheduled-posts'),
                                     'priority' => 20,
+                                ],
+                                'utm_tags_on_shared_links' => [
+                                    'name' => 'utm_tags_on_shared_links',
+                                    'type' => 'toggle',
+                                    'label' => __('Add UTM Tags to Shared Links', 'wp-scheduled-posts'),
+                                    'default' => 1,
+                                    'info' => __('Adds utm_source (the network), utm_medium=social and utm_campaign=schedulepress to the link of each social share, so Google Analytics shows which network sent the visit. A link that already has UTM tags is left as it is.', 'wp-scheduled-posts'),
+                                    'priority' => 20.5,
                                 ],
                                 'show_on_elementor_editor' => [
                                     'name' => 'show_on_elementor_editor',
@@ -710,7 +719,7 @@ class Settings
                                     'desc' => sprintf(__('You can enable/disable Instagram social share. To configure Instagram Social Profile, check out this <a target="__blank" href="%s">Doc</a>', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/share-scheduled-wordpress-posts-on-instagram/'),
                                     'modal' => [
                                         'logo' => WPSP_ASSETS_URI . 'images/instagram.png',
-                                        'redirect_url_desc' => __('Add this URL in the Redirect URLs field of your Instagram app.', 'wp-scheduled-posts'),
+                                        'redirect_url_desc' => __('Add this URL as the redirect URL of your Meta app\'s Unified Login configuration, and to Facebook Login for Business › Valid OAuth Redirect URIs.', 'wp-scheduled-posts'),
                                         /* translators: 1: Link to documentation for Instagram configuration, 2: Link to Facebook developer portal */
                                         'desc' => sprintf(__('For details on Instagram configuration, check out this <a href="%1$s" target="_blank">Doc</a>.<br> <a href="%2$s" target="_blank">Click here</a> to Retrieve Your API Keys from your Instagram account.', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/share-scheduled-wordpress-posts-on-instagram/', 'https://developers.facebook.com/'),
                                     ],
@@ -729,7 +738,7 @@ class Settings
                                         'logo' => WPSP_ASSETS_URI . 'images/medium.svg',
                                         'redirect_url_desc' => __('Add this URL in the Redirect URLs field of your Medium app.', 'wp-scheduled-posts'),
                                         /* translators: 1: Link to documentation for Medium configuration, 2: Link to Medium settings */
-                                        'desc' => sprintf(__('For details on Medium configuration, check out this <a href="%1$s" target="_blank">Doc</a>.<br> <a href="%2$s" target="_blank">Click here</a> to Retrieve Your API Keys from your Medium account.', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-medium/', 'https://medium.com/me/settings/security/'),
+                                        'desc' => sprintf(__('Medium no longer issues new integration tokens, so only an account that already has one can connect. For details on Medium configuration, check out this <a href="%1$s" target="_blank">Doc</a>.<br> <a href="%2$s" target="_blank">Click here</a> to find your existing integration token in your Medium settings.', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-medium/', 'https://medium.com/me/settings/security/'),
                                     ],
                                     'priority' => 30,
                                 ],
@@ -2110,6 +2119,28 @@ class Settings
         // wp_send_json([$defaults, $settings]);die;
 
         update_option(WPSP_SETTINGS_NAME, json_encode($defaults));
+    }
+
+    // Fill schema defaults for keys missing from the stored option, so toggles added
+    // after a site was seeded (e.g. show_publish_post_button) are not stuck reading null.
+    public function backfill_missing_defaults()
+    {
+        $stored = json_decode(get_option(WPSP_SETTINGS_NAME, '{}'), true);
+        if (!is_array($stored)) {
+            $stored = [];
+        }
+        $defaults = $this->get_field_names($this->get_settings_array()['tabs']);
+        $merged   = self::with_missing_defaults($stored, $defaults);
+        if ($merged !== $stored) {
+            update_option(WPSP_SETTINGS_NAME, json_encode($merged));
+        }
+        update_option('wpsp_defaults_backfilled_version', WPSP_VERSION);
+    }
+
+    // Add only the default keys the stored settings are missing; stored values always win.
+    public static function with_missing_defaults(array $stored, array $defaults)
+    {
+        return array_merge($stored, array_diff_key($defaults, $stored));
     }
 
 

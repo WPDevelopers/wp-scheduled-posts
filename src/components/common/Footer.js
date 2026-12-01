@@ -27,9 +27,10 @@ const showCustomToast = (type, message) => {
 const Footer = () => {
     const { state } = useContext(AppContext);
     const { socialShareSettings } = state;
-    const { unpublishOn, republishOn, advancedSchedule, advancedScheduleDate, isScheduled, scheduleDate } = state;
+    const { unpublishOn, republishOn, advancedSchedule, advancedScheduleDate, isScheduled, scheduleDate, scheduleDateLocked } = state;
     const [isSaving, setIsSaving] = useState(false);
-    const shouldSchedulePost = !!isScheduled && !!scheduleDate;
+    // A post that is already scheduled keeps its date unless Publish On was changed (85063).
+    const shouldSchedulePost = !!isScheduled && !!scheduleDate && !scheduleDateLocked;
 
     const getCurrentPostId = () => {
         // Gutenberg
@@ -122,7 +123,8 @@ const Footer = () => {
                 document.body.style.overflow = '';
             }
         }).catch((error) => {
-            showCustomToast('error', 'Failed to save settings.');
+            // Show the server's reason (e.g. a private post cannot be scheduled).
+            showCustomToast('error', error?.message || 'Failed to save settings.');
             console.error(error);
         }).finally(() => {
             setIsSaving(false);

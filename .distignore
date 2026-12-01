@@ -33,6 +33,7 @@ phpcs.xml
 .phpcs.xml.dist
 phpcs.xml.dist
 README.md
+SECURITY.md
 webpack.config.js
 wp-cli.local.yml
 yarn.lock
@@ -72,3 +73,7 @@ vendor/priyomukul/.gitignore
 vendor/priyomukul/composer.json
 vendor/priyomukul/README.md
 docs/
+/src
+/phpunit-integration.xml
+/vendor/bin
+/vendor/coenjacobs

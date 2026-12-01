@@ -436,6 +436,12 @@ class SocialProfile
         $expires_in    = (isset($_POST['expires_in']) ? $_POST['expires_in'] : '');
         $rt_expires_in = (isset($_POST['rt_expires_in']) ? $_POST['rt_expires_in'] : '');
         $openIDConnect = (isset($_POST['openIDConnect']) ? $_POST['openIDConnect'] : '');
+        $config_id     = (isset($_POST['configId']) ? sanitize_text_field(wp_unslash($_POST['configId'])) : '');
+        // The callback URL no longer carries the secret, so take the one the
+        // connect step kept on this side.
+        if ($app_secret === '') {
+            $app_secret = self::recall_app_secret($type, $app_id);
+        }
         // user
         $current_user = wp_get_current_user();
 
@@ -540,6 +546,13 @@ class SocialProfile
                 }else{
                     $profiles = $linkedin->getPerson($access_token);
                 }
+                // LinkedIn sent no member: show its reason instead of a blank profile, unless there are pages to add (65261).
+                $profile_error = isset($profiles['error']) ? $profiles['error'] : '';
+                unset($profiles['error']);
+                if ($profile_error !== '' && empty($pages)) {
+                    wp_send_json_error($profile_error);
+                    wp_die();
+                }
                 $pages = apply_filters('wpsp_filter_linkedin_pages', $pages, $profiles);
                 $info = array(
                     '__id'          => time(),
@@ -555,7 +568,7 @@ class SocialProfile
                     'refresh_token' => $refresh_token,
                     'rt_expires_in' => $rt_expires_in,
                     'expires_in'    => $expires_in,
-                    'profiles'      => [$profiles],
+                    'profiles'      => $profile_error === '' ? [$profiles] : [],
                     'pages'         => $pages,
                     'added_by'      => $current_user->user_login,
                     'added_date'    => current_time('mysql'),
@@ -602,7 +615,15 @@ class SocialProfile
                     $access_token['oauth_token'],
                     $access_token['oauth_token_secret']
                 );
-                $content = $connection->get("account/verify_credentials");
+                // X's free tier refuses v1.1 verify_credentials (403, code 453); v2 users/me is allowed (65261).
+                $connection->setApiVersion('2');
+                $me = $connection->get('users/me', ['user.fields' => 'profile_image_url']);
+                if (empty($me->data->id)) {
+                    $message = isset($me->errors[0]->message) ? $me->errors[0]->message : (isset($me->detail) ? $me->detail : __('Could not read your X account. Please try again.', 'wp-scheduled-posts'));
+                    wp_send_json_error($message);
+                    wp_die();
+                }
+                $content = $me->data;
 
                 if (is_array($access_token) && count($access_token) > 0) {
                     $info = array(
@@ -655,7 +676,6 @@ class SocialProfile
                 }
 
                 $userInfo = $this->facebookGetUserDetails($tempAccessToken);
-                $groupInfo = $this->facebookGetGroupDetails($tempAccessToken);
 
                 // page
                 $page_array = array();
@@ -679,34 +699,54 @@ class SocialProfile
                 }
 
 
-                // group
-                $group_array = array();
-                if (is_array($groupInfo->data) && count($groupInfo->data) > 0) {
-                    foreach ($groupInfo->data as $group) {
-                        if ($group->administrator === true) {
-                            array_push($group_array, array(
-                                'id' => $group->id,
-                                'app_id' => $app_id,
-                                'app_secret' => $app_secret,
-                                'name' => $group->name,
-                                'thumbnail_url' => $group->picture->data->url,
-                                'type' => 'group',
-                                'status' => true,
-                                'access_token' => !empty( $access_token ) ? $access_token : $userAcessToken ,
-                                'added_by' => $current_user->user_login,
-                                'added_date'    => current_time('mysql')
-                            ));
-                        }
-                    }
-                }
-                // response
+                // response; no groups since Meta removed the Groups API (6797)
                 $response = array(
                     'success' => true,
                     'page'   => $page_array,
-                    'group'   => $group_array,
+                    'group'   => array(),
                     'type'      => 'facebook',
                 );
                 wp_send_json($response);
+                wp_die();
+            } catch (\Exception $error) {
+                wp_send_json_error($error->getMessage());
+                wp_die();
+            }
+        } else if ($type == 'instagram' && $code != "" && $config_id !== '') {
+            try {
+                $token    = InstagramUnifiedLogin::exchange_code($app_id, $app_secret, $redirectURI, $code);
+                $accounts = InstagramUnifiedLogin::fetch_accounts($token['access_token']);
+                $business = InstagramUnifiedLogin::fetch_client_business_id($token['access_token']);
+
+                $profile_array = array();
+                foreach ($accounts as $account) {
+                    $uploaded_image_url = $account['profile_picture_url'] !== ''
+                        ? $this->handle_thumbnail_upload($account['profile_picture_url'], $account['name'])
+                        : '';
+                    array_push($profile_array, array(
+                        'id'                 => $account['id'],
+                        'app_id'             => $app_id,
+                        'app_secret'         => $app_secret,
+                        'config_id'          => $config_id,
+                        'client_business_id' => $business,
+                        'name'               => $account['name'],
+                        'username'           => $account['username'],
+                        'thumbnail_url'      => !empty($uploaded_image_url) ? $uploaded_image_url : $account['profile_picture_url'],
+                        'type'               => 'profile',
+                        'status'             => true,
+                        'access_token'       => $token['access_token'],
+                        // A system-user token never expires, so it has no date.
+                        'expires_at'         => $token['expires_in'] ? Helper::getDateFromTimezone($token['expires_in']) : '',
+                        'auth_mode'          => InstagramUnifiedLogin::AUTH_MODE,
+                        'added_by'           => $current_user->user_login,
+                        'added_date'         => current_time('mysql'),
+                    ));
+                }
+                wp_send_json(array(
+                    'success'  => true,
+                    'profiles' => $profile_array,
+                    'type'     => 'instagram',
+                ));
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -868,6 +908,58 @@ class SocialProfile
     }
 
     /**
+     * How long a connect may sit on the provider's consent screen before the
+     * kept app secret is dropped.
+     */
+    const APP_SECRET_TTL = 30 * MINUTE_IN_SECONDS;
+
+    /**
+     * Keep the app secret of a connect that is about to leave for the provider.
+     *
+     * Kept per user and per network, so the callback that comes back to the
+     * same author can finish the code exchange without the secret ever being
+     * part of a URL.
+     *
+     * @param string $type
+     * @param string $app_id
+     * @param string $app_secret
+     */
+    public static function remember_app_secret($type, $app_id, $app_secret)
+    {
+        if ($type === '' || $app_secret === '') {
+            return;
+        }
+        set_transient(self::app_secret_key($type), array(
+            'app_id'     => (string) $app_id,
+            'app_secret' => (string) $app_secret,
+        ), self::APP_SECRET_TTL);
+    }
+
+    /**
+     * The app secret kept by remember_app_secret(), for the same app only.
+     *
+     * @param string $type
+     * @param string $app_id
+     * @return string
+     */
+    public static function recall_app_secret($type, $app_id)
+    {
+        if ($type === '') {
+            return '';
+        }
+        $kept = get_transient(self::app_secret_key($type));
+        if (!is_array($kept) || empty($kept['app_secret']) || (string) $kept['app_id'] !== (string) $app_id) {
+            return '';
+        }
+        return $kept['app_secret'];
+    }
+
+    private static function app_secret_key($type)
+    {
+        return 'wpsp_oauth_secret_' . get_current_user_id() . '_' . md5($type);
+    }
+
+    /**
      * Add Social Profile
      */
     public function add_social_profile()
@@ -892,6 +984,12 @@ class SocialProfile
         $redirectURI = (isset($_POST['redirectURI']) ? $_POST['redirectURI'] : '');
         $openIDConnect = (isset($_POST['openIDConnect']) ? $_POST['openIDConnect'] : '');
         $accountType = (isset($_POST['accountType']) ? $_POST['accountType'] : '');
+
+        // The request becomes the OAuth state, which travels in the consent URL
+        // and comes back in the callback URL. Neither the app secret nor the
+        // nonce belongs in a query string, so the secret stays on this side.
+        self::remember_app_secret($type, $app_id, $app_secret);
+        unset($request['appSecret'], $request['nonce']);
 
         if ($type == 'pinterest') {
             if (!$this->social_single_profile_checkpoint($type)) {
@@ -996,10 +1094,19 @@ class SocialProfile
             }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
+                // The configuration ID travels in the state too, so the callback
+                // knows to finish the exchange the Unified Login way.
+                $config_id = isset($_POST['configId']) ? sanitize_text_field(wp_unslash($_POST['configId'])) : '';
+                $request['configId'] = $config_id;
                 $state = base64_encode(json_encode($request));
-                $url = "https://www.instagram.com/oauth/authorize?enable_fb_login=0&response_type=code&force_authentication=1&client_id="
-                    . $app_id . "&redirect_uri=" . urlencode($redirectURI) . "&state="
-                    . $state . "&scope=instagram_business_basic,instagram_business_content_publish";
+                if ($config_id !== '') {
+                    $url = InstagramUnifiedLogin::auth_url($app_id, $config_id, $redirectURI, $state);
+                } else {
+                    // Apps still set up with Business Login for Instagram.
+                    $url = "https://www.instagram.com/oauth/authorize?enable_fb_login=0&response_type=code&force_authentication=1&client_id="
+                        . $app_id . "&redirect_uri=" . urlencode($redirectURI) . "&state="
+                        . $state . "&scope=instagram_business_basic,instagram_business_content_publish";
+                }
                 wp_send_json_success($url);
                 wp_die();
             } catch (\Exception $error) {
