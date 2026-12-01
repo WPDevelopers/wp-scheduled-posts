@@ -2,7 +2,7 @@
 Contributors: wpdevteam, Asif2BD, re_enter_rupok, priyomukul, shajalal, alimuzzamanalim, mszaman, mdnahidhasan
 Tags: social media scheduler, social media auto post, post schedule, schedule calendar, auto scheduler
 Requires at least: 6.4
-Tested up to: 7.2
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 5.4.1
 License: GPLv3 or later
@@ -294,8 +294,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 
 == Changelog ==
 
-= 5.4.1 - 2026-11-26 =
-- Added: WordPress 7.2 compatibility
+= 5.4.1 - 2026-12-01 =
 - Fixed: Social connect errors were not shown.
 - Fixed: MCP blocked other plugins' MCP sign-in.
 - Few minor bug fixes & improvements
@@ -576,7 +575,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 [See changelog for all versions](https://schedulepress.com/changelog)
 
 == Upgrade Notice ==
-= 5.4.1 - 2026-11-26 =
+= 5.4.1 - 2026-12-01 =
 * Update SchedulePress Pro to 5.4.0 along with this release.
 
 = 5.4.0 - 2026-11-24 =
