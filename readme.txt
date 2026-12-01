@@ -294,7 +294,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 
 == Changelog ==
 
-= 5.4.1 - 2026-11-26 =
+= 5.4.1 - 2026-12-01 =
 - Added: WordPress 7.2 compatibility
 - Fixed: Social connect errors were not shown.
 - Fixed: MCP blocked other plugins' MCP sign-in.
@@ -576,7 +576,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 [See changelog for all versions](https://schedulepress.com/changelog)
 
 == Upgrade Notice ==
-= 5.4.1 - 2026-11-26 =
+= 5.4.1 - 2026-12-01 =
 * Update SchedulePress Pro to 5.4.0 along with this release.
 
 = 5.4.0 - 2026-11-24 =
