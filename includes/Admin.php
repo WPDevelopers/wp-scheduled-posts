@@ -17,6 +17,13 @@ class Admin
 
     private $insights = null;
 
+    /**
+     * SchedulePress's account in the shared WPDeveloper notice library.
+     *
+     * @var Notices|null
+     */
+    private $notices = null;
+
     private $settings;
 
     /**
@@ -49,6 +56,8 @@ class Admin
         } catch (Exception $e) {
             unset($e);
         }
+        // SchedulePress screens show SchedulePress notices only
+        new Admin\ScreenNotices($this->notices);
 
         // Remove OLD notice from 1.0.0 (if other WPDeveloper plugin has notice)
         NoticeRemover::get_instance('1.0.0');
@@ -411,6 +420,8 @@ class Admin
 
         self::$cache_bank->create_account( $notices );
         self::$cache_bank->calculate_deposits( $notices );
+
+        $this->notices = $notices;
     }
     public function usage_tracker()
     {
