@@ -4,7 +4,7 @@ import { default as ReactSelect } from "react-select";
 import { selectStyles } from '../../helper/styles';
 import PinterestSectionSelect from '../utils/PinterestSectionSelect';
 
-export default function Pinterest({ platform, data, boards,fetchSectionData,noSection,addProfileToggle,savedProfile,singlePinterestBoard,setProfileEditModal }) {
+export default function Pinterest({ platform, data, boards,fetchSectionData,noSection,addProfileToggle,savedProfile,singlePinterestBoard,setProfileEditModal, closeModal = null }) {
     let boardOptions = boards?.map((board) => {
       return {
         label: board.name || board.id,
@@ -140,7 +140,8 @@ export default function Pinterest({ platform, data, boards,fetchSectionData,noSe
                           singlePinterestBoard?.default_board_name,
                         )
                       }else{
-                        setProfileEditModal(false);
+                        // Nothing changed: close the window as a save would (only clearing the edit flag left it open).
+                        closeModal ? closeModal() : setProfileEditModal(false);
                       }
                     }}
                   >{ __( 'Save','wp-scheduled-posts' ) }</button>
