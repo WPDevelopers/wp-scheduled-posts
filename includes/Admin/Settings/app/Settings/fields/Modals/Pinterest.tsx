@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { default as ReactSelect } from "react-select";
 import { selectStyles } from '../../helper/styles';
 import PinterestSectionSelect from '../utils/PinterestSectionSelect';
+import { toggleRowCheckbox } from './toggleRowCheckbox';
 
 export default function Pinterest({ platform, data, boards,fetchSectionData,noSection,addProfileToggle,savedProfile,singlePinterestBoard,setProfileEditModal }) {
     let boardOptions = boards?.map((board) => {
@@ -47,7 +48,7 @@ export default function Pinterest({ platform, data, boards,fetchSectionData,noSe
                     <ul>
                       {boardOptions.map((board, board_index) => {
                         return (<li key={board_index}>
-                          <div className="item-content">
+                          <div className="item-content" onClick={toggleRowCheckbox}>
                             <h4 className="entry-title">{board?.label}</h4>
                             <div className="control pinterest-select">
                               <PinterestSectionSelect
@@ -63,6 +64,7 @@ export default function Pinterest({ platform, data, boards,fetchSectionData,noSe
                             </div>
                             <input
                                 type='checkbox'
+                                aria-label={board?.label}
                                 onChange={ (event) => {
                                   let selectedBoardSection = defaultSection.find((item) => item.board === board?.value)
                                   addProfileToggle(

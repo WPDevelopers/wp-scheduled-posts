@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { __ } from '@wordpress/i18n'
 import { handleImageError } from '../../helper/helper';
+import { toggleRowCheckbox } from './toggleRowCheckbox';
 
 export default function Twitter({ platform, data, addProfileToggle, savedProfile }) {
     const [isErrorMessage, setIsErrorMessage] = useState(false);
@@ -10,7 +11,7 @@ export default function Twitter({ platform, data, addProfileToggle, savedProfile
                 <ul>
                     {data.map((item, index) => (
                         <li key={index}>
-                            <div className='item-content'>
+                            <div className='item-content' onClick={toggleRowCheckbox}>
                                 <div className='entry-thumbnail'>
                                     <img 
                                         src={`${item?.thumbnail_url}`} 
@@ -24,6 +25,7 @@ export default function Twitter({ platform, data, addProfileToggle, savedProfile
                                 <div className='control'>
                                     <input
                                         type='checkbox'
+                                        aria-label={item?.name}
                                         onChange={(e) => {
                                             addProfileToggle(
                                                 item,

@@ -38,6 +38,16 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
     const [singlePinterestBoard,setSinglePinterestBoard] = useState('');
     const [isErrorMessage, setIsErrorMessage] = useState(false)
     const [savedProfileId, setSavedProfileId] = useState([]);
+    // Rows ticked in this window. Save needs at least one, or it would close
+    // and connect nothing while looking like it had worked (#163).
+    const [ticked, setTicked] = useState([]);
+    const [selectionError, setSelectionError] = useState(false);
+
+    const tick = (key) => {
+        setSelectionError(false);
+        setTicked((prev) => prev.includes(key) ? prev : [...prev, key]);
+    };
+    const untick = (key) => setTicked((prev) => prev.filter((k) => k !== key));
 
     let account_type = localStorage.getItem('account_type');
 
@@ -116,6 +126,8 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
         setProfileDataModal(false);
         // Otherwise the next time this window opens (e.g. editing a board) it shows the old error.
         setError("");
+        setSelectionError(false);
+        setTicked([]);
     };
     // Add linkedin profile
     const addProfileToggle = (item, index, e) => {
@@ -124,6 +136,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                 // @ts-ignore
                 if (!savedProfile || (savedProfile && savedProfile.length == 0)) {
                     setIsErrorMessage(false)
+                    tick(String(item.id));
                     if (!savedProfile.some((profile) => profile.id === item.id)) {
                         item.status = profileStatus;
                         setSavedProfile((prevItems) => [...prevItems, item]);
@@ -134,6 +147,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                     setIsErrorMessage(true)
                 }
             } else {
+                tick(String(item.id));
                 if ( savedProfile && !savedProfile.some((profile) => profile.id === item.id)) {
                     item.status = profileStatus;
                     // Update access token
@@ -174,7 +188,10 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
             }
         }else{
             setIsErrorMessage(false)
+            untick(String(item.id));
             setSavedProfile((prevItems) => prevItems.filter((prevItem) => prevItem.id !== item.id));
+            // Otherwise Save still runs the connect hooks for a row the author unticked.
+            setSavedProfileId((prevIds) => prevIds.filter((id) => id !== item.id));
         }
     }
 
@@ -213,11 +230,13 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
 
     const addPinterestProfileToggle = (item,defaultSection,event, board) => {
         const pinterestItem = { ...item, boards : pinterestBoards, defaultSection: defaultSection, default_board_name : board };
+        const boardKey = 'board:' + String(board?.value ?? '');
         if( event?.target?.checked ) {
             if (!allowsMultipleProfiles()) {
                 // @ts-ignore
                 if (!savedProfile || savedProfile === 'undefined' || (savedProfile && savedProfile.length == 0)) {
                     setIsErrorMessage(false)
+                    tick(boardKey);
                     pinterestItem.status = profileStatus;
                     setSavedProfile((prevItems) => [...prevItems, pinterestItem]);
                 } else {
@@ -225,6 +244,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                     setIsErrorMessage(true)
                 }
             } else {
+                tick(boardKey);
                 if ( savedProfile && !savedProfile.some((profile) => profile.default_board_name.value === pinterestItem.default_board_name.value)) {
                     pinterestItem.status = profileStatus;
                     setSavedProfile((prevItems) => [...prevItems, pinterestItem]);
@@ -246,6 +266,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
             setSelectedProfile( pinterestEditedItem );
         }else{
             setIsErrorMessage(false)
+            untick(boardKey);
             setSavedProfile((prevItems) => prevItems?.filter((prevItem) => prevItem.default_board_name.value !== pinterestItem.default_board_name.value));
         }
     }
@@ -312,6 +333,11 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
     };
 
     const addSavedProfile = (event, platform) => {
+        // Editing a stored Pinterest board has no rows to tick.
+        if (!singlePinterestBoard && ticked.length === 0) {
+            setSelectionError(true);
+            return;
+        }
         const { payload, targets } = renewalTargets();
         // Stay synchronous without a fresh grant: the board edit's Save sets its list right after this call.
         if (targets.length) {
@@ -329,11 +355,11 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
             path  : 'wp-scheduled-posts/v1/save-profile',
             method: 'POST',
             data  : { platform: platform, profiles : savedProfileId },
-        } ).then( ( res ) => {
-            if( res ) {
-                SweetAlertToaster().fire();
-            }
-        } );
+        } ).then( () => {
+            // The route answers with an empty body, so a resolved request is
+            // the success signal. Save only gets here with a row ticked.
+            SweetAlertToaster().fire();
+        } ).catch( () => {} );
 
     }
 
@@ -367,6 +393,13 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                 <div className="modalbody">
                     {isErrorMessage && (
                         <ProfileLimitNotice />
+                    )}
+                    {selectionError && (
+                        <div className='error-message wpsp-modal-selection-error' role='alert'>
+                            {type === 'pinterest'
+                                ? __('Select at least one board to connect.', 'wp-scheduled-posts')
+                                : __('Select at least one profile or page to connect.', 'wp-scheduled-posts')}
+                        </div>
                     )}
                     {error && (
                         <p className="wpsp-modal-error">{error}</p>
