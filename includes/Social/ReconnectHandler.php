@@ -542,33 +542,96 @@ class ReconnectHandler
         ];
     }
 
+    /**
+     * Tell the client the profile has to go through the consent screen again.
+     *
+     * The response carries no credentials. Anyone in the "Allow users" roles
+     * can reach this route, and the stored app_id / app_secret pair is the
+     * site owner's - for Bluesky it is the account's App Password and for
+     * Mastodon its access token. A manual reconnect sends the profile id to the
+     * authorisation step instead, which reads the pair back on the server (see
+     * app_credentials()).
+     */
     private static function authRequiredResponse($platform, $item, $reason = '')
     {
-        $shared_app_ids = self::shared_app_ids();
-
-        $app_id     = !empty($item['app_id']) ? $item['app_id'] : '';
-        $app_secret = !empty($item['app_secret']) ? $item['app_secret'] : '';
-
-        // Only these three ever offered the automatic button, so everything else
-        // is manual by construction no matter what the stored fields look like.
-        $is_automatic = isset($shared_app_ids[$platform])
-            && empty($app_secret)
-            && ($app_id === '' || $app_id === $shared_app_ids[$platform]);
+        // These two sign in with a password or token the author typed, not an
+        // OAuth consent screen, so there is no popup to send them through.
+        if (in_array($platform, self::CREDENTIAL_PLATFORMS, true)) {
+            return [
+                'success'     => true,
+                'reconnected' => false,
+                'needs_auth'  => true,
+                'platform'    => $platform,
+                'method'      => 'credentials',
+                'reason'      => $reason,
+                'message'     => __('Remove this profile and add it again with its current credentials.', 'wp-scheduled-posts'),
+            ];
+        }
 
         return [
             'success'     => true,
             'reconnected' => false,
             'needs_auth'  => true,
             'platform'    => $platform,
-            'method'      => $is_automatic ? 'automatic' : 'manual',
-            // The automatic route deliberately sends neither, so the server can
-            // fall back to the plugin's own app.
-            'app_id'      => $is_automatic ? '' : $app_id,
-            'app_secret'  => $is_automatic ? '' : $app_secret,
+            'method'      => self::is_automatic_reconnect($platform, $item) ? 'automatic' : 'manual',
             // Instagram's Unified Login dialog is opened by configuration.
             'config_id'   => !empty($item['config_id']) ? $item['config_id'] : '',
             'reason'      => $reason,
             'message'     => __('This connection has to be authorised again.', 'wp-scheduled-posts'),
+        ];
+    }
+
+    /**
+     * Platforms connected with credentials the author typed rather than OAuth.
+     */
+    const CREDENTIAL_PLATFORMS = ['bluesky', 'mastodon'];
+
+    /**
+     * Whether a profile runs on the plugin's own app rather than the author's.
+     *
+     * @param string $platform
+     * @param array  $item Stored profile.
+     * @return bool
+     */
+    private static function is_automatic_reconnect($platform, $item)
+    {
+        $shared_app_ids = self::shared_app_ids();
+
+        $app_id     = !empty($item['app_id']) ? (string) $item['app_id'] : '';
+        $app_secret = !empty($item['app_secret']) ? $item['app_secret'] : '';
+
+        // Only the platforms with a shared app ever offered the automatic
+        // button, so everything else is manual no matter what is stored.
+        return isset($shared_app_ids[$platform])
+            && empty($app_secret)
+            && ($app_id === '' || $app_id === $shared_app_ids[$platform]);
+    }
+
+    /**
+     * The stored app credentials a manual reconnect authorises with.
+     *
+     * Read here rather than sent by the client, so the secret never leaves the
+     * server. Only OAuth platforms qualify: for Bluesky and Mastodon the pair is
+     * the account login itself, and the connect step for those echoes it back.
+     *
+     * @param string $platform
+     * @param array  $item Only its id / __id are read.
+     * @return array{app_id:string,app_secret:string}|null Null when there is no such profile.
+     */
+    public static function app_credentials($platform, $item)
+    {
+        if (in_array($platform, self::CREDENTIAL_PLATFORMS, true)) {
+            return null;
+        }
+
+        $stored = self::stored_profile($platform, (array) $item);
+        if ($stored === null) {
+            return null;
+        }
+
+        return [
+            'app_id'     => !empty($stored['app_id']) ? (string) $stored['app_id'] : '',
+            'app_secret' => !empty($stored['app_secret']) ? (string) $stored['app_secret'] : '',
         ];
     }
 
