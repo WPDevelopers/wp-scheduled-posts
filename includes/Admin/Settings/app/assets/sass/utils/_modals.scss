@@ -1,3 +1,22 @@
+// A profile/page/board row in the "choose what to connect" picker (#163).
+// The whole row ticks its checkbox, so it reads as clickable, and a ticked
+// row is highlighted so the selection is obvious at a glance.
+@mixin wpsp-picker-row {
+  cursor: pointer;
+  transition: border-color .15s ease-in-out, background-color .15s ease-in-out;
+  &:hover {
+    border-color: #c3c4c7;
+  }
+  &:has(input[type=checkbox]:checked) {
+    border-color: #02AC6E;
+    background-color: rgba(2, 172, 110, .06);
+  }
+  // Pinterest's section dropdown keeps its own cursor.
+  .pinterest-select {
+    cursor: default;
+  }
+}
+
 img {
   max-width: 100%;
 }
@@ -711,6 +730,7 @@ img {
               border: 1px solid #ebeef5;
               padding: 8px 18px;
               border-radius: 4px;
+              @include wpsp-picker-row;
               @media screen and (max-width: 1439px) {
                 gap: 12px;
                 padding: 6px 14px;
@@ -787,6 +807,7 @@ img {
               border: 1px solid #ebeef5;
               padding: 8px 18px;
               border-radius: 4px;
+              @include wpsp-picker-row;
               @media screen and (max-width: 1439px) {
                 gap: 12px;
                 padding: 6px 14px;
@@ -898,10 +919,12 @@ img {
     line-height: 1.5;
   }
   input[type=checkbox], input[type=radio] {
-    border: 1px solid #D7DBDF;
+    // #8C8F94 is the WordPress admin checkbox border: 3.24:1 on white, where the
+    // old #D7DBDF was 1.39:1 and easy to miss (WCAG 1.4.11 asks for 3:1).
+    border: 1px solid #8C8F94;
     border-radius: 4px;
     background: #fff;
-    color: #D7DBDF;
+    color: #8C8F94;
     clear: none;
     cursor: pointer;
     display: inline-block;
@@ -919,7 +942,7 @@ img {
     transition: .05s border-color ease-in-out;
   }
   
-  input[type=checkbox]:focus, input[type=color]:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=datetime]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=radio]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, select:focus, textarea:focus {
+  input[type=color]:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=datetime]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, select:focus, textarea:focus {
     border-color: #D7DBDF;
     box-shadow: 0 0 0 1px #2271b1;
     outline: 2px solid transparent;
@@ -928,6 +951,18 @@ img {
     border-color: #D7DBDF;
   }
   
+  input[type=checkbox]:focus, input[type=radio]:focus {
+    border-color: #8C8F94;
+    box-shadow: none;
+    outline: none;
+  }
+  // Keyboard focus gets a ring, as in the WordPress admin.
+  input[type=checkbox]:focus-visible, input[type=radio]:focus-visible {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+  }
+
   input[type=checkbox]:checked::before {
     content: url(data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2020%2020%27%3E%3Cpath%20d%3D%27M14.83%204.89l1.34.94-5.81%208.38H9.02L5.78%209.67l1.34-1.25%202.57%202.4z%27%20fill%3D%27%23ffffff%27%2F%3E%3C%2Fsvg%3E);
     margin: -.05rem 0 0 -0.05rem;

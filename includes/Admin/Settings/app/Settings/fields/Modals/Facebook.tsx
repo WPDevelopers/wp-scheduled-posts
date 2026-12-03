@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import React, { useState } from 'react';
 import { handleImageError } from '../../helper/helper';
+import { toggleRowCheckbox } from './toggleRowCheckbox';
 export default function Facebook({ page, group, addProfileToggle,savedProfile }) {
     const [isErrorMessage, setIsErrorMessage] = useState(false);
     return (
@@ -12,7 +13,7 @@ export default function Facebook({ page, group, addProfileToggle,savedProfile })
                     )}
                     {page.map((item, index) => (
                         <li id={'facebook_page_' + index} key={index}>
-                            <div className='item-content'>
+                            <div className='item-content' onClick={toggleRowCheckbox}>
                                 <div className='entry-thumbnail'>
                                     <img 
                                         src={`${item?.thumbnail_url}`} 
@@ -26,6 +27,7 @@ export default function Facebook({ page, group, addProfileToggle,savedProfile })
                                 <div className='control'>
                                     <input
                                         type='checkbox'
+                                        aria-label={item?.name}
                                         onChange={(e) =>
                                             addProfileToggle(
                                                 item,
@@ -46,7 +48,7 @@ export default function Facebook({ page, group, addProfileToggle,savedProfile })
 
                     {group.map((item, index) => (
                         <li id={'facebook_group_' + index} key={index}>
-                            <div className='item-content'>
+                            <div className='item-content' onClick={toggleRowCheckbox}>
                                 <div className='entry-thumbnail'>
                                     <img
                                         src={item.thumbnail_url}
@@ -59,6 +61,7 @@ export default function Facebook({ page, group, addProfileToggle,savedProfile })
                                 <div className='control'>
                                     <input
                                         type='checkbox'
+                                        aria-label={item?.name}
                                         onChange={(e) =>
                                             addProfileToggle(
                                                 item,

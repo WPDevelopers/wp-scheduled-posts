@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import React from 'react'
 import { handleImageError } from '../../helper/helper';
+import { toggleRowCheckbox } from './toggleRowCheckbox';
 
 const PlatformProfileList = ( { profiles, addProfileToggle, savedProfile } ) => {    
     return (
@@ -12,7 +13,7 @@ const PlatformProfileList = ( { profiles, addProfileToggle, savedProfile } ) => 
                     )}
                     {profiles.map((item, index) => (
                         <li id={'wpsp_platform_profile_' + index} key={index}>
-                            <div className='item-content'>
+                            <div className='item-content' onClick={toggleRowCheckbox}>
                                 <div className='entry-thumbnail'>
                                     <img 
                                         src={`${item?.thumbnail_url}`} 
@@ -26,6 +27,7 @@ const PlatformProfileList = ( { profiles, addProfileToggle, savedProfile } ) => 
                                 <div className='control'>
                                     <input
                                         type='checkbox'
+                                        aria-label={item?.name}
                                         onChange={(e) =>
                                             addProfileToggle(
                                                 item,
