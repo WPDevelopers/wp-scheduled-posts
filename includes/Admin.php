@@ -823,8 +823,8 @@ class Admin
                     </div>
                     <div class="wpsp-el-accordion-item wpsp-el-accordion-item-twitter">
                         <div class="wpsp-el-accordion-header">
-                            <img src="<?php echo esc_url(WPSP_ASSETS_URI . '/images/twitter.svg') ?>"
-                                alt=""><span><?php echo esc_html('Twitter') ?></span>
+                            <img src="<?php echo esc_url(WPSP_ASSETS_URI . '/images/twitter-x.svg') ?>"
+                                alt=""><span><?php esc_html_e('X (Twitter)', 'wp-scheduled-posts'); ?></span>
                         </div>
                         <div class="wpsp-el-accordion-content">
                             <?php if (!empty($twitterIntegation) && !empty($twitterProfile)): ?>
