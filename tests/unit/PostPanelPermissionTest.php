@@ -156,6 +156,36 @@ class PostPanelPermissionTest extends TestCase {
 		$this->assertContains( self::SAVE_HOOK, PostStore::$firedActions );
 	}
 
+	// ── Editor sync ────────────────────────────────────────────────────────
+
+	public function test_a_never_saved_auto_draft_is_not_scheduled() {
+		$date = gmdate( 'Y-m-d H:i:s' );
+		PostStore::seed( self::POST_ID, 'auto-draft', $date, $date );
+		$this->asPublisher();
+		$response = $this->panel->save_settings( $this->request( array(
+			'is_scheduled'  => true,
+			'schedule_date' => $this->futureDate(),
+		) ) );
+
+		$this->assertSame( 400, $response->get_status() );
+		$this->assertSame( 'auto-draft', get_post_status( self::POST_ID ) );
+		$this->assertNotContains( self::SAVE_HOOK, PostStore::$firedActions );
+	}
+
+	public function test_scheduling_reply_tells_the_editor_the_new_status_and_date() {
+		$this->asPublisher();
+		$response = $this->panel->save_settings( $this->request( array(
+			'is_scheduled'  => true,
+			'schedule_date' => '2030-01-02T03:04:00',
+		) ) );
+
+		$data = $response->get_data()['data'];
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 'future', $data['post_status'] );
+		$this->assertSame( '2030-01-02 03:04:00', $data['post_date'] );
+		$this->assertSame( get_post( self::POST_ID )->post_date_gmt, $data['post_date_gmt'] );
+	}
+
 	// ── "Allow users" (card 84790) ──────────────────────────────────────────
 
 	public function test_panel_save_refuses_a_role_not_in_allow_users() {
