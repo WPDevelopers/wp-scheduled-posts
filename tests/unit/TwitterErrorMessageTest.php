@@ -43,13 +43,13 @@ class TwitterErrorMessageTest extends TestCase {
 	}
 
 	public function test_body_without_a_reason_gives_the_old_message() {
-		$this->assertSame( 'Twitter Connection Problem. error code: 500', Twitter::error_message( 500, null ) );
-		$this->assertSame( 'Twitter Connection Problem. error code: 500', Twitter::error_message( 500, (object) array( 'detail' => array( 'x' ) ) ) );
+		$this->assertSame( 'X (Twitter) Connection Problem. error code: 500', Twitter::error_message( 500, null ) );
+		$this->assertSame( 'X (Twitter) Connection Problem. error code: 500', Twitter::error_message( 500, (object) array( 'detail' => array( 'x' ) ) ) );
 	}
 
 	public function test_errors_that_are_not_a_list_give_the_old_message() {
-		$this->assertSame( 'Twitter Connection Problem. error code: 400', Twitter::error_message( 400, (object) array( 'errors' => (object) array( 'message' => 'Bad' ) ) ) );
-		$this->assertSame( 'Twitter Connection Problem. error code: 400', Twitter::error_message( 400, (object) array( 'errors' => 'Bad' ) ) );
+		$this->assertSame( 'X (Twitter) Connection Problem. error code: 400', Twitter::error_message( 400, (object) array( 'errors' => (object) array( 'message' => 'Bad' ) ) ) );
+		$this->assertSame( 'X (Twitter) Connection Problem. error code: 400', Twitter::error_message( 400, (object) array( 'errors' => 'Bad' ) ) );
 	}
 
 	public function test_markup_in_the_reason_is_stripped() {

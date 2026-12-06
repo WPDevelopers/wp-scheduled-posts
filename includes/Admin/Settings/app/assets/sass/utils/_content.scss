@@ -174,11 +174,12 @@
           &[data-key='layouts_twitter'] {
             span {
               &:before {
-                content: '\e91d';
-                font-size: 24px;
-                line-height: 1;
-                background: #fff;
-                color: #41a1f2;
+                width: 24px;
+                height: 24px;
+                line-height: 24px;
+                text-align: center;
+                content: url('../images/x-small.svg');
+                border-radius: 0;
               }
             }
             &.wprf-active-nav {
