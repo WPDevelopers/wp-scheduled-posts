@@ -591,6 +591,13 @@ namespace {
 		}
 	}
 
+	if ( ! function_exists( 'remove_action' ) ) {
+		function remove_action( $hook, $callback, $priority = 10 ) {
+			\WPSP\Tests\Stubs\HookStore::remove( $hook, $callback );
+			return true;
+		}
+	}
+
 	if ( ! function_exists( 'remove_all_filters' ) ) {
 		function remove_all_filters( $hook, $priority = false ) {
 			\WPSP\Tests\Stubs\HookStore::reset( $hook );
