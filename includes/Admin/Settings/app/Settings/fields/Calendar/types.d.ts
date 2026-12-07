@@ -53,6 +53,7 @@ export type PostType = {
 
 export type SidebarProps = {
     selectedPostType: Option[];
+    selectedAuthors: Option[];
     draftEvents: Array<PostType>;
     calendar: React.MutableRefObject<FullCalendar>;
     setDraftEvents: (posts: Array<PostType>) => void;

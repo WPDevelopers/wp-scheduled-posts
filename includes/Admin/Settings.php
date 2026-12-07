@@ -449,6 +449,7 @@ class Settings
                                     'schedule_time' => Helper::get_settings('calendar_schedule_time'),
                                     'start_of_week' => (int) get_option('start_of_week', 0),
                                     'rest_route' => '/wpscp/v1/calendar',
+                                    'can_filter_authors' => current_user_can('edit_others_posts'),
                                     'timeZone' => wp_timezone_string(),
                                     'post_types' => array_values(self::normalize_options(\WPSP\Helper::get_allow_post_types())),
                                 ]
