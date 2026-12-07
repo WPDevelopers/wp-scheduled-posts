@@ -186,6 +186,18 @@ class Calendar
 
         register_rest_route(
             'wpscp/v1',
+            '/authors',
+            array(
+                'methods'             => 'GET',
+                'callback'            => array($this, 'get_authors'),
+                'permission_callback' => function () {
+                    return current_user_can('edit_others_posts');
+                },
+            )
+        );
+
+        register_rest_route(
+            'wpscp/v1',
             '/scf-fields',
             array(
                 'methods'             => 'GET',
@@ -268,6 +280,49 @@ class Calendar
         return rest_ensure_response($fields);
     }
 
+    /**
+     * Authors for the Calendar's author filter: users who can write posts, by name, 20 a page.
+     * @param \WP_REST_Request $request
+     */
+    public function get_authors($request) {
+        $args = array(
+            'capability' => array('edit_posts'),
+            'orderby'    => 'display_name',
+            'order'      => 'ASC',
+            'number'     => 20,
+            'paged'      => max(1, absint($request->get_param('page'))),
+            'fields'     => array('ID', 'display_name'),
+        );
+        $search = trim(sanitize_text_field((string) $request->get_param('search')));
+        if ($search !== '') {
+            $args['search']         = '*' . $search . '*';
+            $args['search_columns'] = array('display_name', 'user_login', 'user_nicename');
+        }
+        $authors = array();
+        foreach (get_users($args) as $user) {
+            $authors[] = array(
+                'value' => (int) $user->ID,
+                'label' => $user->display_name,
+            );
+        }
+        return rest_ensure_response($authors);
+    }
+
+    /**
+     * The authors a Calendar request may show; empty means everyone.
+     * @param \WP_REST_Request $request
+     * @return int[]
+     */
+    public function get_author_filter($request) {
+        // Without edit_others_posts a user only ever sees their own posts.
+        if (!current_user_can('edit_others_posts')) {
+            return array(get_current_user_id());
+        }
+        $authors = $request->get_param('author');
+        $authors = is_array($authors) ? $authors : (empty($authors) ? array() : explode(',', (string) $authors));
+        return array_values(array_unique(array_filter(array_map('absint', $authors))));
+    }
+
     // Define the callback function for the custom route
     public function get_draft_posts( $request ) {
         // Get the query parameters from the request
@@ -299,9 +354,9 @@ class Calendar
             'paged'          => $page,
         );
 
-        // Add author restriction for non-admin users
-        if (!current_user_can('edit_others_posts')) {
-            $query_args['author'] = get_current_user_id();
+        $authors = $this->get_author_filter($request);
+        if (!empty($authors)) {
+            $query_args['author__in'] = $authors;
         }
 
         // Create a new WP_Query object with the parameters
@@ -448,11 +503,11 @@ class Calendar
             'tax_query' => $this->get_tax_query($taxonomies),
         );
 
-        // Add author restriction for non-admin users
-        if (!current_user_can('edit_others_posts')) {
-            $query_args['author'] = get_current_user_id();
+        $authors = $this->get_author_filter($request);
+        if (!empty($authors)) {
+            $query_args['author__in'] = $authors;
         }
-        
+
         // query
         $query_1 = new \WP_Query($query_args);
         $posts_1 = $query_1->get_posts();
@@ -460,16 +515,20 @@ class Calendar
         $post_type_placeholders = implode(',', array_fill(0, count($post_type), '%s'));
         $tax_join = '';
         $tax_where = '';
-        if(!empty($tax_query)){
-            $_tax_query = new \WP_Tax_Query($tax_query);
+        if(!empty($query_args['tax_query'])){
+            $_tax_query = new \WP_Tax_Query($query_args['tax_query']);
             $_tax_query = $_tax_query->get_sql( $wpdb->posts, 'ID');
             if(!empty($_tax_query)){
                 $tax_join  = $_tax_query['join'];
                 $tax_where = $_tax_query['where'];
             }
         }
+        $author_where = '';
+        if (!empty($authors)) {
+            $author_where = "AND $wpdb->posts.post_author IN (" . implode(',', array_map('absint', $authors)) . ')';
+        }
         $query = $wpdb->prepare( "
-            SELECT $wpdb->posts.*
+            SELECT DISTINCT $wpdb->posts.*
             FROM $wpdb->posts
             INNER JOIN $wpdb->postmeta ON ( $wpdb->posts.ID = $wpdb->postmeta.post_id )
             $tax_join
@@ -477,6 +536,7 @@ class Calendar
                 ( $wpdb->postmeta.meta_key = '_wpscp_schedule_republish_date' AND CONVERT($wpdb->postmeta.meta_value, DATE) BETWEEN %s AND %s )
             )
             $tax_where
+            $author_where
             AND $wpdb->posts.post_type IN ($post_type_placeholders)
             AND $wpdb->posts.post_status = 'publish'
         ", $first_day, $last_day, ...$post_type );
@@ -487,7 +547,7 @@ class Calendar
 
         $allData = $this->calendar_view($posts_1, $allData);
         $allData = $this->calendar_view($posts_2, $allData, true);
-        $allData = $this->advanced_scheduled_view($post_type, $allData);
+        $allData = $this->advanced_scheduled_view($post_type, $allData, $authors, $query_args['tax_query']);
         return $allData;
     }
 
@@ -517,7 +577,7 @@ class Calendar
         return $formatted_terms;
     }
 
-    protected function advanced_scheduled_view( $post_type, $allData ) {
+    protected function advanced_scheduled_view( $post_type, $allData, $authors = array(), $tax_query = array() ) {
         $args = array(
             'post_type'      => $post_type,
             'post_status'    => 'publish',
@@ -527,8 +587,12 @@ class Calendar
                     'compare' => 'EXISTS',
                 ),
             ),
+            'tax_query'         => $tax_query,
             'posts_per_page'    => -1,
         );
+        if ( ! empty( $authors ) ) {
+            $args['author__in'] = $authors;
+        }
         $posts = new \WP_Query($args);
         if ($posts->have_posts()) {
             while ($posts->have_posts()) {

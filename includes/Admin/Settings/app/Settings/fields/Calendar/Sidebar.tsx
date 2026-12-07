@@ -8,7 +8,7 @@ import { getValues } from "./Helpers";
 import { ModalProps, PostType, SidebarProps } from "./types";
 
 const Sidebar = (
-  { selectedPostType, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postType, schedule_time, onSubmit }: SidebarProps,
+  { selectedPostType, selectedAuthors, draftEvents: posts, setDraftEvents: setPosts, calendar, getPostTypeColor, postType, schedule_time, onSubmit }: SidebarProps,
   draggableRef: MutableRefObject<HTMLDivElement>
 ) => {
   const [optionSelected, setOptionSelected] = useState([]);
@@ -21,9 +21,12 @@ const Sidebar = (
   const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
   const [newPosts, setNewPosts] = useState<PostType[]>([]);
   const postsPerPage = 10;
+  const lastRequest = useRef(0);
 
   const fetchPosts = async (pageNum: number, force = false) => {
-    if (loading || (!hasMore && !force)) return;
+    // A filter change (force) must not be dropped while an older request is still loading.
+    if ((loading && !force) || (!hasMore && !force)) return;
+    const requestId = ++lastRequest.current;
     
     setLoading(true);
     const query = {
@@ -31,6 +34,7 @@ const Sidebar = (
       post_status: ["draft", "pending"],
       posts_per_page: postsPerPage,
       taxonomy: optionSelected,
+      author: getValues(selectedAuthors),
       page: pageNum,
     };
 
@@ -40,6 +44,8 @@ const Sidebar = (
         path: "/wpscp/v1/posts",
         data: query,
       });
+      // Only the latest request may fill the list.
+      if (requestId !== lastRequest.current) return;
 
       if (data.length < postsPerPage) {
         setHasMore(false);
@@ -56,7 +62,7 @@ const Sidebar = (
     } catch (error) {
       console.error("Error fetching posts:", error);
     } finally {
-      setLoading(false);
+      if (requestId === lastRequest.current) setLoading(false);
     }
   };
 
@@ -107,7 +113,7 @@ const Sidebar = (
     setPage(1);
     setHasMore(true);
     fetchPosts(1, true);
-  }, [optionSelected]);
+  }, [optionSelected, selectedAuthors]);
 
   const onSubmitHandler = (data: PostType, oldData?: PostType) => {
     // Only add to newPosts if it's a newly created post (not edited)

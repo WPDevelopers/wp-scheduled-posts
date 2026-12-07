@@ -16,6 +16,7 @@ import classNames from "classnames";
 import { useBuilderContext } from "quickbuilder";
 import "../../assets/sass/utils/_calendar.scss";
 import CategorySelect from "./Calendar/Category";
+import AuthorSelect from "./Calendar/AuthorSelect";
 import { ModalContent } from "./Calendar/EditPost";
 import PostCard from "./Calendar/EventRender";
 import { getEndDate, getTimeZone, getValues } from "./Calendar/Helpers";
@@ -54,6 +55,7 @@ export default function Calendar(props) {
     addAllOption(props.post_types)
   );
   const [selectedCategories, setSelectedCategories] = useState<Option[]>([]);
+  const [selectedAuthors, setSelectedAuthors] = useState<Option[]>([]);
 
   const MyWrapperComponent = ({ children, ...rest }) => {
     return React.cloneElement(children, { ...rest });
@@ -86,6 +88,7 @@ export default function Calendar(props) {
     const data = {
       post_type: props.postType ? [props.postType] : getValues(selectedPostType),
       taxonomy: getValues(selectedCategories, true),
+      author: getValues(selectedAuthors),
       activeStart,
       activeEnd,
     };
@@ -111,7 +114,7 @@ export default function Calendar(props) {
     updateSize();
 
     getEvents();
-  }, [selectedPostType, selectedCategories]);
+  }, [selectedPostType, selectedCategories, selectedAuthors]);
 
   useEffect(() => {
     if ("layout_calendar" === props.context?.config.active) {
@@ -183,6 +186,7 @@ export default function Calendar(props) {
                   setSelectedCategories([...value]);
                 }}
               />
+              {props.can_filter_authors && <AuthorSelect onChange={setSelectedAuthors} />}
             </div>
             <div className="middle">
               {/* calendar dropdown */}
@@ -425,6 +429,7 @@ export default function Calendar(props) {
               ref={RefSidebar}
               calendar={calendar}
               selectedPostType={selectedPostType}
+              selectedAuthors={selectedAuthors}
               draftEvents={draftEvents}
               setDraftEvents={setDraftEvents}
               getPostTypeColor={getPostTypeColor}
