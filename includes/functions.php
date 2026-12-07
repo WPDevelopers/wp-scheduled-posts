@@ -173,14 +173,26 @@ if (!function_exists('wpscp_scheduled_post_menu')) {
  * @since 1.0.0
  */
 if (!function_exists('wpscp_prevent_future_type')) {
-	function wpscp_prevent_future_type($post_data)
+	function wpscp_prevent_future_type($post_data, $postarr = array())
 	{
+		// The form's choices belong to the edited post only, not to other posts saved in this request.
+		$post_id = isset($postarr['ID']) ? (int) $postarr['ID'] : 0;
+		if (!$post_id || !isset($_POST['post_ID']) || (int) $_POST['post_ID'] !== $post_id) {
+			return $post_data;
+		}
 		if (isset($_POST['prevent_future_post']) && $_POST['prevent_future_post'] == true) {
 			if ($post_data['post_status'] == 'future') {
 				$post_data['post_status'] = 'publish';
 				if(isset($_POST['date_type']) && $_POST['date_type'] == 'current'){
 					$post_data['post_date'] = current_time( 'mysql' );
 					$post_data['post_date_gmt'] = current_time( 'mysql', 1 );
+				} else {
+					// Save the intent once the post is saved, so the next Update keeps it published.
+					add_action('wp_insert_post', function ($id, $post) use ($post_id) {
+						if ((int) $id === $post_id && 'publish' === $post->post_status) {
+							update_post_meta($post_id, 'prevent_future_post', $post->post_date);
+						}
+					}, 10, 2);
 				}
 				remove_action('future_post', '_future_post_hook');
 			}
@@ -236,7 +248,7 @@ if (!function_exists('wpscp_prevent_future_post_markup')) {
 if (!function_exists('wpscp_submit_box_future_post')) {
 	function wpscp_submit_box_future_post()
 	{
-		add_filter('wp_insert_post_data', 'wpscp_prevent_future_type');
+		add_filter('wp_insert_post_data', 'wpscp_prevent_future_type', 10, 2);
 		if (isset($_GET['action']) && $_GET['action'] == 'edit' && \WPSP\Helper::get_settings('show_publish_post_button') == true) {
 			add_action('post_submitbox_misc_actions', 'wpscp_prevent_future_post_markup');
 		}
