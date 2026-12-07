@@ -2,7 +2,7 @@
 Contributors: wpdevteam, Asif2BD, re_enter_rupok, priyomukul, shajalal, alimuzzamanalim, mszaman, mdnahidhasan
 Tags: social media scheduler, social media auto post, post schedule, schedule calendar, auto scheduler
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 5.4.1
 License: GPLv3 or later
