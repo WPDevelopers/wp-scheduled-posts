@@ -237,6 +237,14 @@ class PostPanel {
             ], 400 );
         }
 
+        // A never-saved post is an empty "Auto Draft"; scheduling it would publish and share it.
+        if ( $is_scheduled && ! empty( $schedule_date ) && 'auto-draft' === $post->post_status ) {
+            return new \WP_REST_Response( [
+                'success' => false,
+                'message' => __( 'Save the post as a draft first, then schedule it.', 'wp-scheduled-posts' ),
+            ], 400 );
+        }
+
         // ── Free feature: schedule_date ───────────────────────────────────────
         if ( $is_scheduled && ! empty( $schedule_date ) ) {
             // A date with a time zone (e.g. "…Z") is turned into site time; a plain one already is (6831).
@@ -280,9 +288,17 @@ class PostPanel {
          */
         do_action( 'schedulepress_after_free_settings_save', $post_id, $request );
 
+        // The editor did not make this change, so the panel passes the result on to it.
+        $saved = get_post( $post_id );
+
         return new \WP_REST_Response( [
             'success' => true,
             'message' => __( 'Settings saved successfully.', 'wp-scheduled-posts' ),
+            'data'    => [
+                'post_status'   => $saved ? $saved->post_status : '',
+                'post_date'     => $saved ? $saved->post_date : '',
+                'post_date_gmt' => $saved ? $saved->post_date_gmt : '',
+            ],
         ], 200 );
     }
 
