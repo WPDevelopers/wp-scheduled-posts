@@ -209,3 +209,52 @@
     }
   }
 }
+
+// Click-to-play placeholder for the walkthrough videos.
+.wprf-video .wprf-video-play {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #1b1b50;
+  color: #fff;
+  cursor: pointer;
+  &:hover .wprf-video-play-icon,
+  &:focus-visible .wprf-video-play-icon {
+    background: #6c62ff;
+  }
+  &:focus-visible {
+    outline: 2px solid #6c62ff;
+    outline-offset: 2px;
+  }
+  .wprf-video-play-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    position: relative;
+    transition: background 0.15s;
+    &::after {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: 20px;
+      border-style: solid;
+      border-width: 12px 0 12px 20px;
+      border-color: transparent transparent transparent #fff;
+    }
+  }
+  .wprf-video-play-text {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .wprf-video-play-note {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+}
