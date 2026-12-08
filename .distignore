@@ -51,7 +51,6 @@ includes/Admin/Settings/node_modules
 includes/Admin/Settings/assets/icon/demo-files
 includes/Admin/Settings/assets/icon/demo.html
 includes/Admin/Settings/app
-includes/Admin/Settings/**/admin.js.LICENSE.txt
 assets/sass
 .prettierignore
 .prettierrc.json
@@ -65,7 +64,6 @@ vendor/wpdevelopers/*demo
 vendor/*.yml
 vendor/*.cache
 vendor/*.xml
-vendor/**/LICENSE
 vendor/**/build-phar.sh
 vendor/priyomukul/vendor
 vendor/priyomukul/.editorconfig

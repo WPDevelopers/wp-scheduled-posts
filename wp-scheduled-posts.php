@@ -75,14 +75,6 @@ final class WPSP
 				add_action('admin_notices', [$this, 'wpsp_fail_pro_version'], 52);
 			}
 
-			if ($this->check_pro_compatibility()) {
-				if (!is_plugin_active($this->basename) && $this->check_pro_compatibility('4.3.3', '=')) {
-					if (!get_option('wpsp_activated_pro_once')) {
-						activate_plugins($this->basename);
-						add_option('wpsp_activated_pro_once', true, false);
-					}
-				}
-			}
 			$this->set_global_settings();
 		});
 
