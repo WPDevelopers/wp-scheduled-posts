@@ -14,7 +14,7 @@ Social media scheduler & auto post for WordPress. Schedule posts on a visual cal
 
 ### Social Media Scheduler & Auto Post For WordPress - Schedule, Organize, & Auto Share Blog Posts
 
-Automate your content workflow with [SchedulePress](https://wpdeveloper.com/plugins/wp-scheduled-posts/). Take a glance at your content planning with a drag-and-drop, visual Schedule Calendar, Auto Scheduler, Manual Scheduler, handle missed schedules easily & more. Use it as your social media scheduler and social media auto post tool, and automatically share your posts on the following social media platforms:
+Automate your content workflow with [SchedulePress](https://wpdeveloper.com/plugins/wp-scheduled-posts/). Take a glance at your content planning with a drag-and-drop, visual Schedule Calendar & more; Auto Scheduler, Manual Scheduler and missed schedule handling come with [PRO]. Use it as your social media scheduler and social media auto post tool, and automatically share your posts on the following social media platforms:
 
 -   Facebook
 -   X (Twitter)
@@ -86,8 +86,8 @@ https://youtu.be/K8zP6fTOneg
 SchedulePress is fully compatible with Elementor. You can manage your [WordPress post scheduling from the Elementor editor](https://wpdeveloper.com/docs/schedule-posts-from-elementor/). Check out what you can do more with this SchedulePress & Elementor powerful integration:
 
 -   Schedule WordPress content directly from the Elementor editor panel.
--   Unpublish posts that no longer need to be live on your website.
--   Republish published posts easily from your Elementor editor panel.
+-   Unpublish posts that no longer need to be live on your website. [PRO]
+-   Republish published posts easily from your Elementor editor panel. [PRO]
 -   Modular control panel to enable or disable scheduling from Elementor.
 
 
@@ -188,13 +188,13 @@ SchedulePress connects to the services below only for the features you set up. N
 
 = SchedulePress OAuth service =
 
-When you connect a social profile, the social network sends you back to your site through SchedulePress's OAuth service at `api.schedulepress.com`. If you connect with SchedulePress's own apps instead of your own app credentials, the service also exchanges the authorization code for an access token and renews that token before it expires. It receives the authorization code or refresh token, the app ID, the network's name and your site's address (so it can send you back), and it returns the token to your site.
+When you connect a social profile, the social network sends you back to your site through SchedulePress's OAuth service. With your own app credentials this is `api.schedulepress.com`. With one-click connect (SchedulePress's own apps) it is `devapi.schedulepress.com`, which also exchanges the authorization code for an access token and renews that token before it expires. It receives the authorization code or refresh token, the app ID, the network's name and your site's address (so it can send you back), and it returns the token to your site.
 
 Provided by WPDeveloper: [Terms and conditions](https://wpdeveloper.com/terms-and-conditions/), [Privacy policy](https://schedulepress.com/privacy-policy/).
 
 = OpenAI =
 
-The "Write With AI" caption tool uses your own OpenAI API key. When you generate captions, it sends the post's title, link and the first 1,500 characters of its text, together with the networks you picked and your caption settings and instructions, to OpenAI (`api.openai.com`). Saving or testing the key also calls OpenAI to check it. Nothing is sent unless you add a key and use the tool.
+The "Write With AI" caption tool uses your own OpenAI API key. When you generate captions, it sends the post's title, link and the first 1,500 characters of its text, together with the networks you picked and your caption settings and instructions, to OpenAI (`api.openai.com`). Saving or testing the key also calls OpenAI to check it. A connected AI assistant (see the MCP section above) can ask for the same caption suggestions, which sends the same data. Nothing is sent unless you add a key and use the tool or the assistant asks.
 
 [OpenAI Services Agreement](https://openai.com/policies/services-agreement/), [Privacy policy](https://openai.com/policies/privacy-policy/).
 
@@ -202,21 +202,27 @@ The "Write With AI" caption tool uses your own OpenAI API key. When you generate
 
 When you connect a profile, SchedulePress asks the network for the account's name, picture and pages or boards, and keeps the access token on your site. When a post is published (on schedule, right away or with Share Now), SchedulePress sends the share text built from your template (title, excerpt or content, link and hashtags) and the featured image or social banner to each profile you turned on. Tokens are renewed with the network directly or through the SchedulePress OAuth service above.
 
-* Facebook, Instagram and Threads, by Meta (`graph.facebook.com`, `graph.instagram.com`, `graph.threads.net`): [Meta Terms of Service](https://www.facebook.com/terms.php), [Instagram Terms of Use](https://help.instagram.com/581066165581870), [Meta Platform Terms](https://developers.facebook.com/terms/), [Meta Privacy Policy](https://www.facebook.com/privacy/policy/)
+* Facebook, Instagram and Threads, by Meta (`graph.facebook.com`, `graph.instagram.com`, `api.instagram.com`, `graph.threads.net`): [Meta Terms of Service](https://www.facebook.com/terms.php), [Instagram Terms of Use](https://help.instagram.com/581066165581870), [Meta Platform Terms](https://developers.facebook.com/terms/), [Meta Privacy Policy](https://www.facebook.com/privacy/policy/)
 * X (Twitter) (`api.twitter.com`, `upload.twitter.com`): [Terms of Service](https://x.com/en/tos), [Privacy policy](https://x.com/en/privacy)
 * LinkedIn (`api.linkedin.com`, `www.linkedin.com`): [User Agreement](https://www.linkedin.com/legal/user-agreement), [Privacy policy](https://www.linkedin.com/legal/privacy-policy)
 * Pinterest (`api.pinterest.com`): [Terms of Service](https://policy.pinterest.com/en/terms-of-service), [Privacy policy](https://policy.pinterest.com/en/privacy-policy)
 * Medium (`api.medium.com`): [Terms of Service](https://policy.medium.com/medium-terms-of-service-9db0094a1e0f), [Privacy policy](https://policy.medium.com/medium-privacy-policy-f03bf92035c9)
-* Bluesky (`bsky.social`): [Terms of Service](https://bsky.social/about/support/tos), [Privacy policy](https://bsky.social/about/support/privacy-policy)
+* Bluesky (`bsky.social`, or the server your account is hosted on if you enter one): [Terms of Service](https://bsky.social/about/support/tos), [Privacy policy](https://bsky.social/about/support/privacy-policy)
 * Mastodon (the server you connect, `mastodon.social` by default): that server's own terms and privacy policy, for example [mastodon.social Terms of Service](https://mastodon.social/terms-of-service) and [Privacy policy](https://mastodon.social/privacy-policy)
 
 = Usage tracking (opt-in) =
 
-Only if you allow it in the admin notice, SchedulePress sends WPDeveloper (`app.wpdeveloper.com`) your site's address and name, your WordPress, PHP and plugin versions, language, active and inactive plugins, theme and admin email address, at most once a day. When an opted-in site deactivates SchedulePress, the same details are sent once more.
+Only if you allow it in the admin notice, SchedulePress sends WPDeveloper (`app.wpdeveloper.com`) your site's address and name, your WordPress, PHP and plugin versions, language, character set and text direction, whether it is a multisite, the web server software, the tracker file's path on your server, active and inactive plugins, theme name and version, and the admin email address, at most once a day. When an opted-in site deactivates SchedulePress, the same details are sent once more.
 
 If you haven't allowed tracking and you submit the optional feedback form when deactivating, only your answer is sent. Skipping the form sends nothing.
 
 [Terms and conditions](https://wpdeveloper.com/terms-and-conditions/), [Privacy policy](https://wpdeveloper.com/privacy-policy/).
+
+= YouTube =
+
+The Scheduling Hub settings show two walkthrough videos. Nothing loads until you click play. Then the video loads from YouTube (`www.youtube-nocookie.com`), which receives your IP address and browser details.
+
+[YouTube Terms of Service](https://www.youtube.com/t/terms), [Google Privacy Policy](https://policies.google.com/privacy).
 
 == Source code ==
 
@@ -249,7 +255,7 @@ You are good to go!
 
 = Can I Share Scheduled Posts on Social Media? =
 
-Yes, you can share scheduled posts on social media by using [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) that offer integrations with the most popular Social Media platforms, [Facebook](https://wpdeveloper.com/docs/share-scheduled-posts-facebook/) & [Twitter](https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/), [LinkedIn](https://wpdeveloper.com/docs/share-wordpress-posts-on-linkedin/), [Pinterest](https://wpdeveloper.com/docs/wordpress-posts-on-pinterest/), [Instagram](https://wpdeveloper.com/docs/share-scheduled-wordpress-posts-on-instagram/), [Medium](https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-medium/), [Threads](https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-threads/) and [Google Business Profile](https://wpdeveloper.com/docs/share-wordpress-posts-on-google-business-profile/). SchedulePress also shares to Bluesky and Mastodon. By simply connecting SchedulePress with your Facebook, Twitter, LinkedIn, Pinterest, Instagram, Medium, Threads, Bluesky, Mastodon or Google Business Profile Account, your scheduled posts will be automatically shared on the respective platforms.
+Yes, you can share scheduled posts on social media by using [SchedulePress](https://wordpress.org/plugins/wp-scheduled-posts/) that offer integrations with the most popular Social Media platforms, [Facebook](https://wpdeveloper.com/docs/share-scheduled-posts-facebook/) & [Twitter](https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/), [LinkedIn](https://wpdeveloper.com/docs/share-wordpress-posts-on-linkedin/), [Pinterest](https://wpdeveloper.com/docs/wordpress-posts-on-pinterest/), [Instagram](https://wpdeveloper.com/docs/share-scheduled-wordpress-posts-on-instagram/), [Medium](https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-medium/), [Threads](https://wpdeveloper.com/docs/automatically-share-wordpress-posts-on-threads/) and [Google Business Profile](https://wpdeveloper.com/docs/share-wordpress-posts-on-google-business-profile/) [PRO]. SchedulePress also shares to Bluesky and Mastodon. By simply connecting SchedulePress with your Facebook, Twitter, LinkedIn, Pinterest, Instagram, Medium, Threads, Bluesky, Mastodon or Google Business Profile [PRO] account, your scheduled posts will be automatically shared on the respective platforms.
 
 You can check out the step-by-step visual guide to sharing your content on multiple social media [sites](https://wpdeveloper.com/wordpress-auto-social-sharing/) using SchedulePress [here](https://wpdeveloper.com/docs/share-scheduled-posts-on-social-media/).
 
