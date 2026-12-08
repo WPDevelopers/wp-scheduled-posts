@@ -607,7 +607,6 @@ class Helper
     public static function get_access_token($type, $platformKey, $access_token = null)
     {
         $wpsp_settings_v5 = self::wpsp_settings_v5();
-        $token        = [];
         $platformOptions = [
             'facebook'  => WPSCP_FACEBOOK_OPTION_NAME,
             'twitter'   => WPSCP_TWITTER_OPTION_NAME,
@@ -617,22 +616,16 @@ class Helper
 
         $opt_name = isset($platformOptions[$type]) ? $platformOptions[$type] : '';
         if(empty($wpsp_settings_v5->{$opt_name}[$platformKey])) return $access_token;
-        $profile  = &$wpsp_settings_v5->{$opt_name}[$platformKey];
+        $profile  = $wpsp_settings_v5->{$opt_name}[$platformKey];
 
         if(isset($profile->expires_in, $profile->rt_expires_in) && $profile->expires_in < time() && $profile->rt_expires_in > time()){
-            $refresh_token_url = add_query_arg([
-                'type'          => $type,
-                'refresh_token' => $profile->refresh_token,
-            ], $profile->redirectURI);
-
-            $response = wp_remote_get($refresh_token_url, ['sslverify' => false]);
-
-            if (!is_wp_error($response)) {
-                $body                  = wp_remote_retrieve_body($response);
-                $token                 = json_decode($body);
-                $profile->access_token = $token->access_token;
-                $profile->expires_in   = time() + $token->expires_in;
-                update_option(WPSP_SETTINGS_NAME, json_encode($wpsp_settings_v5));
+            // Same renewal as the Reconnect button and the daily check.
+            $result = \WPSP\Social\ReconnectHandler::renew($type, (array) $profile);
+            if (!empty($result['reconnected'])) {
+                $fresh = self::wpsp_settings_v5();
+                if (!empty($fresh->{$opt_name}[$platformKey]->access_token)) {
+                    return $fresh->{$opt_name}[$platformKey]->access_token;
+                }
             }
         }
 
