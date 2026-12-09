@@ -411,6 +411,17 @@ Pro answers the old checkpoint as before, so nothing is hooked twice.
 
 Pro must be released as 5.4.1 or newer, the same day as Free or before.
 
+### Republish share
+
+Republish is a Pro feature, but each of the nine Free sharers used to listen on
+Pro's cron `wpscp_pro_schedule_republish_share` with its own copy of its share
+loop. Those handlers are gone. Pro's `Social\RepublishShare` listens on its cron
+(when "Active Republish Social Share" is on) and runs Free's share event of each
+network, `Social::SHARE_EVENT_HOOKS`, the same events a scheduled publish runs.
+Nothing new in Free. With an older Free, which still has the handlers, Pro stays
+dormant; with Pro 5.4.0 a republished post is not shared again until Pro is
+updated (Free shows "update Pro").
+
 ### Kept in Free on purpose
 
 Display of stored or returned data, with no rule in it: the Page list in the

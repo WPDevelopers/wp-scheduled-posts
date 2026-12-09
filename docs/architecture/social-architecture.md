@@ -52,7 +52,7 @@ One class per network lives in [../../includes/Social/](../../includes/Social/),
 Each platform class follows the same shape:
 
 - **`__construct()`** reads its slice of the `social_templates` setting (template structure, content type/source, character limit, "show meta", "category as tags", etc.) so those values are available to every share.
-- **`instance()`** registers the `wpsp_publish_future_post` handler and its own cron action, and conditionally adds the Pro republish hook (`wpscp_pro_schedule_republish_share`) when `is_republish_social_share` is enabled.
+- **`instance()`** registers the `wpsp_publish_future_post` handler and its own cron action (listed in `Social::SHARE_EVENT_HOOKS`). Pro's republish share runs these same share events on its own cron; Free has no republish code.
 - **`get_share_content_args()`** assembles title/description/link/tags for the post.
 - **`remote_post()`** performs the authenticated API call using the platform SDK.
 - **`socialMediaInstantShare()`** is the Share-Now path invoked by `InstantShare`.

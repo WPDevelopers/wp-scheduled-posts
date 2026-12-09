@@ -69,13 +69,13 @@ Key members:
 | Member | Responsibility |
 |--------|----------------|
 | `__construct()` | Read `Helper::get_settings('social_templates')->bluesky` (template_structure, is_category_as_tags, content_source, note_limit=300, post_share_limit, is_show_post_thumbnail). |
-| `instance()` | `add_action('wpsp_publish_future_post', 'wpsp_bluesky_post_event')`; schedule `wpsp_bluesky_post`; `schedule_republish_social_share_hook()`. |
+| `instance()` | `add_action('wpsp_publish_future_post', 'wpsp_bluesky_post_event')`; schedule `wpsp_bluesky_post`. |
 | `create_session($pds,$id,$pw)` | POST `com.atproto.server.createSession` → `{did, accessJwt}`. Uses `Helper::wpsp_curl()`. |
 | `upload_blob($pds,$jwt,$file)` | POST raw image bytes to `com.atproto.repo.uploadBlob` → blob ref. |
 | `build_facets($text)` | Regex URLs → richtext `app.bsky.richtext.facet#link` with UTF‑8 **byte** offsets (clickable links). |
 | `get_share_content_args($post_id)` | Build text + resolve image (custom social image → featured → request fallback). |
 | `remote_post(...)` | Apply the standard guards, create session, build the `app.bsky.feed.post` record, POST `com.atproto.repo.createRecord`, save log. |
-| `wpsp_bluesky_post`, `wpscp_republish_bluesky_post` | Loop `Helper::get_social_profile(WPSCP_BLUESKY_OPTION_NAME)` and call `remote_post()`. |
+| `wpsp_bluesky_post` | Loop `Helper::get_social_profile(WPSCP_BLUESKY_OPTION_NAME)` and call `remote_post()`. Pro's republish share runs this same event, so a new network adds its event hook to `Social::SHARE_EVENT_HOOKS`. |
 | `socialMediaInstantShare(...)` | Wrapper that returns a JSON response for the "Share Now" AJAX. |
 
 **The standard guards every `remote_post()` must apply** (copied from Twitter/Medium):
