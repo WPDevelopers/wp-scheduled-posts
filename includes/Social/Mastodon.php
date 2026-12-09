@@ -65,19 +65,6 @@ class Mastodon
     {
         add_action('wpsp_publish_future_post', array($this, 'wpsp_mastodon_post_event'), 20, 1);
         add_action('wpsp_mastodon_post', array($this, 'wpsp_mastodon_post'), 10, 1);
-        // republish hook
-        $this->schedule_republish_social_share_hook();
-    }
-
-    /**
-     * Schedule Republish Social Share
-     * @return void
-     */
-    public function schedule_republish_social_share_hook()
-    {
-        if (\WPSP\Helper::get_settings('is_republish_social_share')) {
-            add_action('wpscp_pro_schedule_republish_share', array($this, 'wpscp_republish_mastodon_post'), 15, 1);
-        }
     }
 
     /**
@@ -491,18 +478,6 @@ class Mastodon
             );
         }
         return;
-    }
-
-    /**
-     * Republish hook.
-     */
-    public function wpscp_republish_mastodon_post($post_id)
-    {
-        $dont_share = get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true);
-        if ($dont_share == 'on' || $dont_share == 1) {
-            return;
-        }
-        $this->share_to_all_profiles($post_id);
     }
 
     /**

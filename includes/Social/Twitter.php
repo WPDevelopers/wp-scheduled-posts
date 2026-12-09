@@ -45,19 +45,6 @@ class Twitter
         // 'wpsp_twitter_post_event' runs when a Post is Published
         add_action('wpsp_publish_future_post', array($this, 'wpsp_twitter_post_event'), 20, 1);
         add_action('wpsp_twitter_post', array($this, 'wpsp_twitter_post'), 10, 1);
-        // republish hook
-        $this->schedule_republish_social_share_hook();
-    }
-    /**
-     * Schedule Republish Social Share
-     * @since 2.5.0
-     * @return hooks
-     */
-    public function schedule_republish_social_share_hook()
-    {
-        if (\WPSP\Helper::get_settings('is_republish_social_share')) {
-            add_action('wpscp_pro_schedule_republish_share', array($this, 'wpscp_republish_twitter_post'), 15, 1);
-        }
     }
 
     /**
@@ -315,41 +302,6 @@ class Twitter
         return $message;
     }
 
-    /**
-     * Schedule Republish hook
-     *
-     */
-    public function wpscp_republish_twitter_post($post_id)
-    {
-        // check post is skip social sharing
-        // if (get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true) == 'on') {
-        //     return;
-        // }
-        $dont_share     = get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true);
-        // check post is skip social sharing
-        if ($dont_share  == 'on' || $dont_share == 1 ) {
-            return;
-        }
-        $profiles = \WPSP\Helper::get_social_profile(WPSCP_TWITTER_OPTION_NAME);
-        if (is_array($profiles) && count($profiles) > 0) {
-            foreach ($profiles as $profile_key => $profile) {
-                // skip if status is false
-                if ($profile->status == false) {
-                    continue;
-                }
-                // call social share method
-                $this->remote_post(
-                    $profile->app_id,
-                    $profile->app_secret,
-                    $profile->oauth_token,
-                    $profile->oauth_token_secret,
-                    $post_id,
-                    $profile_key,
-                    true
-                );
-            }
-        }
-    }
     /**
      *  Schedule Publish hook
      *

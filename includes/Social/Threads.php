@@ -35,20 +35,6 @@ class Threads
         // hook
         add_action('wpsp_publish_future_post', array($this, 'WpScp_Threads_post_event'), 30, 1);
         add_action('WpScp_Threads_post', array($this, 'WpScp_Threads_post'), 15, 1);
-        // republish hook
-        $this->schedule_republish_social_share_hook();
-    }
-
-    /**
-     * Schedule Republish Social Share
-     * @since 2.5.0
-     * @return hooks
-     */
-    public function schedule_republish_social_share_hook()
-    {
-        if (\WPSP\Helper::get_settings('is_republish_social_share')) {
-            add_action('wpscp_pro_schedule_republish_share', array($this, 'wpscp_pro_republish_threads_post'), 15, 1);
-        }
     }
 
     /**
@@ -361,35 +347,6 @@ class Threads
         }
 
         return $message;
-    }
-
-    /**
-     * Schedule Republish social share hook
-     * @since 2.5.0
-     * @return void
-     */
-    public function wpscp_pro_republish_threads_post($post_id)
-    {
-        $profiles = \WPSP\Helper::get_social_profile(WPSCP_THREADS_OPTION_NAME);
-        if (is_array($profiles) && count($profiles) > 0) {
-            foreach ($profiles as $profile_key => $profile) {
-                // skip if status is false
-                if ($profile->status == false) {
-                    continue;
-                }
-                // call social share method
-                $this->remote_post(
-                    $profile->app_id,
-                    $profile->app_secret,
-                    $profile->access_token,
-                    $profile->type,
-                    $profile->id,
-                    $post_id,
-                    $profile_key,
-                    true
-                );
-            }
-        }
     }
 
     /**

@@ -38,20 +38,6 @@ class Facebook
         // hook
         add_action('wpsp_publish_future_post', array($this, 'WpScp_Facebook_post_event'), 30, 1);
         add_action('WpScp_Facebook_post', array($this, 'WpScp_Facebook_post'), 15, 1);
-        // republish hook
-        $this->schedule_republish_social_share_hook();
-    }
-
-    /**
-     * Schedule Republish Social Share
-     * @since 2.5.0
-     * @return hooks
-     */
-    public function schedule_republish_social_share_hook()
-    {
-        if (\WPSP\Helper::get_settings('is_republish_social_share')) {
-            add_action('wpscp_pro_schedule_republish_share', array($this, 'wpscp_pro_republish_facebook_post'), 15, 1);
-        }
     }
 
     /**
@@ -406,35 +392,6 @@ class Facebook
         } else {
             if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
                 wp_trigger_error( '', 'Facebook cache refreshed for URL: ' . $url, E_USER_NOTICE );
-            }
-        }
-    }
-
-    /**
-     * Schedule Republish social share hook
-     * @since 2.5.0
-     * @return void
-     */
-    public function wpscp_pro_republish_facebook_post($post_id)
-    {
-        $profiles = \WPSP\Helper::get_social_profile(WPSCP_FACEBOOK_OPTION_NAME);
-        if (is_array($profiles) && count($profiles) > 0) {
-            foreach ($profiles as $profile_key => $profile) {
-                // skip if status is false
-                if ($profile->status == false) {
-                    continue;
-                }
-                // call social share method
-                $this->remote_post(
-                    $profile->app_id,
-                    $profile->app_secret,
-                    $profile->access_token,
-                    $profile->type,
-                    $profile->id,
-                    $post_id,
-                    $profile_key,
-                    true
-                );
             }
         }
     }

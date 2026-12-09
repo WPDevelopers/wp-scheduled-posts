@@ -36,19 +36,6 @@ class Linkedin
         // hook
         add_action('wpsp_publish_future_post', array($this, 'WpScp_linkedin_post_event'), 30, 1);
         add_action('WpScp_linkedin_post', array($this, 'WpScp_linkedin_post'), 15, 1);
-        // republish hook
-        $this->schedule_republish_social_share_hook();
-    }
-    /**
-     * Schedule Republish Social Share
-     * @since 2.5.0
-     * @return hooks
-     */
-    public function schedule_republish_social_share_hook()
-    {
-        if (\WPSP\Helper::get_settings('is_republish_social_share')) {
-            add_action('wpscp_pro_schedule_republish_share', array($this, 'wpscp_pro_republish_linkedin_post'), 15, 1);
-        }
     }
 
     /**
@@ -348,35 +335,6 @@ class Linkedin
         return $message;
     }
 
-    /**
-     * Schedule Republish Hook call back
-     */
-    public function wpscp_pro_republish_linkedin_post($post_id)
-    {
-        // check post is skip social sharing
-        // if (get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true) == 'on') {
-        //     return;
-        // }
-        $dont_share     = get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true);
-        if ($dont_share  == 'on' || $dont_share == 1 ) {
-            return;
-        }
-        $profiles = \WPSP\Helper::get_social_profile(WPSCP_LINKEDIN_OPTION_NAME);
-        if (is_array($profiles) && count($profiles) > 0) {
-            foreach ($profiles as $profile_key => $profile) {
-                // skip if status is false
-                if ($profile->status == false) {
-                    continue;
-                }
-                // call social share method
-                $this->remote_post(
-                    $post_id,
-                    $profile_key,
-                    true
-                );
-            }
-        }
-    }
     /**
      * Schedule Publish Hook call back
      */
