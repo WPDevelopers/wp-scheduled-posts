@@ -20,6 +20,9 @@ All paths below are relative to the plugin root ([../../](../../)).
 | `wpsp_profile_reconnect_{$platform}` | Per profile in the `save-profile` REST route ([includes/API/Settings.php:396](../../includes/API/Settings.php)); dynamic — the platform slug is appended (e.g. `wpsp_profile_reconnect_facebook`). | `['id' => $profile]` |
 | `social_profile_fetch_pinterest_section` | The `fetch_pinterest_section` REST route ([includes/API/Settings.php:409](../../includes/API/Settings.php)) — fetches Pinterest board sections. | `$params` (array) |
 | `wpscp_calender_the_post` | Inside the Calendar's post loop while building calendar events ([includes/Admin/Calendar.php](../../includes/Admin/Calendar.php)). Lets extensions augment each rendered calendar item. | none (uses the global post) |
+| `wpsp_elementor_linkedin_tabs` | Inside the Elementor schedule modal's LinkedIn tab bar, after the Profile tab ([includes/Admin.php:855](../../includes/Admin.php)). Pro prints its Page tab here. | none |
+| `wpsp_elementor_linkedin_panels` | After the LinkedIn Profile panel of the Elementor schedule modal ([includes/Admin.php:914](../../includes/Admin.php)). Pro prints its Page panel here. | `$selected` (array — profile names picked for the post) |
+| `wpsp_el_action_before` | Before the Elementor schedule modal's form is saved ([includes/Admin.php:1286](../../includes/Admin.php)). Pro saves its own fields from it (e.g. the LinkedIn Page share type). | `$args` (array — the posted form) |
 | `wpsp_save_settings_default_value` | On install/upgrade from `Installer` ([includes/Installer.php:45](../../includes/Installer.php)) so extensions can seed their own default settings. | `WPSP_VERSION` (string) |
 
 Note: `publish_future_post` (WordPress core) and `wpsp_custom_social_template` (an
@@ -42,12 +45,31 @@ should hook the `wpsp_publish_future_post` action rather than the raw core hook.
 | `wpsp_social_share_desc` | The description/body of a social share ([includes/Traits/SocialHelper.php:181](../../includes/Traits/SocialHelper.php)). | `$desc`, `$platform` |
 | `wpsp_filter_social_content_tags` | The template placeholder tags available in social message templates ([includes/Traits/SocialHelper.php:160](../../includes/Traits/SocialHelper.php)). | `$tags` (array), `$platform` |
 | `wpsp_social_share_content_template_line_break` | The line-break replacement in template content ([includes/Traits/SocialHelper.php:194](../../includes/Traits/SocialHelper.php)). | `"\n"`, `func_get_args()` |
-| `wpsp_social_profile_limit_checkpoint` | Gate that enforces the free social-profile-count limit ([includes/Helper.php:399](../../includes/Helper.php)). Pro returns `true` to lift the cap. | `$profile` |
-| `wpsp_filter_linkedin_pages` | The list of LinkedIn pages for a profile ([includes/Social/SocialProfile.php:561](../../includes/Social/SocialProfile.php)). | `$pages`, `$profiles` |
+| `wpsp_social_share_profiles` | The profiles a post is shared to on one network ([includes/Helper.php:573](../../includes/Helper.php)). Free passes the first switched-on profile; Pro returns every switched-on one. Keys are the stored positions, which the sharers use to look up tokens. | `$share` (array), `$list_key` (e.g. `facebook_profile_list`), `$profile` (every profile of the list) |
+| `wpsp_social_shareable_account` | Whether posts can be shared to one kind of account ([includes/Helper.php:594](../../includes/Helper.php)). False for LinkedIn Pages in Free; Pro returns true for them. | `$shareable` (bool), `$list_key`, `$profile` (object) |
+| `wpsp_social_can_add_profile` | Whether one more profile may be connected, or switched on, on a network ([includes/Helper.php:617](../../includes/Helper.php); also the settings save, [includes/API/Settings.php:628](../../includes/API/Settings.php)). Free: only on an empty network. Pro returns true. | `false`, `$platform`, `$list` (saved profiles) |
+| `wpsp_linkedin_auth_scope` | The scopes asked for when connecting LinkedIn ([includes/Social/SocialProfile.php:1012](../../includes/Social/SocialProfile.php)). Free asks for member scopes only; Pro adds the Page scopes for the Page account type. | `$scope` (string), `$account_type` (`profile` / `page`), `$is_openid` (bool) |
+| `wpsp_linkedin_pages` | The LinkedIn Pages offered after a LinkedIn connect ([includes/Social/SocialProfile.php:535](../../includes/Social/SocialProfile.php)). Free offers none; Pro fetches the member's Pages. | `[]`, `$access_token`, `$member` (the connected person) |
+| `wpsp_linkedin_share_to_account` | Whether one LinkedIn account gets this post ([includes/Social/Linkedin.php:206](../../includes/Social/Linkedin.php)). Pro applies the post's custom Page pick here. | `true`, `$profile`, `$post_id` |
+| `wpsp_elementor_selected_social_profiles` | The profile names saved from the Elementor schedule modal ([includes/Admin.php:1418](../../includes/Admin.php)). Pro adds the picked LinkedIn Pages. | `$selected` (array), `$args` (the posted form) |
 | `wpsp_admin_bar_menu_posts` | The scheduled posts shown in the admin-bar menu ([includes/functions.php:58](../../includes/functions.php)). | `$result`, `$post_types` |
 | `wpsp_pre_eventDrop` | Short-circuits / customizes a Calendar drag-and-drop reschedule ([includes/Admin/Calendar.php:721](../../includes/Admin/Calendar.php)). | `null`, `$postid`, `$postdateformat`, `$postdate_gmt` |
 | `wpsp_eventDrop_posts` | The posts affected by a Calendar drag-and-drop ([includes/Admin/Calendar.php:852](../../includes/Admin/Calendar.php)). | `[$post]`, `$post_id` |
 | `schedulepress_skip_no_conflict` | Whether to skip the "no-conflict" asset-loading guard ([includes/Admin/Settings/Assets.php:29](../../includes/Admin/Settings/Assets.php)). | `false` (bool) |
+
+### JavaScript filters (`wp.hooks`)
+
+The Settings app and the post panel read these through the shared `wp.hooks`
+(dependency `wp-hooks`), so a separate script can answer them. Each handler
+filter returns a function; Free passes its own rule as the default.
+
+| Filter | Where | Free default | Args |
+| --- | --- | --- | --- |
+| `wpsp_social_profile_switch` | Switching a saved profile on or off in Settings ([helper.ts:644](../../includes/Admin/Settings/app/Settings/helper/helper.ts)). | One profile on per network (asks first); refuses LinkedIn Pages. | `{ platform, profiles, item, checked }` — the handler resolves to the new list or `null` |
+| `wpsp_social_profile_add` | Adding a newly connected profile to a card ([helper.ts:657](../../includes/Admin/Settings/app/Settings/helper/helper.ts)). | Only on an empty network. | `{ platform, profiles, item }` — the handler returns the new list or `null` |
+| `wpsp_social_profile_shared` | Whether a switched-on profile gets posts; drives the "Not shared" badge ([helper.ts:688](../../includes/Admin/Settings/app/Settings/helper/helper.ts)). | The first switched-on profile, never a LinkedIn Page. | `{ platform, profiles, item }` |
+| `wpsp_social_account_types` | Account types offered when connecting a network ([helper.ts:665](../../includes/Admin/Settings/app/Settings/helper/helper.ts)). | LinkedIn: Profile only. | `options` (array), `{ platform }` |
+| `wpsp_social_default_profiles` | Profiles a new post starts with in the post panel ([src/helper/helper.js:84](../../src/helper/helper.js)). | The first switched-on profile, never a LinkedIn Page. | `picked` (array), `{ platform, enabled }` |
 
 The plugin also fires the shared WPDeveloper notice/insights hooks
 (`wpdeveloper_*`, `wpins_*`) that the bundled notice library relies on — these are
@@ -65,7 +87,11 @@ integrates through:
   add tabs/fields and persist their values into `wpsp_settings_v5`.
 - **The social-share pipeline** — the `wpsp_publish_future_post` action and the
   `wpsp_social_share_*` / `wpsp_filter_social_content_tags` filters.
-- **Limit gates** — `wpsp_social_profile_limit_checkpoint` to lift free-tier caps.
+- **Profile rules** — Free shares to one profile per network and never to a
+  LinkedIn Page. Pro widens that through `wpsp_social_share_profiles`,
+  `wpsp_social_shareable_account`, `wpsp_social_can_add_profile`, the LinkedIn
+  filters and the JavaScript filters above. The old
+  `wpsp_social_profile_limit_checkpoint` gate is no longer read.
 
 When adding a Pro-facing feature, expose a hook here rather than adding Pro-only
 branches to the free repo. See [../../CLAUDE.md](../../CLAUDE.md) ("Conventions worth

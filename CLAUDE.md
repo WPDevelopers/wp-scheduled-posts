@@ -83,7 +83,7 @@ All plugin settings live in a single option, `WPSP_SETTINGS_NAME` (`wpsp_setting
 
 - The engine is a static singleton — use `WPSP::init()`, never `new WPSP()`.
 - Never edit `includes/Deps/` — it is Mozart-generated from Composer packages (`WPSP\Deps\` namespace). Change the source package + re-run `composer install`.
-- Pro features live in the separate `wp-scheduled-posts-pro` plugin. Don't add Pro-only logic here; expose hooks instead.
+- Pro features live in the separate `wp-scheduled-posts-pro` plugin. Don't add Pro-only logic here; expose hooks instead. No Pro code behind a check (`class_exists('WPSP_PRO')`, `is_pro`): Free keeps its own rule and passes it through a filter, Pro answers the filter. Example: one profile per network (`wpsp_social_share_profiles`, and the Settings app's `wp.hooks` filters), listed in [docs/api/hooks-filters.md](docs/api/hooks-filters.md).
 - Global helpers in `includes/functions.php` use `wpsp_*` / `wpscp_*` prefixes.
 - Settings key is versioned (`_v5`); migrations from older keys go through `Migration.php`.
 

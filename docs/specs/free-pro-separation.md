@@ -19,8 +19,9 @@ implementations live in Pro:
 Missed Schedule · Auto/Manual Scheduler · Advanced Schedule · Republish/Unpublish ·
 Elementor section schedule · publish-now-with-future-date.
 
-Multi-profile sharing is correctly gated server-side in `includes/Helper.php:401`
-(`wpsp_social_profile_limit_checkpoint` + `array_slice($profile, 0, 1)`).
+Multi-profile sharing and LinkedIn Pages were gated by a Pro check inside Free
+(`wpsp_social_profile_limit_checkpoint`). Both later moved to Pro: see
+[Multi-profile sharing and LinkedIn Pages](#multi-profile-sharing-and-linkedin-pages).
 
 **The only leak is Google Business Profile** — 165 references across 27 files in Free.
 Today's split: Pro builds the OAuth consent URL; Free does token exchange
@@ -357,3 +358,64 @@ envelope, `wpsp_calendar_delete_event` handled.
    refreshed access token never lands and the next share refreshes again. Carried
    over verbatim in P1 to keep the move behaviour-neutral, and annotated in place.
    Worth fixing on its own after the separation ships, not inside it.
+
+## Multi-profile sharing and LinkedIn Pages
+
+**Status:** in review · Free 5.4.x + Pro 5.4.1 (`WPSP_MIN_PRO_VERSION` = 5.4.1)
+
+The rule (December 2026): Free holds no Pro code behind a check. Free has its
+own rule and a hook; the code for the Pro behaviour lives in Pro.
+
+**Free's rule:** a post is shared to the first switched-on profile of each
+network, never to a LinkedIn Page. A profile can be connected only on an empty
+network. Free LinkedIn connects members only.
+
+### Hooks Free exposes, and what Pro answers
+
+| Free hook | Free default | Pro (class) |
+|---|---|---|
+| `wpsp_social_share_profiles` | first switched-on profile, stored key kept | every switched-on profile (`MultiProfile`) |
+| `wpsp_social_can_add_profile` | only on an empty network; also limits the settings save | always (`MultiProfile`) |
+| `wpsp_social_shareable_account` | false for a LinkedIn Page | true (`LinkedinPages`) |
+| `wpsp_linkedin_auth_scope` | member scopes | Page scopes for the Page account type (`LinkedinPages`) |
+| `wpsp_linkedin_pages` | none | the member's Pages, fetched from LinkedIn (`LinkedinPages`) |
+| `wpsp_linkedin_share_to_account` | true | the post's custom Page pick (`LinkedinPages`) |
+| `wpsp_elementor_linkedin_tabs` / `wpsp_elementor_linkedin_panels` / `wpsp_elementor_selected_social_profiles` / `wpsp_el_action_before` | no Page tab | Page tab, panel, pick and share type (`LinkedinPages`) |
+| JS `wpsp_social_profile_switch` | one on per network, asks first; refuses a Page | any number on (`assets/js/social.js`) |
+| JS `wpsp_social_profile_add` | only on an empty network | any number; Pinterest boards; LinkedIn token shared with the partner |
+| JS `wpsp_social_profile_shared` | first switched-on, never a Page ("Not shared" badge) | every switched-on |
+| JS `wpsp_social_account_types` | LinkedIn: Profile | adds Page |
+| JS `wpsp_social_default_profiles` | first switched-on | every switched-on |
+
+Details and file lines: [hooks-filters.md](../api/hooks-filters.md).
+
+### Data
+
+Free no longer changes stored profiles (the pause/restore on every admin page
+load is gone). Profiles switched on while Pro was active stay on; in Free they
+show a "Not shared" badge and get no posts. Pro restores once what an older Free
+paused (`__status`).
+
+### Version matrix
+
+Pro's classes check `MultiProfile::free_offers_hooks()` (Free has
+`Helper::can_add_social_profile()`). With an older Free they stay dormant and
+Pro answers the old checkpoint as before, so nothing is hooked twice.
+
+| Free + Pro | Result |
+|---|---|
+| new Free alone | Free's rule; LinkedIn Profile only; a Page switch is refused |
+| new Free + Pro 5.4.0 | Free's rule, plus the "update Pro" notice |
+| new Free + new Pro | every switched-on profile; LinkedIn Pages |
+| Free 5.4.1 + new Pro | unchanged old behaviour |
+
+Pro must be released as 5.4.1 or newer, the same day as Free or before.
+
+### Kept in Free on purpose
+
+Display of stored or returned data, with no rule in it: the Page list in the
+LinkedIn add window (empty unless the server returns Pages), the "Page" badge on
+a stored Page, `reconnectAccountType()`, the Share Now type label, the two lines
+in `assets/js/elementor-editor.js` that read Pro's Page radio, and the vendored
+SDK's unused `getCompanyPages()`.
+

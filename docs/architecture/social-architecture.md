@@ -77,7 +77,7 @@ Each platform class follows the same shape:
 - `wp_ajax_wpsp_social_profile_fetch_user_info_and_token` → exchanges the OAuth `code`/token and fetches profile info (Facebook, Instagram, Threads, Google Business, LinkedIn, Pinterest).
 - `wp_ajax_wpsp_social_profile_fetch_pinterest_section` → fetches Pinterest boards/sections.
 
-It also enforces the **Free vs Pro boundary**: `social_single_profile_checkpoint()` and the `wpsp_social_profile_limit_checkpoint` filter gate how many profiles may be connected. In Free, `Helper::get_social_profile()` returns only the first enabled profile (`array_slice($profile, 0, 1)`) unless `WPSP_PRO` is active and the checkpoint filter approves — this is the "one profile per network" rule described in the [social-sharing spec](../specs/social-sharing.md).
+It also applies Free's **one profile per network** rule: `social_single_profile_checkpoint()` calls `Helper::can_add_social_profile()`, which allows a new profile only on an empty network unless the `wpsp_social_can_add_profile` filter says otherwise. `Helper::get_social_profile()` returns the first switched-on profile that `Helper::is_shareable_account()` accepts (never a LinkedIn Page), keyed by its stored position, then passes it through `wpsp_social_share_profiles`. Pro answers these filters to share to every switched-on profile. See the [social-sharing spec](../specs/social-sharing.md) and [free-pro-separation.md](../specs/free-pro-separation.md#multi-profile-sharing-and-linkedin-pages).
 
 ## Reconnection & token refresh
 
@@ -113,7 +113,7 @@ See [mozart-dependencies.md](mozart-dependencies.md) for the exact package list,
 
 ## Free vs Pro
 
-The Free plugin ships the full engine above. Pro (the sibling `wp-scheduled-posts-pro` plugin) extends it through the same hooks and settings: multiple profiles per network and Page-type accounts (via the `wpsp_social_profile_limit_checkpoint` filter), LinkedIn Company pages, the entire Google Business Profile platform, and re-share-on-republish (`wpscp_pro_schedule_republish_share`). No Pro-specific sharing logic lives in this plugin — it only exposes the extension points.
+The Free plugin ships the full engine above. Pro (the sibling `wp-scheduled-posts-pro` plugin) extends it through the same hooks and settings: multiple profiles per network (`wpsp_social_share_profiles`, `wpsp_social_can_add_profile` and the Settings app's `wp.hooks` filters), LinkedIn Pages (`wpsp_social_shareable_account` and the `wpsp_linkedin_*` filters), the entire Google Business Profile platform, and re-share-on-republish (`wpscp_pro_schedule_republish_share`). No Pro-specific sharing logic lives in this plugin — it only exposes the extension points.
 
 ## Source
 

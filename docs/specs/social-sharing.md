@@ -21,7 +21,9 @@ Connects social accounts and shares posts to them — automatically when a post 
 | Google Business Profile | 🔒 Pro (entire platform, including its code) | connect + share |
 
 Rules:
-- **Free = one profile per network.** Connecting additional profiles, and **"Page"-type accounts** (except Facebook), triggers the Pro upgrade popup.
+- **Free = one profile per network.** A profile can be connected only on an empty network, and switching one on switches the others off (after a confirm). Free LinkedIn connects personal profiles only, and a stored LinkedIn Page cannot be switched on.
+- Posts go to the first switched-on profile of each network. A profile that is on but skipped (for example one switched on while Pro was active) shows a **Not shared** badge; its data is left as it is.
+- With Pro, every switched-on profile gets the post and LinkedIn Pages can be connected.
 - A platform's integration only loads/shares when its **status toggle** (`{platform}_profile_status`) is ON.
 
 ## Settings & options (per platform, Social Profile tab)
@@ -78,6 +80,6 @@ Each platform uses **your own app credentials** (privacy + your own rate limits)
 
 - **Option keys:** `{platform}_profile_status`, `{platform}_profile_list`.
 - **Post meta:** `_wpsp_is_{platform}_share` (per-platform share flag), `__wpscppro_social_share_{platform}` (share-count log), `_wpscppro_custom_social_share_image`, `_wpscppro_dont_share_socialmedia`, Pinterest `_wpscppro_pinterestboardtype` / `_wpscppro_pinterest_board_name` / `_wpscppro_pinterest_section_name`.
-- **Hooks:** `wpsp_publish_future_post` (auto-share on publish); Pro gate filter `wpsp_social_profile_limit_checkpoint`.
+- **Hooks:** `wpsp_publish_future_post` (auto-share on publish); profile rule filters `wpsp_social_share_profiles`, `wpsp_social_can_add_profile`, `wpsp_social_shareable_account` (see [hooks-filters.md](../api/hooks-filters.md)).
 - **AJAX:** `wpscp_instant_social_single_profile_share` (Share Now).
 - **Pro gating:** Google Business is not implemented here at all. Pro registers it through `wpsp_social_platforms` and answers `wpsp_instant_share_google_business`; without Pro the platform is a locked card. See [free-pro-separation.md](free-pro-separation.md).
