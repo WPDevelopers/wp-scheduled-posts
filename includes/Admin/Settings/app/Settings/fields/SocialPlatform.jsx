@@ -1,11 +1,9 @@
-import { __ } from '@wordpress/i18n';
 import classNames from 'classnames';
 import { useBuilderContext } from 'quickbuilder';
 import React, { useEffect, useState } from 'react';
 import Modal from 'react-modal';
-import Swal from 'sweetalert2';
 import { SweetAlertDeleteMsg } from '../ToasterMsg';
-import { socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
+import { socialProfileRequestHandler, switchProfile, profileStatusCache } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import SelectedProfile from './utils/SelectedProfile';
@@ -37,12 +35,8 @@ const SocialPlatform = (props) => {
   const [profileStatus, setProfileStatus] = useState(
     builderContext?.savedValues?.[statusKey]
   );
-  const [activeStatusCount, setActiveStatusCount] = useState(0);
 
   localStorage.setItem(platform, JSON.stringify(cachedStatus));
-
-  // Free allows one profile per network; the server enforces the same cap.
-  const isMultiProfile = allowsMultipleProfiles();
 
   // prepare appId and appSecret
   let appInfo = [];
@@ -79,62 +73,17 @@ const SocialPlatform = (props) => {
     setSelectedProfile(changeProfileStatus);
   };
 
-  const handleSelectedProfileStatusChange = (item, event) => {
-    if (event.target.checked) {
+  const handleSelectedProfileStatusChange = async (item, event) => {
+    const checked = event.target.checked;
+    const updatedData = await switchProfile({ platform, profiles: selectedProfile, item, checked });
+    if (!updatedData) {
+      return;
+    }
+    if (checked) {
       setProfileStatus(true);
     }
-    setCashedStatus((prevStatus) =>
-      isMultiProfile
-        ? { ...prevStatus, [item.id]: event.target.checked }
-        : { [item.id]: event.target.checked }
-    );
-
-    if (isMultiProfile) {
-      setSelectedProfile(
-        selectedProfile.map((selectedItem) =>
-          selectedItem.id === item.id
-            ? { ...selectedItem, status: event.target.checked }
-            : selectedItem
-        )
-      );
-      return;
-    }
-
-    if (activeStatusCount > 1) {
-      return;
-    }
-
-    const currentStatus = event.target.checked;
-    const applyExclusiveStatus = () =>
-      setSelectedProfile(
-        selectedProfile.map((selectedItem) => ({
-          ...selectedItem,
-          status: selectedItem.id === item.id ? currentStatus : false,
-        }))
-      );
-
-    if (activeStatusCount === 1 && currentStatus) {
-      Swal.fire({
-        title: __('Are you sure?', 'wp-scheduled-posts'),
-        text: __(
-          'Enabling this profile will deactivate other profile automatically.',
-          'wp-scheduled-posts'
-        ),
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        cancelButtonText: '<i class="wpsp-icon wpsp-close"></i>',
-        confirmButtonText: __('Yes, Enable it!', 'wp-scheduled-posts'),
-      }).then((result) => {
-        if (result.isConfirmed) {
-          applyExclusiveStatus();
-        }
-      });
-      return;
-    }
-
-    applyExclusiveStatus();
+    setCashedStatus(profileStatusCache(platform, updatedData));
+    setSelectedProfile(updatedData);
   };
 
   const deleteSelectedProfile = (item) => {
@@ -150,15 +99,6 @@ const SocialPlatform = (props) => {
   // Save selected profile data
   useEffect(() => {
     builderContext.setFieldValue([props.name], selectedProfile);
-    let count = 0;
-    if (selectedProfile) {
-      selectedProfile.forEach((element) => {
-        if (element.status) {
-          count++;
-        }
-        setActiveStatusCount(count);
-      });
-    }
   }, [selectedProfile]);
 
   // Save profile status data

@@ -15,6 +15,7 @@ import useSocialProfiles from './hooks/useSocialProfiles';
 import useCurrentPostData from './hooks/useCurrentPostData';
 import AllDisabledPlatform from './AllDisabledPlatform';
 import AICaptionDrawer from './AICaptionDrawer';
+import { defaultSocialProfiles } from '../../../helper/helper';
 import {
   extensionSlugs,
   extensionLimits,
@@ -97,7 +98,6 @@ const WPSPCustomTemplateModal = ({
   const socialBannerUrl = state?.socialShareSettings?.socialBannerUrl;
   const bannerImage = uploadSocialShareBanner || socialBannerUrl || featuredImageUrl;
   const social_media_enabled = window.WPSchedulePostsFree?.social_media_enabled || {};
-  const profileLimit = Number(window.WPSchedulePostsFree?.social_profile_limit) || 1;
 
   const unorderedPlatforms = [
     { platform: 'facebook', icon: facebook, color: '#1877f2', bgColor: '#1877f2' },
@@ -226,18 +226,17 @@ const WPSPCustomTemplateModal = ({
     return Array.from(new Set(ids));
   }, [selectedProfile, selectedPlatform, getProfileStorageId]);
 
-  // Default profile selection for a platform on a new post: only enabled profiles
-  // (status !== false), up to the per-network profile limit.
-  // This mirrors Helper::get_social_profile() so the UI matches what is shared.
+  // Default profile selection for a platform on a new post: the enabled profiles
+  // Helper::get_social_profile() will share to.
   const getDefaultProfileIdsForPlatform = useCallback((platform) => {
     const list = (socialProfiles && socialProfiles[platform]) || [];
     const enabled = list.filter((profile) => profile.status !== false);
-    const allowed = enabled.slice(0, profileLimit);
+    const allowed = defaultSocialProfiles(platform, enabled);
     const ids = allowed
       .map((profile) => getProfileStorageId(platform, profile))
       .filter(Boolean);
     return platform === 'pinterest' ? ids : Array.from(new Set(ids));
-  }, [socialProfiles, getProfileStorageId, profileLimit]);
+  }, [socialProfiles, getProfileStorageId]);
 
   // Whether this post already has a saved custom template/selection. New posts have
   // none, which is how we know to default-select everything.

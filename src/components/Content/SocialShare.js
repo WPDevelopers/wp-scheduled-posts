@@ -22,6 +22,7 @@ import {
     mastodonWithBG,
 } from '../../icons/icons';
 import ShareNowButton from './ShareNowButton';
+import { defaultSocialProfiles } from '../../helper/helper';
 import { registeredPlatforms, registeredSlugs, platformIconImg, platformListKey, withExtensionSlugs } from '../../helper/platforms';
 const { __ } = wp.i18n;
 
@@ -281,12 +282,9 @@ const SocialShare = () => {
                             setSelectedProfilesByPlatform(enrichedData);
                         }
                     } else {
-                        // No saved selection (new post): default to enabled platforms with
-                        // their enabled profiles, up to the per-network profile limit —
-                        // mirroring Helper::get_social_profile() so the UI honestly reflects
-                        // what will actually be shared.
+                        // No saved selection (new post): enabled platforms with the profiles
+                        // Helper::get_social_profile() will share to.
                         const socialEnabled = window.WPSchedulePostsFree?.social_media_enabled || {};
-                        const profileLimit = Number(window.WPSchedulePostsFree?.social_profile_limit) || 1;
                         const defaultData = {};
 
                         platformOrder().forEach((platform) => {
@@ -299,7 +297,7 @@ const SocialShare = () => {
                             if (!enabledProfiles.length) {
                                 return;
                             }
-                            defaultData[platform] = enabledProfiles.slice(0, profileLimit);
+                            defaultData[platform] = defaultSocialProfiles(platform, enabledProfiles);
                         });
 
                         if (isMounted) {

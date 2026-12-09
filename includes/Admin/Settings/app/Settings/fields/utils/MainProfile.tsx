@@ -2,7 +2,7 @@ import { __ } from '@wordpress/i18n';
 import React, { useEffect, useState } from 'react';
 import Select, { components } from 'react-select';
 import { selectStyles } from '../../helper/styles';
-import { allowsMultipleProfiles } from '../../helper/helper';
+import { socialAccountTypes } from '../../helper/helper';
 
 // Prepare options with checkbox
 const Option = (props) => {
@@ -43,15 +43,9 @@ export default function MainProfile({
         selected: currentActiveAccountType == 'profile' ? true : false,
       },
     ];
-    // LinkedIn Pages come with multiple profiles.
-    if (allowsMultipleProfiles()) {
-      options.push({
-        value: 'page',
-        label: __('Page', 'wp-scheduled-posts'),
-        selected: currentActiveAccountType == 'page' ? true : false,
-      });
-    }
   }
+  // Pro adds LinkedIn Page here.
+  options = socialAccountTypes(props?.type, options);
 
   const [accountType, setAccountType] = useState(undefined);
   const [hasError, setHasError] = useState(false);

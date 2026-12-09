@@ -75,7 +75,7 @@ class Settings
                 ]
             );
 
-            $social_media_meta_key = ['_facebook_share_type', '_twitter_share_type', '_linkedin_share_type', '_pinterest_share_type', '_linkedin_share_type_page', '_instagram_share_type', '_medium_share_type', '_threads_share_type', '_bluesky_share_type', '_mastodon_share_type'];
+            $social_media_meta_key = ['_facebook_share_type', '_twitter_share_type', '_linkedin_share_type', '_pinterest_share_type', '_instagram_share_type', '_medium_share_type', '_threads_share_type', '_bluesky_share_type', '_mastodon_share_type'];
             foreach (\WPSP\Social\Platforms::slugs() as $extension_slug) {
                 $extension_meta_key = '_' . $extension_slug . '_share_type';
                 if (!in_array($extension_meta_key, $social_media_meta_key, true)) {
@@ -588,7 +588,8 @@ class Settings
         $incoming = $request->get_json_params();
         $incoming = is_array($incoming) ? $incoming : $request->get_body_params();
         $stored   = json_decode((string) get_option($this->settings_name, '{}'), true);
-        $settings = self::merge_settings(is_array($stored) ? $stored : [], (array) $incoming);
+        $stored   = is_array($stored) ? $stored : [];
+        $settings = self::merge_settings($stored, self::limit_profile_lists($stored, (array) $incoming));
         $arr = ['allow_post_types', 'allow_categories', 'allow_user_by_role'];
         $settingObject = WPSP_Start()->getAdmin()->load_settings();
 
@@ -608,6 +609,76 @@ class Settings
             'success'   => $updated,
             'value'     => $request->get_params()
         ), 200);
+    }
+
+    /**
+     * Hold each network to one active profile unless an add-on allows more; saved active profiles stay as they are.
+     *
+     * @param array $stored   Saved wpsp_settings_v5.
+     * @param array $incoming Fields the settings form sent.
+     * @return array The incoming fields, limited.
+     */
+    public static function limit_profile_lists(array $stored, array $incoming) {
+        foreach ($incoming as $key => $list) {
+            if (!is_array($list) || !preg_match('/^([a-z0-9_]+)_profile_list$/', (string) $key, $match)) {
+                continue;
+            }
+            $saved_list = isset($stored[$key]) && is_array($stored[$key]) ? $stored[$key] : [];
+            /** This filter is documented in includes/Helper.php */
+            if (apply_filters('wpsp_social_can_add_profile', false, $match[1], $saved_list)) {
+                continue;
+            }
+            $was_on = [];
+            foreach ($saved_list as $profile) {
+                if (is_array($profile) && isset($profile['id']) && is_scalar($profile['id'])) {
+                    $was_on[(string) $profile['id']] = self::is_on(isset($profile['status']) ? $profile['status'] : false);
+                }
+            }
+            $kept = 0;
+            $on   = 0;
+            foreach ($list as $profile) {
+                $id = is_array($profile) && isset($profile['id']) && is_scalar($profile['id']) ? (string) $profile['id'] : null;
+                if (null !== $id && isset($was_on[$id])) {
+                    $kept++;
+                    $on += ($was_on[$id] && self::is_on(isset($profile['status']) ? $profile['status'] : false)) ? 1 : 0;
+                }
+            }
+            $added   = 0;
+            $limited = [];
+            foreach ($list as $i => $profile) {
+                $id    = is_array($profile) && isset($profile['id']) && is_scalar($profile['id']) ? (string) $profile['id'] : null;
+                $known = null !== $id && isset($was_on[$id]);
+                if (!$known) {
+                    // A new profile only joins an empty network, and only one at a time.
+                    if ($kept > 0 || $added > 0) {
+                        continue;
+                    }
+                    $added++;
+                }
+                $turned_on = is_array($profile) && self::is_on(isset($profile['status']) ? $profile['status'] : false)
+                    && !($known && $was_on[$id]);
+                if ($turned_on) {
+                    if ($on > 0) {
+                        $profile['status'] = false;
+                    } else {
+                        $on++;
+                    }
+                }
+                $limited[$i] = $profile;
+            }
+            $incoming[$key] = array_values($limited);
+        }
+        return $incoming;
+    }
+
+    /**
+     * Whether a stored or submitted profile status means on.
+     *
+     * @param mixed $status
+     * @return bool
+     */
+    private static function is_on($status) {
+        return true === $status || 1 === $status || '1' === $status || 'true' === $status;
     }
 
     /**

@@ -78,3 +78,9 @@ export const clearPublishImmediately = ( postId ) => {
         method: 'DELETE',
     });
 };
+// Profiles a new post starts with: the first enabled one per network, never a LinkedIn Page; Pro picks more.
+export const defaultSocialProfiles = ( platform, enabled ) => {
+    const first = enabled.filter( ( profile ) => ! ( platform === 'linkedin' && profile?.type === 'organization' ) ).slice( 0, 1 );
+    const picked = wp.hooks.applyFilters( 'wpsp_social_default_profiles', first, { platform, enabled } );
+    return Array.isArray( picked ) ? picked : first;
+};

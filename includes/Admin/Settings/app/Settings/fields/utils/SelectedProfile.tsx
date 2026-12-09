@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import React, { useState } from 'react';
-import { getFormatDateTime, getProfileExpiry, handleImageError, runReconnect } from '../../helper/helper';
+import { getFormatDateTime, getProfileExpiry, handleImageError, isSharedProfile, runReconnect } from '../../helper/helper';
 import { SweetAlertToaster } from '../../ToasterMsg';
 
 export default function SelectedProfile({ platform, item, handleSelectedProfileStatusChange, handleDeleteSelectedProfile, handleEditSelectedProfile, handleReconnectProfile = null, allProfiles = [], profileStatus = false }) {
@@ -14,6 +14,8 @@ export default function SelectedProfile({ platform, item, handleSelectedProfileS
     // it is read directly rather than only through the expiry helper.
     const isExpired = expiry ? expiry.needsAttention : !! item?.renewal_failed;
     const [reconnecting, setReconnecting] = useState(false);
+    // Switched on but skipped: only one profile per network is shared.
+    const notShared = profileStatus == true && !!item?.status && !isSharedProfile({ platform, profiles: allProfiles, item });
 
     // Every expired profile on the card is reconnected together, so one click
     // clears the whole card rather than needing one press per row. The parent
@@ -101,6 +103,11 @@ export default function SelectedProfile({ platform, item, handleSelectedProfileS
                         ),
                     }[platform]
                 }
+                { notShared && (
+                    <span className="badge not-shared" title={ __('Posts are shared to one profile per network.','wp-scheduled-posts') }>
+                        { __('Not shared','wp-scheduled-posts') }
+                    </span>
+                ) }
                 { isExpired && (
                     <button
                         type="button"

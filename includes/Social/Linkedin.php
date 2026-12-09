@@ -161,6 +161,13 @@ class Linkedin
 
         // Set current profile ID for custom template resolution
         $this->current_profile_id = isset($profile->__id) ? $profile->__id : $profile->id;
+        // LinkedIn Pages are shared only when an add-on allows them.
+        if (!Helper::is_shareable_account('linkedin_profile_list', $profile)) {
+            return array(
+                'success' => false,
+                'log'     => __('Sharing to LinkedIn Pages needs SchedulePress Pro.', 'wp-scheduled-posts'),
+            );
+        }
         // check post is skip social sharing
         // if (get_post_meta($post_id, '_wpscppro_dont_share_socialmedia', true) == 'on') {
         //     return;
@@ -169,7 +176,8 @@ class Linkedin
 
         // get social share type 
         $get_share_type =   get_post_meta($post_id, '_linkedin_share_type', true);
-        if( $profile->type !== 'organization' && $get_share_type === 'custom' ) {
+        $is_member      = empty($profile->type) || $profile->type === 'person';
+        if( $is_member && $get_share_type === 'custom' ) {
             $get_all_selected_profile     = Helper::get_selected_social_profiles($post_id);
             $check_profile_exists         = Helper::is_profile_exits( isset( $profile->__id ) ? $profile->__id : $profile->id , $get_all_selected_profile );
             if( !$check_profile_exists ) {
@@ -188,14 +196,15 @@ class Linkedin
             }
         }
 
-        // get social share type linkedin page 
-        $get_share_type_page =   get_post_meta($post_id, '_linkedin_share_type_page', true);
-        if( $profile->type === 'organization' && $get_share_type_page === 'custom' ) {
-            $get_all_selected_profile     = Helper::get_selected_social_profiles($post_id);
-            $check_profile_exists_for_page         = Helper::is_profile_exits( isset( $profile->__id ) ? $profile->__id : $profile->id , $get_all_selected_profile );
-            if( !$check_profile_exists_for_page ) {
-                return;
-            }
+        /**
+         * Whether this post is shared to this LinkedIn account; an add-on can skip one, e.g. a Page the post leaves out.
+         *
+         * @param bool   $share   True.
+         * @param object $profile The stored LinkedIn account.
+         * @param int    $post_id The post being shared.
+         */
+        if (!apply_filters('wpsp_linkedin_share_to_account', true, $profile, $post_id)) {
+            return;
         }
         
         if ($dont_share  == 'on' || $dont_share == 1 ) {

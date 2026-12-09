@@ -83,6 +83,8 @@ trait PlatformMap {
 			return array();
 		}
 
+		// Without an add-on a post is shared to one profile per network.
+		$shared   = Helper::get_social_profile( $keys[ $platform ] );
 		$profiles = array();
 		foreach ( (array) $stored as $index => $profile ) {
 			$profile = is_object( $profile ) ? (array) $profile : (array) $profile;
@@ -96,6 +98,7 @@ trait PlatformMap {
 				'id'           => isset( $profile['id'] ) ? (string) $profile['id'] : '',
 				'type'         => isset( $profile['type'] ) ? (string) $profile['type'] : '',
 				'active'       => ! empty( $profile['status'] ),
+				'shared'       => ! empty( $profile['status'] ) && isset( $shared[ $index ] ),
 				'has_token'    => ! empty( $profile['access_token'] ),
 				'expires_at'   => $expires_in > 0 ? gmdate( 'c', $expires_in ) : '',
 				'expired'      => $expires_in > 0 && $expires_in < time(),

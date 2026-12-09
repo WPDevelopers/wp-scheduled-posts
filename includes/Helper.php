@@ -544,40 +544,78 @@ class Helper
 
     public static function get_social_profile($profile, $includes = [])
     {
-        $profile =  self::get_settings($profile) ?? [];
-        
+        $list_key = $profile;
+        $profile  = self::get_settings($list_key);
+        $profile  = is_array($profile) || is_object($profile) ? (array) $profile : [];
+
         if( !empty( $includes ) ) {
             $includes = array_map(function($element) {
                 return str_replace('.', ' ', $element);
             }, $includes);
             $profile = array_filter( $profile, function($get_single_profile) use($includes) {
-                $single_name = str_replace('.', ' ',$get_single_profile->name);
+                $single_name = str_replace('.', ' ', isset($get_single_profile->name) ? $get_single_profile->name : '');
                 return in_array( $single_name, $includes );
             } );
         }
-        $limit = self::social_profile_limit();
-        // Without a limit every profile comes back; the sharers skip disabled ones themselves.
-        if ($limit === PHP_INT_MAX) {
-            return $profile;
-        }
-        $profile = array_filter( $profile, function($single_profile){
-            return $single_profile->status == true;
+        $active = array_filter( $profile, function($single_profile) use ($list_key) {
+            return is_object($single_profile) && !empty($single_profile->status) && self::is_shareable_account($list_key, $single_profile);
         } );
-        return  array_slice($profile, 0, $limit);
+        // Keys stay the stored positions: the sharers look tokens up by them.
+        $share = array_slice($active, 0, 1, true);
+
+        /**
+         * Profiles a post is shared to on one network.
+         *
+         * @param array  $share    The first active profile, keyed by its stored position.
+         * @param string $list_key Settings key of the network's list, e.g. facebook_profile_list.
+         * @param array  $profile  Every profile of the list that matched $includes, keys preserved.
+         */
+        $share = apply_filters('wpsp_social_share_profiles', $share, $list_key, $profile);
+        return is_array($share) ? $share : [];
     }
 
     /**
-     * Profiles shared to per network: one, unless an add-on raises it.
+     * Whether posts are shared to this kind of account: every kind but LinkedIn Pages.
      *
-     * @return int
+     * @param string $list_key Settings key of the network's list, e.g. linkedin_profile_list.
+     * @param object $profile  One stored profile.
+     * @return bool
      */
-    public static function social_profile_limit()
+    public static function is_shareable_account($list_key, $profile)
     {
-        // Pro answers the older checkpoint filter with true, so keep honouring it.
-        $limit = apply_filters('wpsp_social_profile_limit_checkpoint', false) === true ? PHP_INT_MAX : 1;
-        return max(1, (int) apply_filters('wpsp_social_profile_limit', $limit));
+        $shareable = !($list_key === 'linkedin_profile_list' && isset($profile->type) && $profile->type === 'organization');
+        /**
+         * Whether posts can be shared to this kind of account.
+         *
+         * @param bool   $shareable False for LinkedIn Pages, true for the rest.
+         * @param string $list_key  Settings key of the network's list.
+         * @param object $profile   One stored profile.
+         */
+        return (bool) apply_filters('wpsp_social_shareable_account', $shareable, $list_key, $profile);
     }
 
+    /**
+     * Whether one more profile may be connected on a network.
+     *
+     * @param string $platform Network slug, e.g. facebook.
+     * @return bool
+     */
+    public static function can_add_social_profile($platform)
+    {
+        $list = self::get_settings($platform . '_profile_list');
+        $list = is_array($list) || is_object($list) ? (array) $list : [];
+        if (empty($list)) {
+            return true;
+        }
+        /**
+         * Allow more than one profile on a network.
+         *
+         * @param bool   $allowed  False: one profile per network.
+         * @param string $platform Network slug.
+         * @param array  $list     Profiles already connected.
+         */
+        return (bool) apply_filters('wpsp_social_can_add_profile', false, $platform, $list);
+    }
 
     public static function update_access_token( $type, $platformKey, $access_token ) {
         $wpsp_settings_v5 = self::wpsp_settings_v5();

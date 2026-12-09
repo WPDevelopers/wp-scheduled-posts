@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import React, { useEffect, useState } from 'react';
 import Modal from "react-modal";
-import { completeReconnect, generateTabURL, getPinterestBoardSection, getProfileData, allowsMultipleProfiles } from "../../helper/helper";
+import { completeReconnect, generateTabURL, getPinterestBoardSection, getProfileData, addProfile } from "../../helper/helper";
 import ProfileLimitNotice from "../utils/ProfileLimitNotice";
 import Facebook from "./Facebook";
 import Linkedin from "./Linkedin";
@@ -120,58 +120,17 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
     // Add linkedin profile
     const addProfileToggle = (item, index, e) => {
         if( e.target.checked ) {
-            if (!allowsMultipleProfiles()) {
-                // @ts-ignore
-                if (!savedProfile || (savedProfile && savedProfile.length == 0)) {
-                    setIsErrorMessage(false)
-                    if (!savedProfile.some((profile) => profile.id === item.id)) {
-                        item.status = profileStatus;
-                        setSavedProfile((prevItems) => [...prevItems, item]);
-                        setSavedProfileId((prevIds) => [...prevIds, item.id]); // Add ID to savedProfileId
-                    }
-                } else {
-                    e.target.checked = false;
-                    setIsErrorMessage(true)
-                }
-            } else {
-                if ( savedProfile && !savedProfile.some((profile) => profile.id === item.id)) {
-                    item.status = profileStatus;
-                    // Update access token
-                    if( type == 'linkedin' ) {
-                        // The new authorisation also renews the matching profile. Copy its
-                        // expiry with the token: the server keeps stored credentials unless
-                        // the form's copy expires later.
-                        const linkedinCredentials = (source) => Object.fromEntries(
-                            ['access_token', 'refresh_token', 'expires_in', 'rt_expires_in']
-                                .filter((field) => source?.[field] !== undefined && source?.[field] !== null && source?.[field] !== '')
-                                .map((field) => [field, source[field]])
-                        );
-                        // Find the matching item in savedProfile and update its access_token
-                        let updatedSavedProfile = savedProfile.map(savedItem => {
-                            if( item.type == 'person' ) {
-                                if (savedItem.profile_id === item.id) {
-                                    return { ...savedItem, ...linkedinCredentials(item) };
-                                }
-                                return savedItem;
-                            }else{
-                                if (savedItem.id === item.profile_id) {
-                                    return { ...savedItem, ...linkedinCredentials(item) };
-                                }
-                                return savedItem;
-                            }
-
-                        });
-                        updatedSavedProfile.push(item);
-                        setSavedProfile(updatedSavedProfile);
-                        setSavedProfileId((prevIds) => [...prevIds, item.id]); // Add ID to savedProfileId
-                        setIsErrorMessage(false)
-                    }else{
-                        setIsErrorMessage(false)
-                        setSavedProfile((prevItems) => [...prevItems, item]);
-                        setSavedProfileId((prevIds) => [...prevIds, item.id]); // Add ID to savedProfileId
-                    }
-                }
+            const updated = addProfile({ platform: type, profiles: savedProfile || [], item: { ...item, status: profileStatus } });
+            if (!updated) {
+                e.target.checked = false;
+                setIsErrorMessage(true);
+                return;
             }
+            setIsErrorMessage(false);
+            if (updated.length > (savedProfile || []).length) {
+                setSavedProfileId((prevIds) => [...prevIds, item.id]);
+            }
+            setSavedProfile(updated);
         }else{
             setIsErrorMessage(false)
             setSavedProfile((prevItems) => prevItems.filter((prevItem) => prevItem.id !== item.id));
@@ -214,26 +173,14 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
     const addPinterestProfileToggle = (item,defaultSection,event, board) => {
         const pinterestItem = { ...item, boards : pinterestBoards, defaultSection: defaultSection, default_board_name : board };
         if( event?.target?.checked ) {
-            if (!allowsMultipleProfiles()) {
-                // @ts-ignore
-                if (!savedProfile || savedProfile === 'undefined' || (savedProfile && savedProfile.length == 0)) {
-                    setIsErrorMessage(false)
-                    pinterestItem.status = profileStatus;
-                    setSavedProfile((prevItems) => [...prevItems, pinterestItem]);
-                } else {
-                    event.target.checked = false;
-                    setIsErrorMessage(true)
-                }
-            } else {
-                if ( savedProfile && !savedProfile.some((profile) => profile.default_board_name.value === pinterestItem.default_board_name.value)) {
-                    pinterestItem.status = profileStatus;
-                    setSavedProfile((prevItems) => [...prevItems, pinterestItem]);
-                    setIsErrorMessage(false)
-                }else{
-                    pinterestItem.status = profileStatus;
-                    setSavedProfile((prevItems) => [...prevItems, pinterestItem]);
-                }
+            const updated = addProfile({ platform: 'pinterest', profiles: savedProfile || [], item: { ...pinterestItem, status: profileStatus } });
+            if (!updated) {
+                event.target.checked = false;
+                setIsErrorMessage(true);
+                return;
             }
+            setIsErrorMessage(false);
+            setSavedProfile(updated);
         }else if( event === 'save-edit' ) {
             const pinterestEditedItem = selectedProfile.map(profile => {
                 if (profile?.default_board_name?.label === pinterestItem?.default_board_name?.label) {

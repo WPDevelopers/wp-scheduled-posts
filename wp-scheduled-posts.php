@@ -119,7 +119,7 @@ final class WPSP
 		 * of free. Anything older keeps working, it just cannot serve what it no
 		 * longer has the code for, which is what the admin notice explains.
 		 */
-		define('WPSP_MIN_PRO_VERSION', '5.3.5');
+		define('WPSP_MIN_PRO_VERSION', '5.4.1');
 		define('WPSP_SETTINGS_NAME_OLD', 'wpsp_settings');
 		define('WPSP_SETTINGS_NAME', 'wpsp_settings_v5');
 		define('WPSP_PLUGIN_FILE', __FILE__);
@@ -301,28 +301,12 @@ final class WPSP
 
 	public function set_global_settings()
 	{
-		$this->social_profile_status_handler();
 		$GLOBALS['wpsp_settings_v5'] = json_decode(get_option(WPSP_SETTINGS_NAME));
 		if($this->check_pro_compatibility('5.0.0', '=')){
 			$GLOBALS['wpsp_settings'] = $GLOBALS['wpsp_settings_v5'];
 		}
 		else if($this->check_pro_compatibility('5.0.0', '<')){
 			$GLOBALS['wpsp_settings'] = json_decode(get_option(WPSP_SETTINGS_NAME_OLD));
-		}
-	}
-
-	public function social_profile_status_handler()
-	{
-		$settings = json_decode(get_option(WPSP_SETTINGS_NAME), true);
-		$multi_profile = \WPSP\Helper::social_profile_limit() > 1;
-		// The stored key keeps its old name so existing sites don't flip on update.
-		if( !empty($settings) && (!isset( $settings['is_pro'] ) || ( $settings['is_pro'] !== $multi_profile ) )) {
-			$settings['is_pro'] = $multi_profile;
-			if( $multi_profile ) {
-				$this->installer->get_social_profile_status_modified_data( $settings, 'revert');
-			}else{
-				$this->installer->get_social_profile_status_modified_data( $settings, 'convert');
-			}
 		}
 	}
 

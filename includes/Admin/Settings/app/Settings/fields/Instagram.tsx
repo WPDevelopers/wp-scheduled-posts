@@ -1,11 +1,9 @@
-import { __ } from '@wordpress/i18n';
 import classNames from 'classnames';
 import { useBuilderContext } from 'quickbuilder';
 import React, { useEffect, useState } from 'react';
 import Modal from 'react-modal';
-import Swal from 'sweetalert2';
 import { SweetAlertDeleteMsg } from '../ToasterMsg';
-import { socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
+import { socialProfileRequestHandler, switchProfile, profileStatusCache } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import MainProfile from './utils/MainProfile';
@@ -24,7 +22,6 @@ const Instagram = (props) => {
   const [platform, setPlatform] = useState('');
   const [selectedProfile, setSelectedProfile] = useState( sortedSelectedValue ?? [] );
   const [cachedStatus, setCashedStatus] = useState(cachedLocalData ?? {});
-  const [activeStatusCount,setActiveStatusCount] = useState(0);
   const [profileStatus, setProfileStatus] = useState(
       builderContext?.savedValues?.instagram_profile_status
   );
@@ -72,7 +69,6 @@ const Instagram = (props) => {
     setSelectedProfile(changeProfileStatus);
   };
   
-  const is_multi_profile = allowsMultipleProfiles();
   // Open and Close API credentials modal
   const openApiCredentialsModal = (accountType) => {
       localStorage.setItem('account_type', accountType);
@@ -83,77 +79,22 @@ const Instagram = (props) => {
     setApiCredentialsModal(false);
   };
   
-  const handleSelectedProfileStatusChange = (item, event) => {
-    if (event.target.checked) {
+  const handleSelectedProfileStatusChange = async (item, event) => {
+    const checked = event.target.checked;
+    const updatedData = await switchProfile({ platform: 'instagram', profiles: selectedProfile, item, checked });
+    if (!updatedData) {
+      return;
+    }
+    if (checked) {
       setProfileStatus(true);
     }
-    setCashedStatus((prevStatus) => {
-      if( is_multi_profile ) {
-        return { ...prevStatus, [item.id]: event.target.checked };
-      }else{
-        return { [item.id]: event.target.checked };
-      }
-    });
-    if ( is_multi_profile ) {
-      const updatedData = selectedProfile.map((selectedItem) => {
-        if (selectedItem.id === item.id) {
-          return {
-            ...selectedItem,
-            status: event.target.checked,
-          };
-        }
-        return selectedItem;
-      });
-      setSelectedProfile(updatedData);
-    }else{
-      if( activeStatusCount <= 1 ) {
-        let currentStatus = event.target.checked;
-        if( activeStatusCount === 1 && currentStatus ) {
-          Swal.fire({
-            title: __('Are you sure?','wp-scheduled-posts'),
-            text: __('Enabling this profile will deactivate other profile automatically.','wp-scheduled-posts'),
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            cancelButtonText: '<i class="wpsp-icon wpsp-close"></i>',
-            confirmButtonText: __('Yes, Enable it!', 'wp-scheduled-posts'),
-          }).then((result) => {
-            if (result.isConfirmed) {
-                const updatedData = selectedProfile.map((selectedItem) => {
-                  return {
-                    ...selectedItem,
-                    status: selectedItem.id === item.id ? currentStatus : false,
-                  };
-              });
-              setSelectedProfile(updatedData);
-            }
-          })
-        }else{
-          const updatedData = selectedProfile.map((selectedItem) => {
-              return {
-                ...selectedItem,
-                status: selectedItem.id === item.id ? currentStatus : false,
-              };
-          });
-          setSelectedProfile(updatedData);
-        }
-      }
-    }
+    setCashedStatus(profileStatusCache('instagram', updatedData));
+    setSelectedProfile(updatedData);
   };
   
   // Save selected profile data
   useEffect(() => {
     builderContext.setFieldValue([props.name], selectedProfile);
-    let count = 0;
-    if( selectedProfile ) {
-      selectedProfile.forEach(element => {
-        if( element.status ) {
-            count++;
-        }
-        setActiveStatusCount( count );
-      });
-    }
   }, [selectedProfile]);
 
   // Save profile status data

@@ -52,9 +52,6 @@ class SocialProfile
             }
 
         }, 10, 3);
-        // add profile id to linkedin page
-        add_filter('wpsp_filter_linkedin_pages', [ $this, 'filter_linkedin_page_data' ], 10, 2);
-
         add_action('admin_init', [ $this, 'store_social_code_to_transient' ], -1 );
     }
 
@@ -89,28 +86,9 @@ class SocialProfile
         }
         return $instagram_profiles;
     }
-    // Function to add LinkedIn profile ID to a page
-    public function wpsp_add_linkedin_profile_id_to_page( $page, $profile ) {
-        if( !empty( $profile['id'] ) ) {
-            $page['profile_id'] = $profile['id'];
-        }
-        return $page;
-    }
-
-    // Function to filter LinkedIn page data
-    public function filter_linkedin_page_data( $pages, $profile ) {
-        return array_map(function($page) use ($profile) {
-            return $this->wpsp_add_linkedin_profile_id_to_page($page, $profile);
-        }, $pages);
-    }
-
     public function social_single_profile_checkpoint($platform)
     {
-        if (!in_array($platform, ['pinterest', 'facebook', 'twitter', 'linkedin'], true)) {
-            return true;
-        }
-        $social_profile = \WPSP\Helper::get_settings($platform . '_profile_list');
-        return empty($social_profile) || \count($social_profile) < \WPSP\Helper::social_profile_limit();
+        return \WPSP\Helper::can_add_social_profile($platform);
     }
 
 
@@ -539,21 +517,28 @@ class SocialProfile
                     }
                 }
 
-                $pages     = $linkedin->getCompanyPages($access_token);
                 $is_openid = ( $openIDConnect && $openIDConnect !== 'false' && $openIDConnect !== 'undefined' );
                 if( $is_openid ) {
                     $profiles = $linkedin->userinfo($access_token);
                 }else{
                     $profiles = $linkedin->getPerson($access_token);
                 }
-                // LinkedIn sent no member: show its reason instead of a blank profile, unless there are pages to add (65261).
                 $profile_error = isset($profiles['error']) ? $profiles['error'] : '';
                 unset($profiles['error']);
+                /**
+                 * LinkedIn accounts besides the member that this grant can post as, e.g. Pages.
+                 *
+                 * @param array  $pages        Accounts to offer, each with id, name and type.
+                 * @param string $access_token The grant's access token.
+                 * @param array  $member       The member's profile; no id when LinkedIn sent none.
+                 */
+                $pages = apply_filters('wpsp_linkedin_pages', array(), $access_token, $profiles);
+                $pages = is_array($pages) ? array_values($pages) : array();
+                // LinkedIn sent no member: show its reason instead of a blank profile, unless there are pages to add (65261).
                 if ($profile_error !== '' && empty($pages)) {
                     wp_send_json_error($profile_error);
                     wp_die();
                 }
-                $pages = apply_filters('wpsp_filter_linkedin_pages', $pages, $profiles);
                 $info = array(
                     '__id'          => time(),
                     'app_id'        => $app_id,
@@ -985,6 +970,11 @@ class SocialProfile
         $openIDConnect = (isset($_POST['openIDConnect']) ? $_POST['openIDConnect'] : '');
         $accountType = (isset($_POST['accountType']) ? $_POST['accountType'] : '');
 
+        if ($type !== '' && !$this->social_single_profile_checkpoint(sanitize_key($type))) {
+            wp_send_json_error($this->multiProfileErrorMessage);
+            wp_die();
+        }
+
         // The request becomes the OAuth state, which travels in the consent URL
         // and comes back in the callback URL. Neither the app secret nor the
         // nonce belongs in a query string, so the secret stays on this side.
@@ -992,10 +982,6 @@ class SocialProfile
         unset($request['appSecret'], $request['nonce']);
 
         if ($type == 'pinterest') {
-            if (!$this->social_single_profile_checkpoint($type)) {
-                wp_send_json_error($this->multiProfileErrorMessage);
-                wp_die();
-            }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
                 $pinterest = new Pinterest(
@@ -1014,23 +1000,16 @@ class SocialProfile
                 wp_die();
             }
         } else if ($type == 'linkedin') {
-            if (!$this->social_single_profile_checkpoint($type)) {
-                wp_send_json_error($this->multiProfileErrorMessage);
-                wp_die();
-            }
-            $scope = WPSCP_LINKEDIN_SCOPE;
-            if($openIDConnect && $openIDConnect !== 'false' && $openIDConnect !== 'undefined' && $accountType === 'profile'){
-                $scope = WPSCP_LINKEDIN_SCOPE_OPENID;
-            }
-            elseif($openIDConnect && $openIDConnect !== 'false' && $openIDConnect !== 'undefined' && $accountType === 'page') {
-                $scope = WPSCP_LINKEDIN_SCOPE_OPENID_PAGE;
-            }
-            elseif($accountType === 'page'){
-                $scope = WPSCP_LINKEDIN_BUSINESS_SCOPE;
-            }
-            elseif($accountType === 'profile'){
-                $scope = WPSCP_LINKEDIN_SCOPE;
-            }
+            $is_openid = $openIDConnect && $openIDConnect !== 'false' && $openIDConnect !== 'undefined';
+            $scope     = ($is_openid && $accountType === 'profile') ? WPSCP_LINKEDIN_SCOPE_OPENID : WPSCP_LINKEDIN_SCOPE;
+            /**
+             * OAuth scopes asked for when connecting LinkedIn.
+             *
+             * @param string $scope        The member's scopes.
+             * @param string $account_type The account kind picked: profile, or one an add-on offers.
+             * @param bool   $is_openid    Whether the app uses OpenID Connect.
+             */
+            $scope = apply_filters('wpsp_linkedin_auth_scope', $scope, $accountType, (bool) $is_openid);
 
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
@@ -1051,10 +1030,6 @@ class SocialProfile
                 wp_die();
             }
         } else if ($type == 'twitter') {
-            if (!$this->social_single_profile_checkpoint($type)) {
-                wp_send_json_error($this->multiProfileErrorMessage);
-                wp_die();
-            }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
                 $connection = new TwitterOAuth(
@@ -1071,10 +1046,6 @@ class SocialProfile
                 wp_die();
             }
         } else if ($type == 'facebook') {
-            if (!$this->social_single_profile_checkpoint($type)) {
-                wp_send_json_error($this->multiProfileErrorMessage);
-                wp_die();
-            }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
                 $state = base64_encode(json_encode($request));
@@ -1088,10 +1059,6 @@ class SocialProfile
                 wp_die();
             }
         } else if( $type == 'instagram' ) {
-            if (!$this->social_single_profile_checkpoint($type)) {
-                wp_send_json_error($this->multiProfileErrorMessage);
-                wp_die();
-            }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
                 // The configuration ID travels in the state too, so the callback
@@ -1153,10 +1120,6 @@ class SocialProfile
                 wp_die();
             }
         } else if ($type == 'threads') {
-            // if (!$this->social_single_profile_checkpoint($type)) {
-            //     wp_send_json_error($this->multiProfileErrorMessage);
-            //     wp_die();
-            // }
             try {
                 $request['redirect_URI'] = OAuthPopup::return_url();
                 $state = base64_encode(json_encode($request));

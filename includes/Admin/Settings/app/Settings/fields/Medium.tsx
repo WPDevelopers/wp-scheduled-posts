@@ -3,9 +3,8 @@ import classNames from 'classnames';
 import { useBuilderContext } from 'quickbuilder';
 import React, { useEffect, useState } from 'react';
 import Modal from 'react-modal';
-import Swal from 'sweetalert2';
 import { SweetAlertDeleteMsg, SweetAlertToaster } from '../ToasterMsg';
-import { fetchDataFromAPI, socialProfileRequestHandler, allowsMultipleProfiles } from '../helper/helper';
+import { fetchDataFromAPI, socialProfileRequestHandler, switchProfile, profileStatusCache, addProfile } from '../helper/helper';
 import ApiCredentialsForm from './Modals/ApiCredentialsForm';
 import SocialModal from './Modals/SocialModal';
 import MainProfile from './utils/MainProfile';
@@ -27,7 +26,6 @@ const Medium = (props) => {
     const [savedProfile,setSavedProfile] = useState(props?.value ?? []);
     const [selectedProfile, setSelectedProfile] = useState( sortedSelectedValue ?? [] );
     const [cachedStatus, setCashedStatus] = useState(cachedLocalData ?? {});
-    const [activeStatusCount,setActiveStatusCount] = useState(0);
     const [profileStatus, setProfileStatus] = useState(
         builderContext?.savedValues?.medium_profile_status
     );
@@ -88,7 +86,6 @@ const Medium = (props) => {
         setSelectedProfile(changeProfileStatus);
     };
     
-    const is_multi_profile = allowsMultipleProfiles();
     // Open and Close API credentials modal
     const openApiCredentialsModal = (accountType) => {
         localStorage.setItem('account_type', accountType);
@@ -99,77 +96,22 @@ const Medium = (props) => {
         setApiCredentialsModal(false);
     };
     
-    const handleSelectedProfileStatusChange = (item, event) => {
-        if (event.target.checked) {
-        setProfileStatus(true);
+    const handleSelectedProfileStatusChange = async (item, event) => {
+        const checked = event.target.checked;
+        const updatedData = await switchProfile({ platform: 'medium', profiles: selectedProfile, item, checked });
+        if (!updatedData) {
+            return;
         }
-        setCashedStatus((prevStatus) => {
-        if( is_multi_profile ) {
-            return { ...prevStatus, [item.id]: event.target.checked };
-        }else{
-            return { [item.id]: event.target.checked };
+        if (checked) {
+            setProfileStatus(true);
         }
-        });
-        if ( is_multi_profile ) {
-        const updatedData = selectedProfile.map((selectedItem) => {
-            if (selectedItem.id === item.id) {
-            return {
-                ...selectedItem,
-                status: event.target.checked,
-            };
-            }
-            return selectedItem;
-        });
+        setCashedStatus(profileStatusCache('medium', updatedData));
         setSelectedProfile(updatedData);
-        }else{
-        if( activeStatusCount <= 1 ) {
-            let currentStatus = event.target.checked;
-            if( activeStatusCount === 1 && currentStatus ) {
-            Swal.fire({
-                title: __('Are you sure?','wp-scheduled-posts'),
-                text: __('Enabling this profile will deactivate other profile automatically.','wp-scheduled-posts'),
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                cancelButtonText: '<i class="wpsp-icon wpsp-close"></i>',
-                confirmButtonText: __('Yes, Enable it!', 'wp-scheduled-posts'),
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    const updatedData = selectedProfile.map((selectedItem) => {
-                    return {
-                        ...selectedItem,
-                        status: selectedItem.id === item.id ? currentStatus : false,
-                    };
-                });
-                setSelectedProfile(updatedData);
-                }
-            })
-            }else{
-            const updatedData = selectedProfile.map((selectedItem) => {
-                return {
-                    ...selectedItem,
-                    status: selectedItem.id === item.id ? currentStatus : false,
-                };
-            });
-            setSelectedProfile(updatedData);
-            }
-        }
-        }
     };
     
     // Save selected profile data
     useEffect(() => {
         builderContext.setFieldValue([props.name], selectedProfile);
-        let count = 0;
-        if( selectedProfile ) {
-            selectedProfile.forEach(element => {
-                if( element.status ) {
-                    count++;
-                }
-                setActiveStatusCount( count );
-            });
-        }
     }, [selectedProfile]);
 
     // Save profile status data
@@ -220,33 +162,14 @@ const Medium = (props) => {
 
     const addMediumProfile = (event, profileInfo) => {
         if( event.target.checked ) {
-            if (!is_multi_profile) {
-                // @ts-ignore
-                if (!savedProfile || (savedProfile && savedProfile.length == 0)) {
-                    setIsErrorMessage(false)
-                    if (!savedProfile.some((profile) => profile.id === profileInfo.id)) {
-                        profileInfo.status = profileStatus;
-                        setSavedProfile((prevItems) => [...prevItems, profileInfo]);
-                    }
-                } else {
-                    event.target.checked = false;
-                    setIsErrorMessage(true)
-                }
-            } else {
-                if ( savedProfile && !savedProfile.some((profile) => profile.id === profileInfo.id)) {
-                    profileInfo.status = profileStatus;
-                    let updatedSavedProfile = savedProfile.map(savedItem => {
-                        if (savedItem.id === profileInfo.id) {
-                            return { ...savedItem, access_token: 'token' };
-                        }
-                        return savedItem;
-                        
-                    });
-                    updatedSavedProfile.push(profileInfo);
-                    setSavedProfile(updatedSavedProfile);
-                    setIsErrorMessage(false)
-                }
+            const updated = addProfile({ platform: 'medium', profiles: savedProfile, item: { ...profileInfo, status: profileStatus } });
+            if (!updated) {
+                event.target.checked = false;
+                setIsErrorMessage(true);
+                return;
             }
+            setIsErrorMessage(false);
+            setSavedProfile(updated);
         }else{
             setIsErrorMessage(false)
             setSavedProfile((prevItems) => prevItems.filter((prevItem) => prevItem.id !== profileInfo.id));

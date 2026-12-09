@@ -1,4 +1,7 @@
 import apiFetch from '@wordpress/api-fetch';
+import { applyFilters } from '@wordpress/hooks';
+import { __ } from '@wordpress/i18n';
+import Swal from 'sweetalert2';
 
 export const removeNull = (obj) => {
   Object.keys(obj).forEach((key) => {
@@ -596,8 +599,97 @@ export const handleImageError = (e) => {
     e.target.src = placeholderImage; // Set the placeholder image
 };
 
-// One profile per network unless an add-on raises the limit (Helper::social_profile_limit()).
-export const allowsMultipleProfiles = () => {
-    // @ts-ignore
-    return Number(wpspSettingsGlobal?.social_profile_limit) > 1;
+// Pinterest saves one entry per board, so the board tells entries apart.
+export const profileKey = (platform, profile) => (
+    platform === 'pinterest' ? profile?.default_board_name?.value : profile?.id
+);
+
+// Free keeps one profile on per network.
+const switchOneProfile = async ({ platform, profiles, item, checked }) => {
+    const key = profileKey(platform, item);
+    if (!checked) {
+        return profiles.map((profile) => profileKey(platform, profile) === key ? { ...profile, status: false } : profile);
+    }
+    if (item?.type === 'organization') {
+        Swal.fire({
+            icon: 'info',
+            text: __('Sharing to LinkedIn Pages needs SchedulePress Pro.', 'wp-scheduled-posts'),
+        });
+        return null;
+    }
+    if (profiles.some((profile) => profile?.status && profileKey(platform, profile) !== key)) {
+        const result = await Swal.fire({
+            title: __('Are you sure?', 'wp-scheduled-posts'),
+            text: __('Enabling this profile will deactivate other profile automatically.', 'wp-scheduled-posts'),
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            cancelButtonText: '<i class="wpsp-icon wpsp-close"></i>',
+            confirmButtonText: __('Yes, Enable it!', 'wp-scheduled-posts'),
+        });
+        if (!result.isConfirmed) {
+            return null;
+        }
+    }
+    return profiles.map((profile) => ({ ...profile, status: profileKey(platform, profile) === key }));
 };
+
+/**
+ * Switch a saved profile on or off. Resolves to the new list, or null when nothing changes.
+ * An add-on replaces the rule through the wpsp_social_profile_switch filter.
+ */
+export const switchProfile = async ({ platform, profiles, item, checked }) => {
+    const args = { platform, profiles: profiles || [], item, checked };
+    const handler = applyFilters('wpsp_social_profile_switch', switchOneProfile, args);
+    return typeof handler === 'function' ? await handler(args) : null;
+};
+
+// Free connects one profile per network.
+const addOneProfile = ({ profiles, item }) => (profiles.length ? null : [item]);
+
+/**
+ * The saved list with a newly connected profile in it, or null when the network already has its profile.
+ * An add-on replaces the rule through the wpsp_social_profile_add filter.
+ */
+export const addProfile = ({ platform, profiles, item }) => {
+    const args = { platform, profiles: Array.isArray(profiles) ? profiles : [], item };
+    const handler = applyFilters('wpsp_social_profile_add', addOneProfile, args);
+    return typeof handler === 'function' ? handler(args) : null;
+};
+
+/**
+ * Account types offered when connecting a network; an add-on can offer more.
+ */
+export const socialAccountTypes = (platform, options: any[]): any[] => {
+    const filtered = applyFilters('wpsp_social_account_types', options, { platform });
+    return Array.isArray(filtered) ? filtered : options;
+};
+
+// Free shares to the first switched-on profile of a network, never to a LinkedIn Page.
+const isPage = (platform, profile) => platform === 'linkedin' && profile?.type === 'organization';
+const sharesFirstOnly = ({ platform, profiles, item }) => {
+    if (isPage(platform, item)) {
+        return false;
+    }
+    const first = profiles.find((profile) => profile?.status && !isPage(platform, profile));
+    return !first || profileKey(platform, first) === profileKey(platform, item);
+};
+
+/**
+ * Whether posts are shared to this switched-on profile.
+ * An add-on replaces the rule through the wpsp_social_profile_shared filter.
+ */
+export const isSharedProfile = ({ platform, profiles, item }) => {
+    if (!item?.status) {
+        return false;
+    }
+    const args = { platform, profiles: Array.isArray(profiles) ? profiles : [], item };
+    const handler = applyFilters('wpsp_social_profile_shared', sharesFirstOnly, args);
+    return typeof handler === 'function' ? !!handler(args) : false;
+};
+
+// The cached switch states of a card, so its main switch can restore them.
+export const profileStatusCache = (platform, profiles) => Object.fromEntries(
+    (profiles || []).map((profile) => [profileKey(platform, profile), !!profile?.status])
+);

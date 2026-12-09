@@ -526,6 +526,38 @@ class InstantShare
     }
 
     /**
+     * Stored position of the profile to share to, or null when it is not one of $profiles.
+     *
+     * @param array  $profiles    From Helper::get_social_profile(), keys are stored positions.
+     * @param string $profile_id  Profile id from the request; empty to use $platform_key.
+     * @param mixed  $platform_key Stored position from the request.
+     * @param array  $fields      Profile fields that may hold the id.
+     * @return int|string|null
+     */
+    private function find_profile_key( $profiles, $profile_id, $platform_key, $fields = [ 'id' ] )
+    {
+        if ( ! is_array( $profiles ) ) {
+            return null;
+        }
+        $given = is_scalar( $platform_key ) && '' !== (string) $platform_key && isset( $profiles[ $platform_key ] ) ? $platform_key : null;
+        $given = is_numeric( $given ) ? (int) $given : $given;
+        if ( '' === (string) $profile_id ) {
+            return $given;
+        }
+        // Two entries can share an account id (Pinterest boards), so the given position wins when it matches.
+        $keys = null === $given ? array_keys( $profiles ) : array_merge( [ $given ], array_keys( $profiles ) );
+        foreach ( $keys as $key ) {
+            foreach ( $fields as $field ) {
+                $profile = $profiles[ $key ];
+                if ( isset( $profile->{$field} ) && is_scalar( $profile->{$field} ) && (string) $profile->{$field} === (string) $profile_id ) {
+                    return $key;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * aja request call back
      * fetch selected profile
      */
@@ -721,7 +753,6 @@ class InstantShare
         $is_share_on_publish = (isset($_GET['share_on_publish']) ? $_GET['share_on_publish'] : false);
         $profileID = (isset($_GET['id']) ? sanitize_text_field($_GET['id']) : '');
         $platformKey = (isset($_GET['platformKey']) ? sanitize_text_field($_GET['platformKey']) : '');
-        $reservedPlatformKey = (isset($_GET['platformKey']) ? sanitize_text_field($_GET['platformKey']) : '');
         $pinterest_board_type = (isset($_GET['pinterest_board_type']) ? sanitize_text_field($_GET['pinterest_board_type']) : '');
         $pinterestBoardName = (isset($_GET['pinterest_custom_board_name']) ? sanitize_text_field($_GET['pinterest_custom_board_name']) : '');
         $pinterestSectionName = (isset($_GET['pinterest_custom_section_name']) ? sanitize_text_field($_GET['pinterest_custom_section_name']) : '');
@@ -732,10 +763,10 @@ class InstantShare
         // all social platform
         if ($platform == 'facebook') {
             $facebook = \WPSP\Helper::get_social_profile(WPSCP_FACEBOOK_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($facebook[$platformKey]->id) ? $facebook[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($facebook, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($facebook, 'id')) : intval($platformKey);
             if ($facebook[$platformKey]->status == false) {
                 wp_die();
             }
@@ -756,10 +787,10 @@ class InstantShare
             }
         } else if ($platform == 'twitter') {
             $twitter = \WPSP\Helper::get_social_profile(WPSCP_TWITTER_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($twitter[$platformKey]->id) ? $twitter[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($twitter, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($twitter, 'id')) : intval($platformKey);
             // if disable account then it will be off
             if ($twitter[$platformKey]->status == false) {
                 wp_die();
@@ -780,17 +811,10 @@ class InstantShare
             }
         } else if ($platform == 'linkedin') {
             $linkedin = \WPSP\Helper::get_social_profile(WPSCP_LINKEDIN_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($linkedin[$platformKey]->id) ? $linkedin[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($linkedin, $profileID, $platformKey, ['__id', 'id']);
+            if ($platformKey === null) {
+                wp_die();
             }
-            if (($platformKey = array_search($profileID, array_column($linkedin, '__id'))) !== false) {
-                $platformKey = intval($platformKey);
-            } elseif (($platformKey = array_search($profileID, array_column($linkedin, 'id'))) !== false) {
-                $platformKey = intval($platformKey);
-            } else {
-                $platformKey = null; // Or any default value
-            }
-            
             // if disable account then it will be off
             if ($linkedin[$platformKey]->status == false) {
                 wp_die();
@@ -807,12 +831,9 @@ class InstantShare
             }
         } else if ($platform == 'pinterest') {
             $pinterest = \WPSP\Helper::get_social_profile(WPSCP_PINTEREST_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($pinterest[$platformKey]->id) ? $pinterest[$platformKey]->id : null;
-            }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($pinterest, 'id')) : intval($platformKey);
-            if( empty( $platformKey ) ) {
-                $platformKey = $reservedPlatformKey;
+            $platformKey = $this->find_profile_key($pinterest, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
             // if disable account then it will be off
             if ($pinterest[$platformKey]->status == false) {
@@ -832,10 +853,10 @@ class InstantShare
             }
         } else if ($platform == 'instagram') {
             $instagram = \WPSP\Helper::get_social_profile(WPSCP_INSTAGRAM_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($instagram[$platformKey]->id) ? $instagram[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($instagram, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($instagram, 'id')) : intval($platformKey);
             if ($instagram[$platformKey]->status == false) {
                 wp_die();
             }
@@ -856,10 +877,10 @@ class InstantShare
             }
         } else if ($platform == 'medium') {
             $medium = \WPSP\Helper::get_social_profile(WPSCP_MEDIUM_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($medium[$platformKey]->id) ? $medium[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($medium, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($medium, 'id')) : intval($platformKey);
             if ($medium[$platformKey]->status == false) {
                 wp_die();
             }
@@ -880,10 +901,10 @@ class InstantShare
             }
         }  else if ($platform == 'threads') {
             $threads = \WPSP\Helper::get_social_profile(WPSCP_THREADS_OPTION_NAME);
-			if( empty($profileID) ) {
-                $profileID = !empty($threads[$platformKey]->id) ? $threads[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($threads, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty( $profileID ) ? array_search($profileID, array_column($threads, 'id')) : intval($platformKey);
             if ($threads[$platformKey]->status == false) {
                 wp_die();
             }
@@ -903,10 +924,10 @@ class InstantShare
             }
         } else if ($platform == 'bluesky') {
             $bluesky = \WPSP\Helper::get_social_profile(WPSCP_BLUESKY_OPTION_NAME);
-            if (empty($profileID)) {
-                $profileID = !empty($bluesky[$platformKey]->id) ? $bluesky[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($bluesky, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty($profileID) ? array_search($profileID, array_column($bluesky, 'id')) : intval($platformKey);
             if ($bluesky[$platformKey]->status == false) {
                 wp_die();
             }
@@ -926,10 +947,10 @@ class InstantShare
             }
         } else if ($platform == 'mastodon') {
             $mastodon = \WPSP\Helper::get_social_profile(WPSCP_MASTODON_OPTION_NAME);
-            if (empty($profileID)) {
-                $profileID = !empty($mastodon[$platformKey]->id) ? $mastodon[$platformKey]->id : null;
+            $platformKey = $this->find_profile_key($mastodon, $profileID, $platformKey);
+            if ($platformKey === null) {
+                wp_die();
             }
-            $platformKey = !empty($profileID) ? array_search($profileID, array_column($mastodon, 'id')) : intval($platformKey);
             if ($mastodon[$platformKey]->status == false) {
                 wp_die();
             }
@@ -951,12 +972,9 @@ class InstantShare
             // the listener only has to post; the lookup is identical for every
             // network and there is no reason to repeat it outside.
             $profiles = \WPSP\Helper::get_social_profile($extensionPlatform['list_key']);
-            if (empty($profileID)) {
-                $profileID = !empty($profiles[$platformKey]->id) ? $profiles[$platformKey]->id : null;
-            }
-            $platformKey = !empty($profileID) ? array_search($profileID, array_column($profiles, 'id')) : intval($platformKey);
+            $platformKey = $this->find_profile_key($profiles, $profileID, $platformKey);
 
-            if (empty($profiles[$platformKey]) || $profiles[$platformKey]->status == false) {
+            if ($platformKey === null || $profiles[$platformKey]->status == false) {
                 wp_die();
             }
 

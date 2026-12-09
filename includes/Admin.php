@@ -715,7 +715,6 @@ class Admin
         $instagramShareType = get_post_meta(get_the_ID(), '_instagram_share_type', true);
         $twitterShareType = get_post_meta(get_the_ID(), '_twitter_share_type', true);
         $linkedinShareType = get_post_meta(get_the_ID(), '_linkedin_share_type', true);
-        $linkedinShareTypePage = get_post_meta(get_the_ID(), '_linkedin_share_type_page', true);
         $pinterestShareType = get_post_meta(get_the_ID(), '_pinterest_share_type', true);
         $instagramShareType = get_post_meta(get_the_ID(), '_instagram_share_type', true);
         $mediumShareType = get_post_meta(get_the_ID(), '_medium_share_type', true);
@@ -733,45 +732,21 @@ class Admin
 
         $filteredSelectedProfiles = array_filter($filteredSelectedProfiles);
 
-        // profile
-        $profile_limit = \WPSP\Helper::social_profile_limit();
-        // LinkedIn Pages come with multiple profiles.
-        $linkedin_pages = $profile_limit > 1;
-        $facebookProfile = \WPSP\Helper::get_settings('facebook_profile_list');
-        if (is_array($facebookProfile)) {
-            $facebookProfile = array_slice($facebookProfile, 0, $profile_limit, true);
-        }
-
-        // profile
-        $instagramProfile = \WPSP\Helper::get_settings('instagram_profile_list');
-        if (is_array($instagramProfile)) {
-            $instagramProfile = array_slice($instagramProfile, 0, $profile_limit, true);
-        }
-        $twitterProfile = \WPSP\Helper::get_settings('twitter_profile_list');
-        if (is_array($twitterProfile)) {
-            $twitterProfile = array_slice($twitterProfile, 0, $profile_limit, true);
-        }
-        $linkedinProfile = \WPSP\Helper::get_settings('linkedin_profile_list');
-        if (is_array($linkedinProfile)) {
-            if (!$linkedin_pages) {
-                $linkedinProfile = array_filter($linkedinProfile, function ($single_linkedin) {
-                    return $single_linkedin->type == 'person';
-                });
-            }
-            $linkedinProfile = array_slice($linkedinProfile, 0, $profile_limit, true);
-        }
-        $pinterestProfile = \WPSP\Helper::get_settings('pinterest_profile_list');
-        if (is_array($pinterestProfile)) {
-            $pinterestProfile = array_slice($pinterestProfile, 0, $profile_limit, true);
-        }
-        $mediumProfile = \WPSP\Helper::get_settings('medium_profile_list');
-        if (is_array($mediumProfile)) {
-            $mediumProfile = array_slice($mediumProfile, 0, $profile_limit, true);
-        }
-        $threadsProfile = \WPSP\Helper::get_settings('threads_profile_list');
-        if (is_array($threadsProfile)) {
-            $threadsProfile = array_slice($threadsProfile, 0, $profile_limit, true);
-        }
+        // Only switched-on profiles a post can be shared to.
+        $shared = function ($list_key) {
+            return array_filter(\WPSP\Helper::get_social_profile($list_key), function ($profile) {
+                return !empty($profile->status);
+            });
+        };
+        $facebookProfile  = $shared('facebook_profile_list');
+        $instagramProfile = $shared('instagram_profile_list');
+        $twitterProfile   = $shared('twitter_profile_list');
+        $linkedinProfile  = array_filter($shared('linkedin_profile_list'), function ($single_linkedin) {
+            return isset($single_linkedin->type) && $single_linkedin->type == 'person';
+        });
+        $pinterestProfile = $shared('pinterest_profile_list');
+        $mediumProfile    = $shared('medium_profile_list');
+        $threadsProfile   = $shared('threads_profile_list');
         ?>
         <div class="el-social-share-platform">
             <h4><?php echo esc_html__('Choose Social Share Platform', 'wp-scheduled-posts') ?></h4>
@@ -873,12 +848,12 @@ class Admin
                                             value="wpsp-el-social-linkedin-profile"
                                             checked><?php echo esc_html__('Profile', 'wp-scheduled-posts') ?>
                                     </label>
-                                    <?php if ($linkedin_pages): ?>
-                                    <label for="wpsp-el-social-linkedin-page-tab">
-                                        <input type="radio" data-platform="linkedin-tab" id="wpsp-el-social-linkedin-page-tab"
-                                            name="wpsp-el-content-linkedin-tab" value="wpsp-el-social-linkedin-page"><?php echo esc_html__('Page', 'wp-scheduled-posts') ?>
-                                    </label>
-                                    <?php endif ?>
+                                    <?php
+                                    /**
+                                     * More LinkedIn account tabs in the Elementor share panel, after Profile.
+                                     */
+                                    do_action('wpsp_elementor_linkedin_tabs');
+                                    ?>
                                 </div>
                                 <?php if (!empty($linkedinIntegation) && !empty($linkedinIntegation)): ?>
                                     <div class="wpsp-el-content wpsp-el-content-linkedin wpsp-el-social-linkedin-profile"
@@ -930,55 +905,14 @@ class Admin
                                             <?php endif ?>
                                         <?php endif ?>
                                     </div>
-                                    <div class="wpsp-el-content wpsp-el-content-linkedin wpsp-el-social-linkedin-page"
-                                        data-value="wpsp-el-social-linkedin-page" style="display: none;">
-                                        <?php if (count($linkedinProfile) > 0 && $linkedin_pages): ?>
-                                            <?php
-                                            $count = 0;
-                                            foreach ($linkedinProfile as $linkedin) {
-                                                if ($linkedin->type == 'organization') {
-                                                    $count++;
-                                                }
-                                            }
-                                            ?>
-                                            <?php if ($count != 0): ?>
-                                                <div class="wpsp-el-container">
-                                                    <label><input type="radio" data-platform="linkedin-page"
-                                                            name="wpsp-el-content-linkedin-page"
-                                                            value="wpsp-el-social-linkedin-page-default" <?php echo ((!empty($linkedinShareTypePage) && $linkedinShareTypePage == 'default') || empty($linkedinShareTypePage)) ? 'checked' : '' ?>><?php echo esc_html__('Default', 'wp-scheduled-posts') ?></label>
-                                                    <label><input type="radio" data-platform="linkedin-page"
-                                                            name="wpsp-el-content-linkedin-page" value="wpsp-el-social-linkedin-page-custom"
-                                                            <?php echo !empty($linkedinShareTypePage) && $linkedinShareTypePage == 'custom' ? 'checked' : '' ?>><?php echo esc_html__('Custom', 'wp-scheduled-posts') ?></label>
-                                                </div>
-                                                <div class="wpsp-el-content wpsp-el-content-linkedin-page"
-                                                    data-value="wpsp-el-social-linkedin-page-custom"
-                                                    style="<?php echo !empty($linkedinShareTypePage) && $linkedinShareTypePage == 'custom' ? 'display: block;' : 'display: none;' ?>">
-                                                    <?php foreach ($linkedinProfile as $linkedin): ?>
-                                                        <?php if ($linkedin->type == 'organization'): ?>
-                                                            <div class="linkedin-profile social-profile">
-                                                                <input type="checkbox"
-                                                                    value="<?php echo !empty($linkedin->name) ? $linkedin->name : '' ?>"
-                                                                    name="wpsp_el_social_linkedin[]" <?php echo in_array($linkedin->name, $filteredSelectedProfiles) ? 'checked' : '' ?>>
-                                                                <h3><?php echo isset($linkedin->name) ? $linkedin->name : '' ?>
-                                                                    <?php echo esc_html__('(Page)', 'wp-scheduled-posts') ?>
-                                                                </h3>
-                                                            </div>
-                                                        <?php endif; ?>
-                                                    <?php endforeach ?>
-                                                </div>
-                                            <?php else: ?>
-                                                <div class="wpsp-el-empty-profile-message">
-                                                    <?php
-                                                    echo sprintf(
-                                                        /* translators: %1$s: URL to the SchedulePress social profile settings page */
-                                                        __('It seems you haven\'t connected any profile/page in your <a href="%1$s">SchedulePress settings</a>.', 'wp-scheduled-posts'),
-                                                        admin_url('admin.php?page=schedulepress&tab=social-profile')
-                                                    );
-                                                    ?>
-                                                </div>
-                                            <?php endif ?>
-                                        <?php endif ?>
-                                    </div>
+                                    <?php
+                                    /**
+                                     * Panels for the tabs added by wpsp_elementor_linkedin_tabs.
+                                     *
+                                     * @param array $selected Names of the profiles this post is shared to.
+                                     */
+                                    do_action('wpsp_elementor_linkedin_panels', $filteredSelectedProfiles);
+                                    ?>
                                 <?php else: ?>
                                     <div class="wpsp-el-empty-profile-message">
                                         <?php
@@ -1311,7 +1245,6 @@ class Admin
                 'wpsp-el-content-facebook' => '',
                 'wpsp-el-content-twitter' => '',
                 'wpsp-el-content-linkedin-profile' => '',
-                'wpsp-el-content-linkedin-page' => '',
                 'wpsp-el-content-pinterest' => '',
                 'wpsp-el-content-threads' => '',
                 'wpsp_el_social_facebook' => [],
@@ -1400,15 +1333,19 @@ class Admin
                     $selectedSocialProfiles = array_merge($selectedSocialProfiles, $twitterProfile);
                 }
             }
-            if (!empty($args['wpsp_el_social_linkedin']) && !empty($linkedinProfile)) {
-                if (((!empty($args['wpsp-el-content-linkedin-page']) && $args['wpsp-el-content-linkedin-page'] == 'wpsp-el-social-linkedin-page-custom') || (!empty($args['wpsp-el-content-linkedin-profile']) && $args['wpsp-el-content-linkedin-profile'] == 'wpsp-el-social-linkedin-profile-custom'))) {
+            // Members only; an add-on adds its own LinkedIn accounts through the filter below.
+            $linkedinMembers = is_array($linkedinProfile) ? array_filter($linkedinProfile, function ($obj) {
+                return empty($obj->type) || $obj->type === 'person';
+            }) : [];
+            if (!empty($args['wpsp_el_social_linkedin']) && !empty($linkedinMembers)) {
+                if (!empty($args['wpsp-el-content-linkedin-profile']) && $args['wpsp-el-content-linkedin-profile'] == 'wpsp-el-social-linkedin-profile-custom') {
                     $selectedLinkedinProfile = (array) $args['wpsp_el_social_linkedin'];
-                    $linkedinSelectedProfile = array_filter($linkedinProfile, function ($obj) use ($selectedLinkedinProfile) {
+                    $linkedinSelectedProfile = array_filter($linkedinMembers, function ($obj) use ($selectedLinkedinProfile) {
                         return in_array($obj->name, $selectedLinkedinProfile);
                     });
                     $selectedSocialProfiles = array_merge($linkedinSelectedProfile, $selectedSocialProfiles);
                 } else {
-                    $selectedSocialProfiles = array_merge($selectedSocialProfiles, $linkedinProfile);
+                    $selectedSocialProfiles = array_merge($selectedSocialProfiles, $linkedinMembers);
                 }
             }
             if (!empty($pinterestProfile) && !empty($args['wpsp-el-content-pinterest'])) {
@@ -1472,6 +1409,13 @@ class Admin
                     $selectedSocialProfiles = array_merge($selectedSocialProfiles, $threadsProfile);
                 }
             }
+            /**
+             * Profiles picked in the Elementor share panel, before they are saved.
+             *
+             * @param array $selected Stored profiles picked so far.
+             * @param array $args     The submitted panel fields.
+             */
+            $selectedSocialProfiles = apply_filters('wpsp_elementor_selected_social_profiles', $selectedSocialProfiles, $args);
             $selectedSocialProfiles = $this->wpsp_format_profile_data($selectedSocialProfiles);
             if (Helper::is_enable_classic_editor()) {
                 update_post_meta($args['id'], '_selected_social_profile', $selectedSocialProfiles);
@@ -1492,14 +1436,6 @@ class Admin
                     update_post_meta($args['id'], '_linkedin_share_type', 'custom');
                 } else {
                     update_post_meta($args['id'], '_linkedin_share_type', 'default');
-                }
-            }
-
-            if (!empty($args['wpsp-el-content-linkedin-page'])) {
-                if ($args['wpsp-el-content-linkedin-page'] == 'wpsp-el-social-linkedin-page-custom') {
-                    update_post_meta($args['id'], '_linkedin_share_type_page', 'custom');
-                } else {
-                    update_post_meta($args['id'], '_linkedin_share_type_page', 'default');
                 }
             }
 

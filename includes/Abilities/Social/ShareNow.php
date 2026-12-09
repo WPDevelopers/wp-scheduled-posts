@@ -213,6 +213,19 @@ class ShareNow extends AbilityBase {
 				array( 'status' => 409 )
 			);
 		}
+
+		if ( empty( $profile['shared'] ) ) {
+			return new \WP_Error(
+				'wpsp_profile_not_shared',
+				sprintf(
+					/* translators: %s: profile name. */
+					__( 'Posts are shared to one profile per network, and "%s" is not that profile. Sharing to more profiles needs SchedulePress Pro.', 'wp-scheduled-posts' ),
+					$profile['name']
+				),
+				array( 'status' => 409 )
+			);
+		}
+
 		if ( $profile['expired'] ) {
 			return new \WP_Error(
 				'wpsp_profile_expired',
