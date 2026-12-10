@@ -53,8 +53,11 @@ should hook the `wpsp_publish_future_post` action rather than the raw core hook.
 | `wpsp_linkedin_share_to_account` | Whether one LinkedIn account gets this post ([includes/Social/Linkedin.php:206](../../includes/Social/Linkedin.php)). Pro applies the post's custom Page pick here. | `true`, `$profile`, `$post_id` |
 | `wpsp_elementor_selected_social_profiles` | The profile names saved from the Elementor schedule modal ([includes/Admin.php:1418](../../includes/Admin.php)). Pro adds the picked LinkedIn Pages. | `$selected` (array), `$args` (the posted form) |
 | `wpsp_admin_bar_menu_posts` | The scheduled posts shown in the admin-bar menu ([includes/functions.php:58](../../includes/functions.php)). | `$result`, `$post_types` |
-| `wpsp_pre_eventDrop` | Short-circuits / customizes a Calendar drag-and-drop reschedule ([includes/Admin/Calendar.php:721](../../includes/Admin/Calendar.php)). | `null`, `$postid`, `$postdateformat`, `$postdate_gmt` |
-| `wpsp_eventDrop_posts` | The posts affected by a Calendar drag-and-drop ([includes/Admin/Calendar.php:852](../../includes/Admin/Calendar.php)). | `[$post]`, `$post_id` |
+| `wpsp_calendar_events` | The Calendar's entries for one view ([includes/Admin/Calendar.php:465](../../includes/Admin/Calendar.php)). Free lists scheduled and published posts; Pro adds Republish and Advanced Schedule entries, built from the same query (post types, dates, taxonomy, author). | `$events` (array, each shaped like `get_post_data()`), `$query_args` (the `WP_Query` args) |
+| `wpsp_calendar_post_status` | The status label on a Calendar entry ([includes/Admin/Calendar.php:550](../../includes/Admin/Calendar.php)). Free: Scheduled, Published or the WordPress status. Pro marks scheduled posts with an Advanced Schedule. | `$label`, `$post_id`, `$status` (WordPress status) |
+| `wpsp_pre_eventDrop` | Short-circuits / customizes a Calendar drag-and-drop reschedule ([includes/Admin/Calendar.php:665](../../includes/Admin/Calendar.php)). Pro moves a republish date or a scheduled update here. | `null`, `$postid`, `$postdateformat`, `$postdate_gmt` |
+| `wpsp_eventDrop_posts` | The post the Calendar's quick edit opens ([includes/Admin/Calendar.php:884](../../includes/Admin/Calendar.php)). Pro shows a republish date or a scheduled update. | `[$post]`, `$post_id` |
+| `wpsp_calendar_delete_event` | Deleting an "Adv. Scheduled" Calendar entry ([includes/Admin/Calendar.php:919](../../includes/Admin/Calendar.php)). Pro clears the Advanced Schedule; unanswered, Free refuses and never trashes the post. | `null`, `$postId`, `$status` |
 | `schedulepress_skip_no_conflict` | Whether to skip the "no-conflict" asset-loading guard ([includes/Admin/Settings/Assets.php:29](../../includes/Admin/Settings/Assets.php)). | `false` (bool) |
 
 ### JavaScript filters (`wp.hooks`)
@@ -92,6 +95,9 @@ integrates through:
   `wpsp_social_shareable_account`, `wpsp_social_can_add_profile`, the LinkedIn
   filters and the JavaScript filters above. The old
   `wpsp_social_profile_limit_checkpoint` gate is no longer read.
+- **The Calendar** — `wpsp_calendar_events` and `wpsp_calendar_post_status` for
+  Pro's entries and labels, `wpsp_pre_eventDrop` / `wpsp_eventDrop_posts` for
+  dragging and quick-editing them, `wpsp_calendar_delete_event` for removing one.
 
 When adding a Pro-facing feature, expose a hook here rather than adding Pro-only
 branches to the free repo. See [../../CLAUDE.md](../../CLAUDE.md) ("Conventions worth

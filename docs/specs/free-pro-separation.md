@@ -255,6 +255,9 @@ if ('Adv. Scheduled' == $status) {
 The `use WPSP_PRO\Scheduled\Published;` line at `:9` is removed. Pro adds
 `add_filter('wpsp_calendar_delete_event', ...)` in `Published::__construct()`.
 
+Later the `class_exists` fallback went too (see "Calendar entries" below): Free
+only asks the filter, and an unanswered request is refused.
+
 ## Version, notice, release
 
 - **Free** `WPSP_VERSION` → `5.4.0` (`wp-scheduled-posts.php:103`, header `:5`,
@@ -421,6 +424,32 @@ network, `Social::SHARE_EVENT_HOOKS`, the same events a scheduled publish runs.
 Nothing new in Free. With an older Free, which still has the handlers, Pro stays
 dormant; with Pro 5.4.0 a republished post is not shared again until Pro is
 updated (Free shows "update Pro").
+
+### Calendar entries
+
+The Calendar used to read Pro's data itself: a query for republish dates, the
+Advanced Schedule entries, the "Republish", "Adv. Scheduled" and "Advanced
+Scheduled" labels, and its own `wpsp_pre_eventDrop` / `wpsp_eventDrop_posts`
+listeners that moved a republish date. All of that is in Pro's
+`Calendar\Entries` now. Free lists scheduled and published posts and asks:
+
+- `wpsp_calendar_events ($events, $query_args)` for extra entries. Pro builds
+  them from Free's query, so the category and author filters apply to them too.
+- `wpsp_calendar_post_status ($label, $post_id, $status)` for the label.
+- `wpsp_pre_eventDrop` / `wpsp_eventDrop_posts` (already there) for dragging and
+  quick-editing a republish date, `wpsp_calendar_delete_event` for removing an
+  Advanced Schedule. Free no longer creates Pro's `Published` class for Pro
+  older than 5.3.4.
+
+| Free + Pro | Calendar |
+|---|---|
+| new Free alone | scheduled and published posts only; leftover Pro data is not shown |
+| new Free + Pro 5.4.0 | no Republish / Advanced Schedule entries until Pro is updated ("update Pro" notice) |
+| new Free + new Pro | same entries, labels and drag as before |
+| Free 5.4.1 + new Pro | Pro dormant (`Entries::free_builds_entries()`), old behaviour |
+
+The Calendar's JavaScript still knows the "Adv. Scheduled" label (delete asks to
+remove the Advanced Schedule, no edit area). It only acts on entries Pro sends.
 
 ### Kept in Free on purpose
 

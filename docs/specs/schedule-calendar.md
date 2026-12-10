@@ -47,7 +47,7 @@ The calendar surfaces posts by status for planning: **scheduled (`future`)**, an
 
 - Newly created/scheduled items follow the normal **[scheduling](scheduling.md)** lifecycle (auto-publish, social share, notifications).
 - Visibility is bounded by **[access control](access-control.md)** (post types, roles, categories).
-- Pro adds drag-drop rescheduling of **already-published** posts and Advanced-schedule integration.
+- Pro adds Republish and Advanced Schedule entries, their labels, and dragging a republish date, through `wpsp_calendar_events`, `wpsp_calendar_post_status` and `wpsp_pre_eventDrop` ([hooks](../api/hooks-filters.md)). Free shows none of Pro's data on its own.
 
 ## Limits & edge cases
 
