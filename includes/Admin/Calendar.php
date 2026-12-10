@@ -24,8 +24,6 @@ class Calendar
         add_action('rest_api_init', array($this, 'wpscp_register_custom_route'));
         // add_action('wp_ajax_wpscp_calender_ajax_request', array($this, 'calender_ajax_request_php'));
         // add_action('wp_ajax_wpscp_delete_event', array($this, 'delete_event_action'));
-        add_filter('wpsp_pre_eventDrop', [$this, 'wpsp_pre_eventDrop'], 10, 4 );
-        add_filter('wpsp_eventDrop_posts', [$this, 'wpsp_eventDrop_posts'], 10, 2 );
     }
 
     /**
@@ -412,7 +410,6 @@ class Calendar
      */
     public function wpscp_future_post_rest_route_output($request)
     {
-        global $wpdb;
         // post type []
         $post_type  = $request->get_param('post_type');
         $taxonomies = $request->get_param('taxonomy');
@@ -457,38 +454,17 @@ class Calendar
         $query_1 = new \WP_Query($query_args);
         $posts_1 = $query_1->get_posts();
 
-        $post_type_placeholders = implode(',', array_fill(0, count($post_type), '%s'));
-        $tax_join = '';
-        $tax_where = '';
-        if(!empty($tax_query)){
-            $_tax_query = new \WP_Tax_Query($tax_query);
-            $_tax_query = $_tax_query->get_sql( $wpdb->posts, 'ID');
-            if(!empty($_tax_query)){
-                $tax_join  = $_tax_query['join'];
-                $tax_where = $_tax_query['where'];
-            }
-        }
-        $query = $wpdb->prepare( "
-            SELECT $wpdb->posts.*
-            FROM $wpdb->posts
-            INNER JOIN $wpdb->postmeta ON ( $wpdb->posts.ID = $wpdb->postmeta.post_id )
-            $tax_join
-            WHERE 1=1 AND (
-                ( $wpdb->postmeta.meta_key = '_wpscp_schedule_republish_date' AND CONVERT($wpdb->postmeta.meta_value, DATE) BETWEEN %s AND %s )
-            )
-            $tax_where
-            AND $wpdb->posts.post_type IN ($post_type_placeholders)
-            AND $wpdb->posts.post_status = 'publish'
-        ", $first_day, $last_day, ...$post_type );
+        $allData = $this->calendar_view($posts_1, array());
 
-        $posts_2 = $wpdb->get_results( $query );
+        /**
+         * Extra Calendar entries, such as Pro's Republish and Advanced Schedule dates.
+         *
+         * @param array $allData    Entries so far, each shaped like get_post_data().
+         * @param array $query_args The request's query: post types, date range, taxonomy, author.
+         */
+        $events = apply_filters('wpsp_calendar_events', $allData, $query_args);
 
-        $allData = array();
-
-        $allData = $this->calendar_view($posts_1, $allData);
-        $allData = $this->calendar_view($posts_2, $allData, true);
-        $allData = $this->advanced_scheduled_view($post_type, $allData);
-        return $allData;
+        return is_array($events) ? array_values($events) : $allData;
     }
 
     function get_formatted_taxonomy_terms_for_post_types($taxonomy = 'category') {
@@ -517,79 +493,21 @@ class Calendar
         return $formatted_terms;
     }
 
-    protected function advanced_scheduled_view( $post_type, $allData ) {
-        $args = array(
-            'post_type'      => $post_type,
-            'post_status'    => 'publish',
-            'meta_query'     => array(
-                array(
-                    'key'     => '_wpscppro_advance_schedule_date',
-                    'compare' => 'EXISTS',
-                ),
-            ),
-            'posts_per_page'    => -1,
-        );
-        $posts = new \WP_Query($args);
-        if ($posts->have_posts()) {
-            while ($posts->have_posts()) {
-                $posts->the_post();
-                $advance_schedule_date = $this->wpsp_get_advance_schedule_date( get_the_ID() );
-                if(empty($advance_schedule_date)){
-                    continue;
-                }
-                $allData[] = $this->get_advanced_post_data();
-            }
-            wp_reset_postdata();
-        }
-        return $allData;
-    }
-
-    public function get_advanced_post_data(){
-        $adv_data = get_post_meta(get_the_ID(), 'wpscp_pending_schedule', true);
-        $advance_schedule_date = $this->wpsp_get_advance_schedule_date( get_the_ID() );
-        $advance_schedule_date = get_gmt_from_date( $advance_schedule_date, 'Y-m-d H:i:s' );
-        // The pending title when there is one, else the live title.
-        $full_title = !empty( $adv_data['post_title'] ) ? $adv_data['post_title'] : get_the_title();
-
-        return array(
-            'postId'   => get_the_ID(),
-            'title'    => wp_trim_words( $full_title, 3, '...'),
-            'full_title' => $full_title,
-            'href'     => get_the_permalink(),
-            'edit'     => get_edit_post_link(get_the_ID(), null),
-            'postType' => get_post_type(),
-            'status'   => $this->get_post_status(get_the_ID(), false, true),
-            'postTime' => $this->get_post_time('g:i a', $advance_schedule_date),
-            'start'    => $this->get_post_time('Y-m-d 00:00:00', $advance_schedule_date),
-            'end'      => $this->get_post_time('Y-m-d H:i:s', $advance_schedule_date),
-            'allDay'   => false,
-        );
-    }
-
-    protected function calendar_view($posts, $allData, $republish = false){
+    protected function calendar_view($posts, $allData){
         global $post;
         if ($posts && is_array($posts)) {
             foreach ( $posts as $post ) {
                 setup_postdata( $post );
 
                 do_action('wpscp_calender_the_post');
-                $republish_date = $republish ? get_post_meta(get_the_ID(), '_wpscp_schedule_republish_date', true) : null;
-                if($republish && empty($republish_date)){
-                    continue;
-                }
-                $allData[] = $this->get_post_data($republish);
+                $allData[] = $this->get_post_data();
             }
             wp_reset_postdata();
         }
         return $allData;
     }
 
-    public function get_post_data($republish = false){
-        $republish_date = null;
-        if( $republish ) {
-            $republish_date = get_post_meta(get_the_ID(), '_wpscp_schedule_republish_date', true);
-            $republish_date = get_gmt_from_date( $republish_date, 'Y-m-d H:i:s' );
-        }
+    public function get_post_data(){
         return array(
             'postId'   => get_the_ID(),
             'title'    => wp_trim_words(get_the_title(), 3, '...'),
@@ -597,62 +515,41 @@ class Calendar
             'href'     => get_the_permalink(),
             'edit'     => get_edit_post_link(get_the_ID(), null),
             'postType' => get_post_type(),
-            'status'   => $this->get_post_status(get_the_ID(), $republish),
-            'postTime' => $this->get_post_time('g:i a', $republish_date),
-            'start'    => $this->get_post_time('Y-m-d 00:00:00', $republish_date),
-            'end'      => $this->get_post_time('Y-m-d H:i:s', $republish_date),
+            'status'   => $this->get_post_status(get_the_ID()),
+            'postTime' => $this->get_post_time('g:i a'),
+            'start'    => $this->get_post_time('Y-m-d 00:00:00'),
+            'end'      => $this->get_post_time('Y-m-d H:i:s'),
             'allDay'   => false,
         );
     }
 
-    // Define a function to get the post time
-    public function get_post_time($format, $republish_date = '') {
-        // If republish date is empty, use the current post date
-        if (empty($republish_date)) {
+    // The post's own date, or the given one.
+    public function get_post_time($format, $date = '') {
+        if (empty($date)) {
             return get_the_date($format);
         }
-        // Otherwise, use the republish date
-        else {
-            return wp_date($format, strtotime($republish_date));
-        }
+        return wp_date($format, strtotime($date));
     }
 
-    public function get_post_status($post_id, $republish = false, $adv = false){
-        $status         = get_post_status($post_id);
-        $scheduled      = get_post_meta($post_id, 'wpscp_pending_schedule', true);
-        $el_scheduled   = get_post_meta($post_id, 'wpscp_el_pending_schedule', true);
-        $republish_date = $republish ? get_post_meta($post_id, '_wpscp_schedule_republish_date', true) : null;
-        $adv_date = $adv ? $this->wpsp_get_advance_schedule_date( $post_id ) : null;
-
-        if($status == 'publish' && !empty($republish_date)){
-            $status = 'Republish';
-        }
-        else if($status == 'publish' && !empty($adv_date)){
-            $status = 'Adv. Scheduled';
-        }
-        else if($status == 'future' && !empty($el_scheduled['post_time'])){
-            $status = 'Advanced Scheduled';
-        }
-        else if($status == 'future' && !empty($scheduled)){
-            $status = 'Advanced Scheduled';
-        }
-        else if($status == 'future'){
-            $status = 'Scheduled';
-        }
-        else if($status == 'publish'){
-            $status = 'Published';
+    public function get_post_status($post_id){
+        $status = get_post_status($post_id);
+        $label  = $status;
+        if ($status == 'future') {
+            $label = 'Scheduled';
+        } else if ($status == 'publish') {
+            $label = 'Published';
         }
 
-        return ucwords($status);
-    }
+        /**
+         * Label of a post's Calendar entry; Pro marks its Advanced Schedule here.
+         *
+         * @param string|false $label   Scheduled, Published, or the WordPress status.
+         * @param int          $post_id
+         * @param string|false $status  The WordPress status.
+         */
+        $label = apply_filters('wpsp_calendar_post_status', $label, $post_id, $status);
 
-    public function wpsp_get_advance_schedule_date( $post_id ) {
-        $advance_schedule_date = get_post_meta( $post_id, '_wpscppro_advance_schedule_date', true);
-        $wpsp_scheduled_data = get_post_meta( $post_id, 'wpscp_pending_schedule',true );
-        if( empty( $advance_schedule_date ) && !empty( $wpsp_scheduled_data['meta']['_wpscppro_advance_schedule_date'] ) ) {
-            $advance_schedule_date = $wpsp_scheduled_data['meta']['_wpscppro_advance_schedule_date'];
-        }
-        return $advance_schedule_date;
+        return ucwords((string) $label);
     }
 
     /**
@@ -1012,22 +909,14 @@ class Calendar
             
             if( 'Adv. Scheduled' == $status ) {
                 /**
-                 * Clear an advanced schedule. Advanced Schedule is a Pro feature,
-                 * so this has to be asked for rather than called: instantiating
-                 * the Pro class directly is a fatal error without Pro installed.
+                 * Clear an advanced schedule, which Pro owns. Unhandled, the
+                 * request is refused, so the post itself is never trashed.
                  *
                  * @param null|bool $handled Null means nobody handled it.
                  * @param int       $postId
                  * @param string    $status
                  */
                 $handled = apply_filters('wpsp_calendar_delete_event', null, $postId, $status);
-
-                // SchedulePress Pro older than 5.3.4 does not answer the filter.
-                if ($handled === null && class_exists('\WPSP_PRO\Scheduled\Published')) {
-                    $published = new \WPSP_PRO\Scheduled\Published();
-                    $published->wpscp_pending_schedule_fn($postId, $status);
-                    $handled = true;
-                }
 
                 if ($handled === null) {
                     return new WP_Error('wpsp_pro_required', __('Advanced Schedule needs SchedulePress Pro.', 'wp-scheduled-posts'), array('status' => 400));
@@ -1047,30 +936,6 @@ class Calendar
         }
         $error = new WP_Error('missing_id', 'ID parameter is missing', array('status' => 400));
         return new WP_REST_Response($error, 400);
-    }
-
-    public function wpsp_pre_eventDrop($return, $pid, $postdateformat, $postdate_gmt){
-        $republish_date = get_post_meta($pid, '_wpscp_schedule_republish_date', true);
-        if(!empty($republish_date) && 'publish' === get_post_status($pid)){
-            update_post_meta($pid, '_wpscp_schedule_republish_date', get_date_from_gmt($postdate_gmt, 'Y/m/d H:i:s'));
-            // update_post_meta($pid, '_wpscp_schedule_republish_date', $postdateformat);
-            return $pid;
-        }
-
-        return $return;
-    }
-
-    public function wpsp_eventDrop_posts($posts, $pid){
-        foreach ($posts as $key => $published_post) {
-            $republish_date = get_post_meta($published_post->ID, '_wpscp_schedule_republish_date', true);
-            if(!empty($republish_date)){
-                $published_post->post_status   = 'republish';
-                $published_post->post_date     = date("Y-m-d H:i:s", strtotime($republish_date));
-                $published_post->post_date_gmt = get_gmt_from_date($republish_date, 'Y-m-d H:i:s');
-            }
-        }
-
-        return $posts;
     }
 
     /**
