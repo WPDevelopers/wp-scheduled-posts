@@ -53,10 +53,19 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
             }
             const params = new URLSearchParams(query);
             const error = params.get('error_message');
+            const isCallback = params.get('action') === 'wpsp_social_add_social_profile' && params.get("type") == type;
             if( error ) {
-                setError(error);
+                // Show a failed connect like a successful one: this platform's window on Social Profile (#149).
+                if( isCallback ) {
+                    setError(error);
+                    setProfileDataModal(true);
+                    if (history.pushState) {
+                        generateTabURL();
+                        builderContext.setActiveTab('layout_social_profile');
+                    }
+                }
             }else{
-                if( params.get('action') === 'wpsp_social_add_social_profile' && params.get("type") == type ) {
+                if( isCallback ) {
                     setProfileDataModal(true);
                     setRequestSending(true);
                     // remove unnecessary query string and active social profile tab
@@ -66,6 +75,11 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                     }
                     getProfileData(params).then(response => {
                         setRequestSending(false);
+                        // A refused account lookup comes back as a message; show it instead of a blank profile (65261).
+                        if( response?.success === false ) {
+                            setError(typeof response.data === 'string' && response.data ? response.data : __('Could not read the account. Please try again.', 'wp-scheduled-posts'));
+                            return;
+                        }
                         if( account_type == 'page' ) {
                             setFbPage(response.page);
                         }else if( account_type == 'group' ) {
@@ -100,6 +114,8 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
             setProfileEditModal(false);
         }
         setProfileDataModal(false);
+        // Otherwise the next time this window opens (e.g. editing a board) it shows the old error.
+        setError("");
     };
     // Add linkedin profile
     const addProfileToggle = (item, index, e) => {
@@ -352,8 +368,12 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                     {isErrorMessage && (
                         <ProfileLimitNotice />
                     )}
+                    {error && (
+                        <p className="wpsp-modal-error">{error}</p>
+                    )}
+                    {/* A failed connect has no accounts to list; the empty list would add a Save button and a "no boards" line. */}
                     {/* @ts-ignore */}
-                    {
+                    { !error && (
                         {
                             facebook: (
                                 <Facebook
@@ -417,7 +437,7 @@ function SocialModal({setSelectedProfile,props, type, profileItem = '', isProfil
                                 savedProfile={addSavedProfile}
                             />
                         )
-                    }
+                    )}
                 </div>
             </>
         )}
