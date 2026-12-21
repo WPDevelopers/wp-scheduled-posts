@@ -164,6 +164,18 @@ const ScheduleOn = () => {
         return () => { cancelled = true; };
     }, [postId]);
 
+    // Save Changes scheduled or published the post (Footer); show that status here too.
+    useEffect(() => {
+        const onSynced = (event) => {
+            const nextStatus = event?.detail?.post_status;
+            if (!nextStatus) return;
+            serverStatusBaseline.current = latestEditorStatus.current;
+            setServerPostStatus(nextStatus);
+        };
+        window.addEventListener('wpsp-post-status-synced', onSynced);
+        return () => window.removeEventListener('wpsp-post-status-synced', onSynced);
+    }, []);
+
     // Publishing immediately changes the post behind the editor's back, so read it again.
     const handlePublished = () => getPostPanelSettings(postId).then((res) => {
         applyPanelState(res);

@@ -1,3 +1,9 @@
+// A draft's Classic status dropdown has no "Scheduled" / "Published" entry.
+const statusLabel = (status) => {
+    const __ = (typeof wp !== 'undefined' && wp.i18n?.__) || ((text) => text);
+    return { future: __('Scheduled', 'wp-scheduled-posts'), publish: __('Published', 'wp-scheduled-posts') }[status] || status;
+};
+
 const assertStatus = (status) => {
     if (typeof status !== 'string' || !status.trim()) {
         throw new Error('Cannot synchronize an empty post status.');
@@ -30,6 +36,13 @@ export const syncLocalizedPostStatus = (
     });
 
     const classicStatus = documentObject?.getElementById?.('post_status');
+    // Without the option the select's value turns empty instead of the new status.
+    if (classicStatus?.options && !Array.from(classicStatus.options).some((option) => option.value === status)) {
+        const option = documentObject.createElement('option');
+        option.value = status;
+        option.text = statusLabel(status);
+        classicStatus.appendChild(option);
+    }
     const classicHiddenStatus = documentObject?.getElementById?.('hidden_post_status');
     [classicStatus, classicHiddenStatus].forEach((field) => {
         if (!field) return;
@@ -60,7 +73,8 @@ export const syncLocalizedPostStatus = (
  */
 export const syncGutenbergPostStatus = (
     status,
-    dataRegistry = typeof wp !== 'undefined' ? wp.data : undefined
+    dataRegistry = typeof wp !== 'undefined' ? wp.data : undefined,
+    fields = {}
 ) => {
     assertStatus(status);
 
@@ -93,10 +107,15 @@ export const syncGutenbergPostStatus = (
     receiveEntityRecords(
         'postType',
         postType,
-        { ...record, status },
+        { ...record, ...fields, status },
         undefined,
         false
     );
+
+    // An unsaved date edit would still win over the new date; one equal to it is dropped, not dirty.
+    if (fields.date && editor.getPostEdits?.()?.date !== undefined) {
+        dataRegistry.dispatch('core/editor')?.editPost?.({ date: fields.date });
+    }
 
     const synchronizedStatus = editor.getEditedPostAttribute?.('status');
     if (synchronizedStatus && synchronizedStatus !== status) {
@@ -113,7 +132,7 @@ export const syncCurrentPostStatus = (status, options = {}) => {
             options.globalObject,
             options.documentObject
         ),
-        gutenberg: syncGutenbergPostStatus(status, options.dataRegistry),
+        gutenberg: syncGutenbergPostStatus(status, options.dataRegistry, options.fields),
     };
 
     if (!result.localized && !result.gutenberg) {

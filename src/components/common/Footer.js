@@ -1,5 +1,7 @@
 import { useContext, useState } from 'react';
 import { AppContext } from '../../context/AppContext';
+import { syncCurrentPostStatus } from '../Settings/postStatusSync';
+const { __ } = wp.i18n;
 
 const showCustomToast = (type, message) => {
     if (typeof document === 'undefined') return;
@@ -59,7 +61,10 @@ const Footer = () => {
     };
 
     const handleSaveSettings = () => {
-        if (typeof wp === 'undefined' || !wp.apiFetch) return;
+        if (typeof wp === 'undefined' || !wp.apiFetch) {
+            showCustomToast('error', __('Settings could not be saved. Reload this editor and try again.', 'wp-scheduled-posts'));
+            return;
+        }
 
         const postId = getCurrentPostId();
 
@@ -95,27 +100,23 @@ const Footer = () => {
                     advanced_schedule_on: advancedScheduleDate,
                 }
             })
-        ]).then(() => {
+        ]).then(([, panelResponse]) => {
             showCustomToast('success', 'Settings saved successfully.');
 
-            // Sync Gutenberg editor so the Publish button, Status and Publish
-            // fields reflect the scheduled date without requiring a reload.
-            try {
-                const editor = wp?.data?.select?.('core/editor');
-                const dispatchEditor = wp?.data?.dispatch?.('core/editor');
-                if (editor?.getCurrentPostType?.() && dispatchEditor?.editPost) {
-                    if (shouldSchedulePost && scheduleDate) {
-                        // Only update the displayed date so Gutenberg's primary
-                        // action relabels to "Schedule". Do NOT mutate status —
-                        // the user explicitly wants saving settings to leave the
-                        // post status untouched (no flip to `future`).
-                        const normalized = scheduleDate.includes('T')
-                            ? scheduleDate
-                            : scheduleDate.replace(' ', 'T');
-                        dispatchEditor.editPost({ date: normalized });
-                    }
+            // The server scheduled (or published) the post; tell the editor, or its next save undoes it.
+            const saved = panelResponse?.data;
+            if (shouldSchedulePost && saved?.post_status) {
+                const toEditorDate = (date) => (date ? date.replace(' ', 'T') : date);
+                try {
+                    syncCurrentPostStatus(saved.post_status, {
+                        fields: { date: toEditorDate(saved.post_date), date_gmt: toEditorDate(saved.post_date_gmt) },
+                    });
+                    window.dispatchEvent(new CustomEvent('wpsp-post-status-synced', { detail: saved }));
+                } catch (e) {
+                    showCustomToast('error', __('Settings saved, but this editor could not refresh. Reload it before saving the post.', 'wp-scheduled-posts'));
+                    console.error(e);
                 }
-            } catch (e) {}
+            }
 
             const modal = document.getElementById('wpsp-post-panel-modal');
             if (modal) {
