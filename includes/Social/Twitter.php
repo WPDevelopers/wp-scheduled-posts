@@ -291,7 +291,7 @@ class Twitter
      */
     public static function error_message($http_code, $body)
     {
-        $message = __('Twitter Connection Problem. error code: ', 'wp-scheduled-posts') . $http_code;
+        $message = __('X (Twitter) Connection Problem. error code: ', 'wp-scheduled-posts') . $http_code;
 
         $reason = '';
         if (is_object($body)) {
