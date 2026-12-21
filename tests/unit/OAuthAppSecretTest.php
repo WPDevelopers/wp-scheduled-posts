@@ -97,6 +97,21 @@ namespace WPSP\Tests\Unit {
 			$this->assertSame( 's3cret', SocialProfile::recall_app_secret( 'facebook', '1234' ) );
 		}
 
+		public function test_a_secret_kept_by_a_reconnect_is_marked_as_stored() {
+			SocialProfile::remember_app_secret( 'facebook', '1234', 's3cret', true );
+
+			$this->assertSame( 's3cret', SocialProfile::recall_app_secret( 'facebook', '1234' ) );
+			$this->assertTrue( SocialProfile::recalled_from_profile( 'facebook', '1234' ) );
+			$this->assertFalse( SocialProfile::recalled_from_profile( 'facebook', '9999' ) );
+		}
+
+		public function test_a_secret_the_author_typed_is_not_marked_as_stored() {
+			SocialProfile::remember_app_secret( 'facebook', '1234', 's3cret', true );
+			SocialProfile::remember_app_secret( 'facebook', '1234', 'typed' );
+
+			$this->assertFalse( SocialProfile::recalled_from_profile( 'facebook', '1234' ) );
+		}
+
 		public function test_nothing_kept_gives_an_empty_secret() {
 			$this->assertSame( '', SocialProfile::recall_app_secret( 'linkedin', '' ) );
 		}

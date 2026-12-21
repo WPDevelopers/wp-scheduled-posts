@@ -99,7 +99,11 @@ export const generateTabURL = () => {
 // a second settings screen in there. `options.accountType` is what the profile
 // being reconnected actually is — the stored profile knows, where the leftover
 // localStorage value from the last connect does not.
-export const getSocialAuthUrl = async (redirectURI, appID, appSecret, platform, openIDConnect = false, options: { popup?: boolean, accountType?: string, configId?: string } = {}) => {
+//
+// `options.reconnectProfile` names the stored profile a manual reconnect is for.
+// The server reads that profile's app id and secret itself; the reconnect route
+// never sends them to the browser.
+export const getSocialAuthUrl = async (redirectURI, appID, appSecret, platform, openIDConnect = false, options: { popup?: boolean, accountType?: string, configId?: string, reconnectProfile?: { id?: string, __id?: string } } = {}) => {
     const account_type = options?.accountType ?? localStorage.getItem('account_type');
     // @ts-ignore
     const nonce = wpspSettingsGlobal?.api_nonce;
@@ -115,6 +119,8 @@ export const getSocialAuthUrl = async (redirectURI, appID, appSecret, platform, 
         popupCallback: options?.popup ? 1 : 0,
         // Instagram's Unified Login is opened by a configuration, not a scope.
         configId: options?.configId ?? '',
+        reconnectProfileId: options?.reconnectProfile?.id ?? '',
+        reconnectProfileUid: options?.reconnectProfile?.__id ?? '',
     };
     const response = await fetchDataFromAPI(data);
     const responseData = await response.json();
@@ -150,8 +156,9 @@ export const WPSP_MANUAL_REDIRECT_URI = 'https://api.schedulepress.com/callback.
  * Ask the server to renew one profile in place.
  *
  * Resolves to either { reconnected: true } when the token could be renewed
- * silently, or { needs_auth: true, method, app_id, app_secret } when the grant is
- * gone and the provider's consent screen has to be shown again.
+ * silently, or { needs_auth: true, method } when the grant is gone and the
+ * provider's consent screen has to be shown again. No credentials come back:
+ * a manual reconnect names the profile and the server looks them up.
  */
 export const reconnectProfile = async (platform, item) => {
     try {
@@ -291,6 +298,10 @@ export const runReconnect = async (targets, onProgress = null) => {
         const result = await reconnectProfile(target.platform, target.item);
         if (result?.reconnected) {
             renewed.push(target);
+        } else if (result?.needs_auth && result?.method === 'credentials') {
+            // Bluesky and Mastodon sign in with what the author typed, so there
+            // is no consent screen that could reconnect them.
+            failed.push({ ...target, message: result?.message ?? 'Add this profile again with its current credentials.' });
         } else if (result?.needs_auth) {
             needsAuth.push({ ...target, auth: result });
         } else {
@@ -307,14 +318,18 @@ export const runReconnect = async (targets, onProgress = null) => {
     }
 
     const next = needsAuth[0];
-    const redirectURI = next.auth.method === 'automatic'
+    const isAutomatic = next.auth.method === 'automatic';
+    const redirectURI = isAutomatic
         ? WPSP_AUTOMATIC_REDIRECT_URI
         : WPSP_MANUAL_REDIRECT_URI;
 
+    // The automatic route sends no app, so the server falls back to the
+    // plugin's own. A manual one names the profile and the server supplies the
+    // author's app id and secret from what it has stored.
     const authUrl = await getSocialAuthUrl(
         redirectURI,
-        next.auth.app_id ?? '',
-        next.auth.app_secret ?? '',
+        '',
+        '',
         next.platform,
         // LinkedIn hands out different scopes to an OpenID app than to an older
         // member app, and asking for the wrong set is refused outright — so a
@@ -324,6 +339,9 @@ export const runReconnect = async (targets, onProgress = null) => {
             popup: true,
             accountType: reconnectAccountType(next.platform, next.item),
             configId: next.auth.config_id ?? next.item?.config_id ?? '',
+            reconnectProfile: isAutomatic
+                ? undefined
+                : { id: next.item?.id ?? '', __id: next.item?.__id ?? '' },
         }
     );
 
