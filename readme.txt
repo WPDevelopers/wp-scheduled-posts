@@ -4,7 +4,7 @@ Tags: social media scheduler, social media auto post, post schedule, schedule ca
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.4.1
+Stable tag: 5.4.2
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -294,6 +294,17 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 
 == Changelog ==
 
+= 5.4.2 - 2026-12-21 =
+- Improved: "X (Twitter)" name and the X logo everywhere.
+- Improved: Compatibility with WordPress 7.2.
+- Fixed: Facebook link preview could go missing when UTM tags were on.
+- Fixed: Classic Editor "Publish immediately" was undone by the next Update.
+- Fixed: Classic Editor publish settings changed other posts saved in the same request.
+- Fixed: Scheduling from the SchedulePress panel did not update the editor.
+- Fixed: Social share choices were reset when a scheduled update was applied.
+- Improved: Security enhancements.
+- Few minor bug fixes & improvements
+
 = 5.4.1 - 2026-12-01 =
 - Fixed: Social connect errors were not shown.
 - Fixed: MCP blocked other plugins' MCP sign-in.
@@ -575,6 +586,9 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 [See changelog for all versions](https://schedulepress.com/changelog)
 
 == Upgrade Notice ==
+= 5.4.2 - 2026-12-21 =
+* Update SchedulePress Pro to 5.4.1 along with this release.
+
 = 5.4.1 - 2026-12-01 =
 * Update SchedulePress Pro to 5.4.0 along with this release.
 
