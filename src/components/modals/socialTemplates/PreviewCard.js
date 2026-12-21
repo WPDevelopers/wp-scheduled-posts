@@ -6,7 +6,7 @@ const CONTENT_CHAR_LIMIT = 250;
 
 const PLATFORM_NAMES = {
     facebook: 'Facebook',
-    twitter: 'X',
+    twitter: 'X (Twitter)',
     linkedin: 'LinkedIn',
     pinterest: 'Pinterest',
     instagram: 'Instagram',

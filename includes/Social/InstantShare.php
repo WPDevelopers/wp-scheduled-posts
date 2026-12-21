@@ -128,7 +128,7 @@ class InstantShare
                     ?>
                         <li class="twitter">
                             <label style="margin-bottom: 10px;">
-                                <input type="checkbox" id="wpscpprotwitteris" name="_wpsp_is_twitter_share" <?php (!empty($isTwitter) ? checked('on', $isTwitter, true) : checked('', $isTwitter, true)  ); ?> /> <?php esc_html_e('Twitter', 'wp-scheduled-posts'); ?>
+                                <input type="checkbox" id="wpscpprotwitteris" name="_wpsp_is_twitter_share" <?php (!empty($isTwitter) ? checked('on', $isTwitter, true) : checked('', $isTwitter, true)  ); ?> /> <?php esc_html_e('X (Twitter)', 'wp-scheduled-posts'); ?>
                                 <?php
                                 if (is_array($twitterShareCount) && count($twitterShareCount) > 0) :
                                 ?>
@@ -377,7 +377,8 @@ class InstantShare
     public function instant_share_metabox_data_save($post_id, $post)
     {
         if( Helper::is_enable_classic_editor() ) {
-            if ( !did_action('wpsp_schedule_published') && (!isset($_POST['wpscp_pro_instant_social_share_nonce']) || !wp_verify_nonce($_POST['wpscp_pro_instant_social_share_nonce'], basename(__FILE__)))) {
+            // No box in the request means nothing to save; Pro's scheduled update replays the box with an expired nonce.
+            if ( !isset($_POST['wpscp_pro_instant_social_share_nonce']) || ( !did_action('wpsp_schedule_published') && !wp_verify_nonce($_POST['wpscp_pro_instant_social_share_nonce'], basename(__FILE__)) ) ) {
                 return;
             }
         }

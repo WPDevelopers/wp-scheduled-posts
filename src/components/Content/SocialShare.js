@@ -27,7 +27,7 @@ const { __ } = wp.i18n;
 
 const BUILTIN_PLATFORM_CONFIG = {
     facebook: { label: 'Facebook', icon: facebook, iconWithBG: facebookWithBG },
-    twitter: { label: 'Twitter', icon: twitter_x, iconWithBG: twitterWithBG },
+    twitter: { label: 'X (Twitter)', icon: twitter_x, iconWithBG: twitterWithBG },
     linkedin: { label: 'LinkedIn', icon: linkedin, iconWithBG: linkedinWithBG },
     pinterest: { label: 'Pinterest', icon: pinterest, iconWithBG: pinterestWithBG },
     instagram: { label: 'Instagram', icon: instagram, iconWithBG: instagramWithBG },

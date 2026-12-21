@@ -8,7 +8,7 @@ const getProfileKey = (profile) => `${profile.platform}::${profile.id}`;
 
 const platformLabelMap = {
     facebook: 'Facebook',
-    twitter: 'Twitter',
+    twitter: 'X (Twitter)',
     linkedin: 'LinkedIn',
     pinterest: 'Pinterest',
     instagram: 'Instagram',
