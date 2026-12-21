@@ -377,7 +377,8 @@ class InstantShare
     public function instant_share_metabox_data_save($post_id, $post)
     {
         if( Helper::is_enable_classic_editor() ) {
-            if ( !did_action('wpsp_schedule_published') && (!isset($_POST['wpscp_pro_instant_social_share_nonce']) || !wp_verify_nonce($_POST['wpscp_pro_instant_social_share_nonce'], basename(__FILE__)))) {
+            // No box in the request means nothing to save; Pro's scheduled update replays the box with an expired nonce.
+            if ( !isset($_POST['wpscp_pro_instant_social_share_nonce']) || ( !did_action('wpsp_schedule_published') && !wp_verify_nonce($_POST['wpscp_pro_instant_social_share_nonce'], basename(__FILE__)) ) ) {
                 return;
             }
         }
