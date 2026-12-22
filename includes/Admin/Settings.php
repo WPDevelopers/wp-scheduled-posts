@@ -651,25 +651,25 @@ class Settings
                                     'id' => 'twitter_profile_list',
                                     'name' => 'twitter_profile_list',
                                     'type' => 'twitter',
-                                    'label' => __('Twitter', 'wp-scheduled-posts'),
+                                    'label' => __('X (Twitter)', 'wp-scheduled-posts'),
                                     'default' => [],
-                                    'logo' => WPSP_ASSETS_URI . 'images/twitter.svg',
+                                    'logo' => WPSP_ASSETS_URI . 'images/twitter-x.svg',
                                     'desc' => sprintf(
-                                        /* translators: %s is the URL of the documentation page for configuring Twitter Social Profile. */
-                                        __('You can enable/disable Twitter social share. To configure Twitter Social Profile, check out this <a target="__blank" href="%s">Doc</a>', 'wp-scheduled-posts'),
+                                        /* translators: %s is the URL of the documentation page for configuring the X (Twitter) Social Profile. */
+                                        __('You can enable/disable X (Twitter) social share. To configure X (Twitter) Social Profile, check out this <a target="__blank" href="%s">Doc</a>', 'wp-scheduled-posts'),
                                         'https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/'
                                     ),
                                     'modal' => [
-                                        'logo' => WPSP_ASSETS_URI . 'images/twitter.svg',
-                                        'redirect_url_desc' => __('Copy this and paste it in your twitter app Callback url field.', 'wp-scheduled-posts'),
+                                        'logo' => WPSP_ASSETS_URI . 'images/twitter-x.svg',
+                                        'redirect_url_desc' => __('Copy this and paste it in your X (Twitter) app Callback URL field.', 'wp-scheduled-posts'),
                                         'desc' => sprintf(
                                             /* translators:
-                                             * 1: URL of the documentation page for Twitter configuration.
-                                             * 2: URL of the Twitter Developers page to retrieve API keys.
+                                             * 1: URL of the documentation page for X (Twitter) configuration.
+                                             * 2: URL of the X Developer Platform page to retrieve API keys.
                                              */
-                                            __('For details on Twitter configuration, check out this <a href="%1$s" target="_blank">Doc</a>.<br> <a href="%2$s" target="_blank">Click here</a> to Retrieve Your API Keys from your Twitter account.', 'wp-scheduled-posts'),
+                                            __('For details on X (Twitter) configuration, check out this <a href="%1$s" target="_blank">Doc</a>.<br> <a href="%2$s" target="_blank">Click here</a> to Retrieve Your API Keys from your X (Twitter) account.', 'wp-scheduled-posts'),
                                             'https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/',
-                                            'https://developers.twitter.com/'
+                                            'https://developer.x.com/'
                                         ),
                                     ],
                                     'priority' => 10,
@@ -970,7 +970,7 @@ class Settings
                                         'layouts_twitter' => [
                                             'id' => 'layouts_twitter',
                                             'name' => 'layouts_twitter',
-                                            'label' => __('Twitter', 'wp-scheduled-posts'),
+                                            'label' => __('X (Twitter)', 'wp-scheduled-posts'),
                                             'priority' => 20,
                                             'fields' => [
                                                 'twitter_wrapper' => [
@@ -978,9 +978,9 @@ class Settings
                                                     'type' => 'section',
                                                     'name' => 'twitter_wrapper',
                                                     'priority' => 10,
-                                                    /* translators: %s: Link to documentation for Twitter configuration */
-                                                    'sub_title' => sprintf(__('To configure the Twitter Tweet Settings, check out this <a target="_blank" href="%s">Doc.</a>', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/'),
-                                                    'label' => __('Twitter Tweet Settings', 'wp-scheduled-posts'),
+                                                    /* translators: %s: Link to documentation for X (Twitter) configuration */
+                                                    'sub_title' => sprintf(__('To configure the X (Twitter) Settings, check out this <a target="_blank" href="%s">Doc.</a>', 'wp-scheduled-posts'), 'https://wpdeveloper.com/docs/automatically-tweet-wordpress-posts/'),
+                                                    'label' => __('X (Twitter) Settings', 'wp-scheduled-posts'),
                                                     'fields' => [
                                                         'twitter' => [
                                                             'name' => "twitter",
@@ -992,8 +992,8 @@ class Settings
                                                                     'id' => 'twitter_template',
                                                                     'name' => 'template_structure',
                                                                     'type' => 'text',
-                                                                    'label' => __('Tweet Template Settings', 'wp-scheduled-posts'),
-                                                                    'info' => __('Define how to share the content on Twitter by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>', 'wp-scheduled-posts'),
+                                                                    'label' => __('Status Template Settings', 'wp-scheduled-posts'),
+                                                                    'info' => __('Define how to share the content on X (Twitter) by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>', 'wp-scheduled-posts'),
                                                                     'default' => '{title}{content}{url}{tags}',
                                                                     'priority' => 5,
                                                                 ],
@@ -1035,7 +1035,7 @@ class Settings
                                                                     'id' => 'twitter_status_limit',
                                                                     'name' => 'tweet_limit',
                                                                     'type' => 'number',
-                                                                    'label' => __('Tweet Limit', 'wp-scheduled-posts'),
+                                                                    'label' => __('Status Limit', 'wp-scheduled-posts'),
                                                                     'priority' => 20,
                                                                     'default' => 280,
                                                                     'max' => 280,

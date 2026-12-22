@@ -439,8 +439,12 @@ class SocialProfile
         $config_id     = (isset($_POST['configId']) ? sanitize_text_field(wp_unslash($_POST['configId'])) : '');
         // The callback URL no longer carries the secret, so take the one the
         // connect step kept on this side.
+        $hide_app_secret = false;
         if ($app_secret === '') {
             $app_secret = self::recall_app_secret($type, $app_id);
+            // A reconnect read this secret off the stored profile; the author
+            // never typed it, so it does not go back to the browser.
+            $hide_app_secret = $app_secret !== '' && self::recalled_from_profile($type, $app_id);
         }
         // user
         $current_user = wp_get_current_user();
@@ -512,7 +516,7 @@ class SocialProfile
                     'type'    => 'pinterest',
                     'data'    => $info
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -584,7 +588,7 @@ class SocialProfile
                     'linkedin' => $info,
                     'type'     => 'linkedin',
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -650,7 +654,7 @@ class SocialProfile
                     'data'      => $info,
                     'type'      => 'twitter',
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -706,7 +710,7 @@ class SocialProfile
                     'group'   => array(),
                     'type'      => 'facebook',
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -742,11 +746,11 @@ class SocialProfile
                         'added_date'         => current_time('mysql'),
                     ));
                 }
-                wp_send_json(array(
+                self::send_fetch_response(array(
                     'success'  => true,
                     'profiles' => $profile_array,
                     'type'     => 'instagram',
-                ));
+                ), $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -803,7 +807,7 @@ class SocialProfile
                     'profiles' => $profile_array,
                     'type'     => 'instagram',
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -849,7 +853,7 @@ class SocialProfile
                     'profiles' => $profile_array,
                     'type'     => 'threads',
                 );
-                wp_send_json($response);
+                self::send_fetch_response($response, $hide_app_secret);
                 wp_die();
             } catch (\Exception $error) {
                 wp_send_json_error($error->getMessage());
@@ -881,7 +885,7 @@ class SocialProfile
         ));
 
         if (is_array($response)) {
-            wp_send_json($response);
+            self::send_fetch_response($response, $hide_app_secret);
             wp_die();
         }
 
@@ -924,15 +928,86 @@ class SocialProfile
      * @param string $app_id
      * @param string $app_secret
      */
-    public static function remember_app_secret($type, $app_id, $app_secret)
+    public static function remember_app_secret($type, $app_id, $app_secret, $from_profile = false)
     {
         if ($type === '' || $app_secret === '') {
             return;
         }
         set_transient(self::app_secret_key($type), array(
-            'app_id'     => (string) $app_id,
-            'app_secret' => (string) $app_secret,
+            'app_id'       => (string) $app_id,
+            'app_secret'   => (string) $app_secret,
+            'from_profile' => (bool) $from_profile,
         ), self::APP_SECRET_TTL);
+    }
+
+    /**
+     * Whether the kept secret was read off a stored profile by a reconnect.
+     *
+     * The author never typed that one, so the callback must not hand it back.
+     *
+     * @param string $type
+     * @param string $app_id
+     * @return bool
+     */
+    public static function recalled_from_profile($type, $app_id)
+    {
+        if ($type === '') {
+            return false;
+        }
+        $kept = get_transient(self::app_secret_key($type));
+        return is_array($kept)
+            && !empty($kept['from_profile'])
+            && (string) $kept['app_id'] === (string) $app_id;
+    }
+
+    /**
+     * The stored profile a manual reconnect names, if the request names one.
+     *
+     * @param array $request
+     * @return array|null ['id' => ..., '__id' => ...], or null for a plain connect.
+     */
+    public static function reconnect_target($request)
+    {
+        $id  = isset($request['reconnectProfileId']) ? sanitize_text_field(wp_unslash((string) $request['reconnectProfileId'])) : '';
+        $uid = isset($request['reconnectProfileUid']) ? sanitize_text_field(wp_unslash((string) $request['reconnectProfileUid'])) : '';
+        if ($id === '' && $uid === '') {
+            return null;
+        }
+        return ['id' => $id, '__id' => $uid];
+    }
+
+    /**
+     * Drop app_secret from a callback response, at any depth.
+     *
+     * @param mixed $data
+     * @return mixed
+     */
+    public static function without_app_secret($data)
+    {
+        if (is_object($data)) {
+            return (object) self::without_app_secret((array) $data);
+        }
+        if (!is_array($data)) {
+            return $data;
+        }
+        unset($data['app_secret']);
+        foreach ($data as $key => $value) {
+            if (is_array($value) || is_object($value)) {
+                $data[$key] = self::without_app_secret($value);
+            }
+        }
+        return $data;
+    }
+
+    /**
+     * Send the callback step's response, minus a secret the author never typed.
+     *
+     * @param mixed $response
+     * @param bool  $hide_app_secret
+     */
+    private static function send_fetch_response($response, $hide_app_secret)
+    {
+        wp_send_json($hide_app_secret ? self::without_app_secret($response) : $response);
     }
 
     /**
@@ -985,11 +1060,30 @@ class SocialProfile
         $openIDConnect = (isset($_POST['openIDConnect']) ? $_POST['openIDConnect'] : '');
         $accountType = (isset($_POST['accountType']) ? $_POST['accountType'] : '');
 
+        // A manual reconnect names the stored profile instead of sending its
+        // credentials: the reconnect route no longer hands them to the browser.
+        $from_profile = false;
+        $reconnect    = self::reconnect_target($_POST);
+        if ($reconnect !== null) {
+            $credentials = ReconnectHandler::app_credentials($type, $reconnect);
+            if ($credentials === null) {
+                wp_send_json_error(['message' => __('That profile is not connected.', 'wp-scheduled-posts')], 404);
+                wp_die();
+            }
+            $app_id       = $credentials['app_id'];
+            $app_secret   = $credentials['app_secret'];
+            $from_profile = true;
+            // The state carries the app id to the callback, and handlers that run
+            // after this one (Pro's networks) read it from the request.
+            $request['appId'] = $app_id;
+            $_POST['appId']   = $app_id;
+        }
+
         // The request becomes the OAuth state, which travels in the consent URL
         // and comes back in the callback URL. Neither the app secret nor the
         // nonce belongs in a query string, so the secret stays on this side.
-        self::remember_app_secret($type, $app_id, $app_secret);
-        unset($request['appSecret'], $request['nonce']);
+        self::remember_app_secret($type, $app_id, $app_secret, $from_profile);
+        unset($request['appSecret'], $request['nonce'], $request['reconnectProfileId'], $request['reconnectProfileUid']);
 
         if ($type == 'pinterest') {
             if (!$this->social_single_profile_checkpoint($type)) {

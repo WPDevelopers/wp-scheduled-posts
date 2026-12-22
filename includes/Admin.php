@@ -409,6 +409,37 @@ class Admin
             ]
         );
 
+        // wpsp_holiday_2026 notice: shows from 20 December 2026 to 14 January 2027.
+        // Hidden only while Pro is active: a site with Pro installed but switched off still sees the offer.
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        $notice_text = "<p>Automate your 2027 editorial calendar, handle missed schedules and share to 10 social platforms with AI captions – <strong>up to 30% OFF!</strong></p>
+                        <div class='wpsp-notice-action-button' style='display: inline-flex;column-gap:5px;'>
+                            <a class='button button-primary' href='https://schedulepress.com/holiday2026/admin-notice' target='_blank'>Upgrade To Pro Now</a> <button class='wpsp-notice-action-dismiss dismiss-btn' data-dismiss='true'>I’ll Grab It Later</button>
+                        </div>";
+        $_wpsp_holiday_2026 = [
+            'thumbnail' => $_asset_url . 'images/wpsp-logo-full.svg',
+            'html'      => $notice_text,
+        ];
+        $notices->add(
+            'wpsp_holiday_2026',
+            $_wpsp_holiday_2026,
+            [
+                // Early on purpose, like Black Friday 2026: the library shows the earliest-start notice, so an old
+                // undismissed review or upsell notice would hide this one. The real start date is checked in display_if.
+                // A different timestamp from Black Friday 2026, because the library keys its queue by start time.
+                'start'       => strtotime( '2020-01-02 00:00:00' ),
+                'recurrence'  => false,
+                'dismissible' => true,
+                'refresh'     => WPSP_VERSION,
+                'screens'     => [ 'dashboard' ],
+                "expire"      => strtotime( '2027-01-14 23:59:59' ),
+                'display_if'  => $notices->time() >= strtotime( '2026-12-20 00:00:00' )
+                    && ! is_plugin_active( 'wp-scheduled-posts-pro/wp-scheduled-posts-pro.php' )
+            ]
+        );
+
         self::$cache_bank->create_account( $notices );
         self::$cache_bank->calculate_deposits( $notices );
     }
@@ -823,8 +854,8 @@ class Admin
                     </div>
                     <div class="wpsp-el-accordion-item wpsp-el-accordion-item-twitter">
                         <div class="wpsp-el-accordion-header">
-                            <img src="<?php echo esc_url(WPSP_ASSETS_URI . '/images/twitter.svg') ?>"
-                                alt=""><span><?php echo esc_html('Twitter') ?></span>
+                            <img src="<?php echo esc_url(WPSP_ASSETS_URI . '/images/twitter-x.svg') ?>"
+                                alt=""><span><?php esc_html_e('X (Twitter)', 'wp-scheduled-posts'); ?></span>
                         </div>
                         <div class="wpsp-el-accordion-content">
                             <?php if (!empty($twitterIntegation) && !empty($twitterProfile)): ?>

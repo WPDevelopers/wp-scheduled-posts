@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SchedulePress 5.4.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/release-5.4.1\n"
+"Project-Id-Version: SchedulePress 5.4.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-scheduled-posts\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T12:10:15+00:00\n"
+"POT-Creation-Date: 2026-12-21T06:23:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-scheduled-posts\n"
@@ -18,10 +18,10 @@ msgstr ""
 #: wp-scheduled-posts.php
 #: includes/Abilities/Registrar.php:267
 #: includes/Admin.php:72
-#: includes/Admin.php:594
-#: includes/Admin.php:596
-#: includes/Admin.php:600
-#: includes/Admin.php:640
+#: includes/Admin.php:625
+#: includes/Admin.php:627
+#: includes/Admin.php:631
+#: includes/Admin.php:671
 #: includes/Admin/CronHealth.php:111
 #: includes/Admin/Menu.php:36
 #: assets/js/gutenberg.js:25
@@ -617,87 +617,87 @@ msgstr ""
 msgid "Enjoying <strong>SchedulePress</strong>? Why not check our <strong><a href=\"https://wpdeveloper.com/in/wp-scheduled-posts-pro\" target=\"_blank\">Pro version</a></strong> which will enable auto schedule, multi social account share and many more features! [<strong><a href=\"https://wpdeveloper.com/plugins/wp-scheduled-posts/\" target=\"_blank\">Learn More</a></strong>]"
 msgstr ""
 
-#: includes/Admin.php:473
+#: includes/Admin.php:504
 msgid "WPSP Logo"
 msgstr ""
 
-#: includes/Admin.php:491
+#: includes/Admin.php:522
 #: src/components/modals/ProPopup.js:22
 #: src/components/modals/socialTemplates/AICaptionDrawer.js:525
 msgid "Close"
 msgstr ""
 
 #. translators: 1: Post type name, 2: URL to SchedulePress settings page
-#: includes/Admin.php:505
+#: includes/Admin.php:536
 #, php-format
 msgid "Sorry, you can't schedule this <strong>%1$s</strong>. Please allow this post type from <a href=\"%2$s\" target=\"_blank\">SchedulePress settings</a>."
 msgstr ""
 
-#: includes/Admin.php:533
-#: src/components/Settings/ScheduleOn.js:254
+#: includes/Admin.php:564
+#: src/components/Settings/ScheduleOn.js:266
 msgid "Publish On"
 msgstr ""
 
-#: includes/Admin.php:550
+#: includes/Admin.php:581
 msgid "Next"
 msgstr ""
 
-#: includes/Admin.php:553
+#: includes/Admin.php:584
 msgid "Prev"
 msgstr ""
 
-#: includes/Admin.php:563
+#: includes/Admin.php:594
 msgid "Publish Post Immediately"
 msgstr ""
 
-#: includes/Admin.php:565
+#: includes/Admin.php:596
 #: includes/Social/InstantShare.php:370
 msgid "Share Now"
 msgstr ""
 
-#: includes/Admin.php:567
-#: includes/Admin.php:577
+#: includes/Admin.php:598
+#: includes/Admin.php:608
 msgid "Schedule"
 msgstr ""
 
-#: includes/Admin.php:568
-#: includes/Admin.php:570
-#: includes/Admin.php:579
+#: includes/Admin.php:599
+#: includes/Admin.php:601
+#: includes/Admin.php:610
 #: src/components/modals/socialTemplates/CustomTemplateModal.js:405
 #: src/components/modals/socialTemplates/CustomTemplateModal.js:419
 #: src/components/modals/socialTemplates/CustomTemplateModal.js:521
 msgid "Update"
 msgstr ""
 
-#: includes/Admin.php:569
-#: includes/Admin.php:581
+#: includes/Admin.php:600
+#: includes/Admin.php:612
 msgid "Publish"
 msgstr ""
 
-#: includes/Admin.php:649
-#: includes/Admin.php:658
-#: includes/Admin.php:665
+#: includes/Admin.php:680
+#: includes/Admin.php:689
+#: includes/Admin.php:696
 msgid "Pro Feature"
 msgstr ""
 
-#: includes/Admin.php:650
+#: includes/Admin.php:681
 #: src/components/Settings/SchedulingOptions.js:23
 msgid "Unpublish On"
 msgstr ""
 
-#: includes/Admin.php:654
-#: includes/Admin.php:662
-#: includes/Admin.php:669
+#: includes/Admin.php:685
+#: includes/Admin.php:693
+#: includes/Admin.php:700
 #: includes/Social/Platforms.php:291
 msgid "PRO"
 msgstr ""
 
-#: includes/Admin.php:659
+#: includes/Admin.php:690
 #: src/components/Settings/SchedulingOptions.js:39
 msgid "Republish On"
 msgstr ""
 
-#: includes/Admin.php:666
+#: includes/Admin.php:697
 #: includes/Admin/Settings.php:194
 #: includes/Admin/Settings.php:1831
 #: includes/Admin/Settings.php:1852
@@ -705,94 +705,101 @@ msgstr ""
 msgid "Advanced Schedule"
 msgstr ""
 
-#: includes/Admin.php:777
+#: includes/Admin.php:808
 #: includes/Social/InstantShare.php:102
 msgid "Choose Social Share Platform"
 msgstr ""
 
-#: includes/Admin.php:790
-#: includes/Admin.php:833
-#: includes/Admin.php:899
-#: includes/Admin.php:948
-#: includes/Admin.php:1005
-#: includes/Admin.php:1068
-#: includes/Admin.php:1109
-#: includes/Admin.php:1149
+#: includes/Admin.php:821
+#: includes/Admin.php:864
+#: includes/Admin.php:930
+#: includes/Admin.php:979
+#: includes/Admin.php:1036
+#: includes/Admin.php:1099
+#: includes/Admin.php:1140
+#: includes/Admin.php:1180
 #: includes/Admin/Settings/assets/js/admin.js:1
 msgid "Default"
 msgstr ""
 
-#: includes/Admin.php:792
-#: includes/Admin.php:835
-#: includes/Admin.php:902
-#: includes/Admin.php:951
-#: includes/Admin.php:1007
-#: includes/Admin.php:1070
-#: includes/Admin.php:1111
-#: includes/Admin.php:1151
+#: includes/Admin.php:823
+#: includes/Admin.php:866
+#: includes/Admin.php:933
+#: includes/Admin.php:982
+#: includes/Admin.php:1038
+#: includes/Admin.php:1101
+#: includes/Admin.php:1142
+#: includes/Admin.php:1182
 msgid "Custom"
 msgstr ""
 
 #. translators: 1: URL to the SchedulePress social profile settings page
 #. translators: %1$s: URL to the SchedulePress social profile settings page
-#: includes/Admin.php:813
-#: includes/Admin.php:854
-#: includes/Admin.php:925
-#: includes/Admin.php:974
-#: includes/Admin.php:987
-#: includes/Admin.php:1051
-#: includes/Admin.php:1092
-#: includes/Admin.php:1132
-#: includes/Admin.php:1172
+#: includes/Admin.php:844
+#: includes/Admin.php:885
+#: includes/Admin.php:956
+#: includes/Admin.php:1005
+#: includes/Admin.php:1018
+#: includes/Admin.php:1082
+#: includes/Admin.php:1123
+#: includes/Admin.php:1163
+#: includes/Admin.php:1203
 #, php-format
 msgid "It seems you haven't connected any profile/page in your <a href=\"%1$s\">SchedulePress settings</a>."
 msgstr ""
 
-#: includes/Admin.php:874
+#: includes/Admin.php:858
+#: includes/Admin/Settings.php:654
+#: includes/Admin/Settings.php:973
+#: includes/Social/InstantShare.php:131
+msgid "X (Twitter)"
+msgstr ""
+
+#: includes/Admin.php:905
 #: includes/Admin/Settings/assets/js/admin.js:1
 #: src/components/Content/ShareNowStatusModal.js:34
 #: src/components/Content/ShareNowStatusModal.js:36
 msgid "Profile"
 msgstr ""
 
-#: includes/Admin.php:879
+#: includes/Admin.php:910
 #: includes/Admin/Settings/assets/js/admin.js:1
 #: src/components/Content/ShareNowStatusModal.js:34
 msgid "Page"
 msgstr ""
 
-#: includes/Admin.php:914
+#: includes/Admin.php:945
 msgid "(Profile)"
 msgstr ""
 
-#: includes/Admin.php:963
+#: includes/Admin.php:994
 msgid "(Page)"
 msgstr ""
 
-#: includes/Admin.php:1330
+#: includes/Admin.php:1361
 #: includes/API/PostPanel.php:134
 msgid "Your role is not allowed to use SchedulePress."
 msgstr ""
 
-#: includes/Admin.php:1337
+#: includes/Admin.php:1368
 #: includes/API/PostPanel.php:161
 #: includes/API/PostPanel.php:228
 msgid "You do not have permission to publish this post."
 msgstr ""
 
-#: includes/Admin.php:1369
+#: includes/Admin.php:1400
 msgid "Your post successfully updated"
 msgstr ""
 
-#: includes/Admin.php:1547
+#: includes/Admin.php:1578
 msgid "Your post successfully published"
 msgstr ""
 
-#: includes/Admin.php:1555
+#: includes/Admin.php:1586
 msgid "Your post id is empty"
 msgstr ""
 
-#: includes/Admin.php:1582
+#: includes/Admin.php:1613
 msgid "Your post successfully scheduled"
 msgstr ""
 
@@ -1090,7 +1097,7 @@ msgstr ""
 
 #: includes/Admin/Settings.php:630
 #: includes/Admin/Settings.php:852
-#: includes/Social/Facebook.php:485
+#: includes/Social/Facebook.php:487
 #: includes/Social/InstantShare.php:113
 msgid "Facebook"
 msgstr ""
@@ -1111,26 +1118,20 @@ msgstr ""
 msgid "For details on Facebook configuration, check out this <a target=\"_blank\" href=\"%1$s\">Doc</a>.<br> <a target=\"_blank\" href=\"%2$s\">Click here</a> to Retrieve Your API Keys from your Facebook account."
 msgstr ""
 
-#: includes/Admin/Settings.php:654
-#: includes/Admin/Settings.php:973
-#: includes/Social/InstantShare.php:131
-msgid "Twitter"
-msgstr ""
-
-#. translators: %s is the URL of the documentation page for configuring Twitter Social Profile.
+#. translators: %s is the URL of the documentation page for configuring the X (Twitter) Social Profile.
 #: includes/Admin/Settings.php:659
 #, php-format
-msgid "You can enable/disable Twitter social share. To configure Twitter Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
+msgid "You can enable/disable X (Twitter) social share. To configure X (Twitter) Social Profile, check out this <a target=\"__blank\" href=\"%s\">Doc</a>"
 msgstr ""
 
 #: includes/Admin/Settings.php:664
-msgid "Copy this and paste it in your twitter app Callback url field."
+msgid "Copy this and paste it in your X (Twitter) app Callback URL field."
 msgstr ""
 
-#. translators: 1: URL of the documentation page for Twitter configuration. 2: URL of the Twitter Developers page to retrieve API keys.
+#. translators: 1: URL of the documentation page for X (Twitter) configuration. 2: URL of the X Developer Platform page to retrieve API keys.
 #: includes/Admin/Settings.php:670
 #, php-format
-msgid "For details on Twitter configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your Twitter account."
+msgid "For details on X (Twitter) configuration, check out this <a href=\"%1$s\" target=\"_blank\">Doc</a>.<br> <a href=\"%2$s\" target=\"_blank\">Click here</a> to Retrieve Your API Keys from your X (Twitter) account."
 msgstr ""
 
 #: includes/Admin/Settings.php:681
@@ -1178,7 +1179,7 @@ msgstr ""
 
 #: includes/Admin/Settings.php:715
 #: includes/Admin/Settings.php:1281
-#: includes/Social/Facebook.php:485
+#: includes/Social/Facebook.php:487
 #: includes/Social/InstantShare.php:227
 msgid "Instagram"
 msgstr ""
@@ -1398,6 +1399,7 @@ msgid "Content"
 msgstr ""
 
 #: includes/Admin/Settings.php:931
+#: includes/Admin/Settings.php:995
 #: includes/Admin/Settings.php:1140
 #: includes/Admin/Settings.php:1239
 #: includes/Admin/Settings.php:1329
@@ -1409,6 +1411,7 @@ msgid "Status Template Settings"
 msgstr ""
 
 #: includes/Admin/Settings.php:940
+#: includes/Admin/Settings.php:1038
 #: includes/Admin/Settings.php:1149
 #: includes/Admin/Settings.php:1248
 #: includes/Admin/Settings.php:1338
@@ -1452,30 +1455,22 @@ msgstr ""
 msgid "Remove CSS from content"
 msgstr ""
 
-#. translators: %s: Link to documentation for Twitter configuration
+#. translators: %s: Link to documentation for X (Twitter) configuration
 #: includes/Admin/Settings.php:982
 #, php-format
-msgid "To configure the Twitter Tweet Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
+msgid "To configure the X (Twitter) Settings, check out this <a target=\"_blank\" href=\"%s\">Doc.</a>"
 msgstr ""
 
 #: includes/Admin/Settings.php:983
-msgid "Twitter Tweet Settings"
-msgstr ""
-
-#: includes/Admin/Settings.php:995
-msgid "Tweet Template Settings"
+msgid "X (Twitter) Settings"
 msgstr ""
 
 #: includes/Admin/Settings.php:996
-msgid "Define how to share the content on Twitter by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
+msgid "Define how to share the content on X (Twitter) by setting the template. <strong>Default Structure: {title}{content}{url}{tags}</strong>"
 msgstr ""
 
 #: includes/Admin/Settings.php:1013
 msgid "Show Post Thumbnail"
-msgstr ""
-
-#: includes/Admin/Settings.php:1038
-msgid "Tweet Limit"
 msgstr ""
 
 #: includes/Admin/Settings.php:1042
@@ -1919,72 +1914,76 @@ msgstr ""
 
 #: includes/API/PostPanel.php:181
 #: includes/API/PostPanel.php:218
-#: includes/API/PostPanel.php:305
-#: includes/API/PostPanel.php:403
-#: includes/API/PostPanel.php:507
-#: includes/API/PostPanel.php:543
-#: includes/API/PostPanel.php:551
+#: includes/API/PostPanel.php:321
+#: includes/API/PostPanel.php:419
+#: includes/API/PostPanel.php:523
+#: includes/API/PostPanel.php:559
+#: includes/API/PostPanel.php:567
 msgid "Post not found."
 msgstr ""
 
-#: includes/API/PostPanel.php:285
+#: includes/API/PostPanel.php:244
+msgid "Save the post as a draft first, then schedule it."
+msgstr ""
+
+#: includes/API/PostPanel.php:296
 msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/API/PostPanel.php:318
+#: includes/API/PostPanel.php:334
 msgid "Choose exactly one of publish_immediately_current_date or publish_immediately_future_date."
 msgstr ""
 
-#: includes/API/PostPanel.php:337
+#: includes/API/PostPanel.php:353
 msgid "Post published successfully."
 msgstr ""
 
-#: includes/API/PostPanel.php:420
-#: includes/API/PostPanel.php:439
+#: includes/API/PostPanel.php:436
+#: includes/API/PostPanel.php:455
 msgid "Could not clear the stored publishing intent."
 msgstr ""
 
-#: includes/API/PostPanel.php:427
+#: includes/API/PostPanel.php:443
 msgid "Immediate publishing was not active for this post."
 msgstr ""
 
-#: includes/API/PostPanel.php:458
+#: includes/API/PostPanel.php:474
 msgid "WordPress did not update the post."
 msgstr ""
 
 #. translators: %s is the post update error returned by WordPress.
-#: includes/API/PostPanel.php:466
+#: includes/API/PostPanel.php:482
 #, php-format
 msgid "Could not reschedule the post, and could not restore the stored publishing intent. WordPress reported: %s"
 msgstr ""
 
-#: includes/API/PostPanel.php:487
+#: includes/API/PostPanel.php:503
 msgid "Post returned to its schedule."
 msgstr ""
 
-#: includes/API/PostPanel.php:488
+#: includes/API/PostPanel.php:504
 msgid "Immediate publishing turned off."
 msgstr ""
 
-#: includes/API/PostPanel.php:567
+#: includes/API/PostPanel.php:583
 msgid "This post is not dated in the future."
 msgstr ""
 
-#: includes/API/PostPanel.php:631
+#: includes/API/PostPanel.php:647
 msgid "WordPress did not restore the post."
 msgstr ""
 
 #. translators: %s is the post rollback error returned by WordPress.
-#: includes/API/PostPanel.php:637
+#: includes/API/PostPanel.php:653
 #, php-format
 msgid "The publishing intent could not be saved, and the post could not be restored. WordPress reported: %s"
 msgstr ""
 
-#: includes/API/PostPanel.php:645
+#: includes/API/PostPanel.php:661
 msgid "The publishing intent could not be saved. The post was restored to its previous schedule."
 msgstr ""
 
-#: includes/API/PostPanel.php:663
+#: includes/API/PostPanel.php:679
 msgid "Only a scheduled post can be published immediately."
 msgstr ""
 
@@ -2005,7 +2004,7 @@ msgid "Could not reconnect this profile."
 msgstr ""
 
 #: includes/API/Settings.php:266
-#: includes/Social/ReconnectHandler.php:739
+#: includes/Social/ReconnectHandler.php:802
 msgid "Reconnect could not be completed."
 msgstr ""
 
@@ -2019,12 +2018,12 @@ msgstr ""
 msgid "Future Date"
 msgstr ""
 
-#: includes/functions.php:215
+#: includes/functions.php:227
 #: src/components/Settings/PublishImmediately.js:84
 msgid "Publish future post immediately"
 msgstr ""
 
-#: includes/functions.php:223
+#: includes/functions.php:235
 msgid "If you choose to publish this future post with the Future Date, it will be published immediately but the post’s date time will not set the current date rather it will be your scheduled future date time."
 msgstr ""
 
@@ -2032,117 +2031,117 @@ msgstr ""
 msgid "Private posts cannot be scheduled. Change the visibility first."
 msgstr ""
 
-#: includes/MCP/Manager.php:122
+#: includes/MCP/Manager.php:139
 msgid "SchedulePress MCP: AI assistants will connect but see no tools."
 msgstr ""
 
-#: includes/MCP/Manager.php:123
+#: includes/MCP/Manager.php:140
 msgid "MCP access is enabled, but the bundled Abilities runtime (dependencies/vendor) is missing from this installation — usually a plugin package built without it. Reinstall SchedulePress from wordpress.org or an official build; until then, connected AI clients get an empty tool list."
 msgstr ""
 
-#: includes/MCP/Manager.php:184
+#: includes/MCP/Manager.php:201
 msgid "AI (MCP)"
 msgstr ""
 
-#: includes/MCP/Manager.php:694
+#: includes/MCP/Manager.php:782
 msgid "A client_id is required to revoke an OAuth app."
 msgstr ""
 
-#: includes/MCP/Manager.php:718
+#: includes/MCP/Manager.php:806
 msgid "Unknown user"
 msgstr ""
 
-#: includes/MCP/Manager.php:739
+#: includes/MCP/Manager.php:827
 msgid "MCP is disabled on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:847
+#: includes/MCP/Manager.php:935
 msgid "You must be an administrator to authorize an AI assistant to manage the schedule on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:854
+#: includes/MCP/Manager.php:942
 msgid "Security check failed. Please try connecting again."
 msgstr ""
 
-#: includes/MCP/Manager.php:940
+#: includes/MCP/Manager.php:1028
 #: includes/Admin/Settings/assets/js/admin.js:2
 msgid "Read-only"
 msgstr ""
 
-#: includes/MCP/Manager.php:940
+#: includes/MCP/Manager.php:1028
 #: includes/Admin/Settings/assets/js/admin.js:2
 msgid "Read & write"
 msgstr ""
 
-#: includes/MCP/Manager.php:942
+#: includes/MCP/Manager.php:1030
 msgid "Review your content schedule: the calendar, scheduled and missed posts, social connections and sharing history. No changes are made."
 msgstr ""
 
-#: includes/MCP/Manager.php:943
+#: includes/MCP/Manager.php:1031
 msgid "Review and manage your content schedule. Schedule and reschedule posts, edit social templates, and share posts to your connected social accounts."
 msgstr ""
 
-#: includes/MCP/Manager.php:944
+#: includes/MCP/Manager.php:1032
 msgid "An AI assistant"
 msgstr ""
 
-#: includes/MCP/Manager.php:998
+#: includes/MCP/Manager.php:1086
 msgid "Authorize AI access"
 msgstr ""
 
-#: includes/MCP/Manager.php:1029
+#: includes/MCP/Manager.php:1117
 msgid "Connect to SchedulePress"
 msgstr ""
 
 #. translators: %s: AI client name, already escaped and wrapped in <strong>.
-#: includes/MCP/Manager.php:1032
+#: includes/MCP/Manager.php:1120
 #, php-format
 msgid "%s wants to view the content schedule on this site."
 msgstr ""
 
 #. translators: %s: AI client name, already escaped and wrapped in <strong>.
-#: includes/MCP/Manager.php:1032
+#: includes/MCP/Manager.php:1120
 #, php-format
 msgid "%s wants to manage the content schedule on this site."
 msgstr ""
 
-#: includes/MCP/Manager.php:1035
+#: includes/MCP/Manager.php:1123
 msgid "The app chose this name itself; check where access is sent below."
 msgstr ""
 
-#: includes/MCP/Manager.php:1038
+#: includes/MCP/Manager.php:1126
 msgid "Access is sent to"
 msgstr ""
 
-#: includes/MCP/Manager.php:1039
+#: includes/MCP/Manager.php:1127
 msgid "Site"
 msgstr ""
 
-#: includes/MCP/Manager.php:1040
+#: includes/MCP/Manager.php:1128
 msgid "Signed in as"
 msgstr ""
 
-#: includes/MCP/Manager.php:1041
+#: includes/MCP/Manager.php:1129
 msgid "Access"
 msgstr ""
 
-#: includes/MCP/Manager.php:1046
+#: includes/MCP/Manager.php:1134
 msgid "Secured with OAuth. Revoke anytime in SchedulePress → MCP."
 msgstr ""
 
-#: includes/MCP/Manager.php:1052
+#: includes/MCP/Manager.php:1140
 msgid "Deny"
 msgstr ""
 
-#: includes/MCP/Manager.php:1053
+#: includes/MCP/Manager.php:1141
 msgid "Approve"
 msgstr ""
 
-#: includes/MCP/Manager.php:1068
+#: includes/MCP/Manager.php:1156
 msgid "Authorization error"
 msgstr ""
 
-#: includes/MCP/Manager.php:1071
+#: includes/MCP/Manager.php:1159
 msgid "Could not authorize"
 msgstr ""
 
@@ -2398,7 +2397,7 @@ msgstr ""
 #. translators: %d: HTTP status code from Pinterest.
 #. translators: %d: HTTP status code from Threads.
 #: includes/Social/Bluesky.php:172
-#: includes/Social/Facebook.php:510
+#: includes/Social/Facebook.php:512
 #: includes/Social/Instagram.php:358
 #: includes/Social/Linkedin.php:323
 #: includes/Social/Mastodon.php:369
@@ -2442,7 +2441,7 @@ msgid "Your max share post limit has been executed!!"
 msgstr ""
 
 #: includes/Social/Bluesky.php:545
-#: includes/Social/Facebook.php:551
+#: includes/Social/Facebook.php:553
 #: includes/Social/Instagram.php:524
 #: includes/Social/Linkedin.php:412
 #: includes/Social/Mastodon.php:556
@@ -2458,53 +2457,53 @@ msgid "Meta shut down its Facebook Groups API on April 22, 2024, so SchedulePres
 msgstr ""
 
 #. translators: %s: social network name (Facebook or Instagram).
-#: includes/Social/Facebook.php:487
+#: includes/Social/Facebook.php:489
 #, php-format
 msgid "%s did not publish the post."
 msgstr ""
 
-#: includes/Social/Facebook.php:491
+#: includes/Social/Facebook.php:493
 msgid "Please try sharing again. If it keeps failing, reconnect this profile in SchedulePress > Settings > Social Profile."
 msgstr ""
 
-#: includes/Social/Facebook.php:512
+#: includes/Social/Facebook.php:514
 msgid "The answer gave no reason."
 msgstr ""
 
 #. translators: %s: social network name (Facebook or Instagram).
-#: includes/Social/Facebook.php:516
+#: includes/Social/Facebook.php:518
 #, php-format
 msgid "The %s connection has expired or was revoked. Reconnect this profile in SchedulePress > Settings > Social Profile, then share again."
 msgstr ""
 
-#: includes/Social/Facebook.php:519
+#: includes/Social/Facebook.php:521
 #: includes/Social/Instagram.php:371
 msgid "Instagram did not allow this post. Reconnect the profile and allow SchedulePress to publish; the account must be a Business or Creator account."
 msgstr ""
 
-#: includes/Social/Facebook.php:520
+#: includes/Social/Facebook.php:522
 msgid "Facebook did not allow this post. Reconnect the page and allow SchedulePress to publish; you must be an admin of the page."
 msgstr ""
 
 #. translators: %s: social network name (Facebook or Instagram).
-#: includes/Social/Facebook.php:523
+#: includes/Social/Facebook.php:525
 #, php-format
 msgid "%s's rate or posting limit was reached. Please try again later."
 msgstr ""
 
 #. translators: %s: social network name (Facebook or Instagram).
-#: includes/Social/Facebook.php:526
+#: includes/Social/Facebook.php:528
 #, php-format
 msgid "%s does not accept the same post twice. Change the text, then share again."
 msgstr ""
 
 #. translators: %s: social network name (Facebook or Instagram).
-#: includes/Social/Facebook.php:529
+#: includes/Social/Facebook.php:531
 #, php-format
 msgid "%s blocked this post for its rules. Check the post and the link, then try again later."
 msgstr ""
 
-#: includes/Social/Facebook.php:531
+#: includes/Social/Facebook.php:533
 #: includes/Social/Instagram.php:375
 msgid "Instagram could not use the post's image. Check that the featured image is a public JPEG, then share again."
 msgstr ""
@@ -2598,35 +2597,35 @@ msgstr ""
 msgid "It seems you haven't connected any profile/page in your <a href=\"%s\">SchedulePress settings</a>."
 msgstr ""
 
-#: includes/Social/InstantShare.php:538
-#: includes/Social/InstantShare.php:704
+#: includes/Social/InstantShare.php:539
+#: includes/Social/InstantShare.php:705
 #: includes/Social/SocialProfile.php:342
 #: includes/Social/SocialProfile.php:419
-#: includes/Social/SocialProfile.php:970
+#: includes/Social/SocialProfile.php:1045
 msgid "Invalid nonce."
 msgstr ""
 
-#: includes/Social/InstantShare.php:543
-#: includes/Social/InstantShare.php:710
+#: includes/Social/InstantShare.php:544
+#: includes/Social/InstantShare.php:711
 #: includes/Social/SocialProfile.php:346
 #: includes/Social/SocialProfile.php:425
-#: includes/Social/SocialProfile.php:976
+#: includes/Social/SocialProfile.php:1051
 msgid "You are unauthorized to access social profiles."
 msgstr ""
 
-#: includes/Social/InstantShare.php:676
+#: includes/Social/InstantShare.php:677
 msgid "Failed!, You didn't select any social media."
 msgstr ""
 
-#: includes/Social/InstantShare.php:717
+#: includes/Social/InstantShare.php:718
 msgid "You are not allowed to share this post."
 msgstr ""
 
-#: includes/Social/InstantShare.php:967
+#: includes/Social/InstantShare.php:968
 msgid "This platform needs the latest version of SchedulePress Pro."
 msgstr ""
 
-#: includes/Social/InstantShare.php:990
+#: includes/Social/InstantShare.php:991
 msgid "Sorry, your requested platform integration is not added."
 msgstr ""
 
@@ -2800,6 +2799,7 @@ msgid "Share your posts to Google Business Profile automatically."
 msgstr ""
 
 #: includes/Social/ReconnectHandler.php:51
+#: includes/Social/SocialProfile.php:1070
 msgid "That profile is not connected."
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgid "Reconnect is not supported for %s."
 msgstr ""
 
 #: includes/Social/ReconnectHandler.php:235
-#: includes/Social/ReconnectHandler.php:1137
+#: includes/Social/ReconnectHandler.php:1200
 msgid "No profile was identified in the request."
 msgstr ""
 
@@ -2827,80 +2827,84 @@ msgstr ""
 
 #: includes/Social/ReconnectHandler.php:334
 #: includes/Social/ReconnectHandler.php:533
-#: includes/Social/ReconnectHandler.php:784
+#: includes/Social/ReconnectHandler.php:847
 msgid "Could not save the renewed connection."
 msgstr ""
 
 #: includes/Social/ReconnectHandler.php:343
 #: includes/Social/ReconnectHandler.php:541
-#: includes/Social/ReconnectHandler.php:792
+#: includes/Social/ReconnectHandler.php:855
 msgid "Connection renewed."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:571
+#: includes/Social/ReconnectHandler.php:567
+msgid "Remove this profile and add it again with its current credentials."
+msgstr ""
+
+#: includes/Social/ReconnectHandler.php:580
 msgid "This connection has to be authorised again."
 msgstr ""
 
 #. translators: %s: seconds to wait before retrying
-#: includes/Social/ReconnectHandler.php:603
+#: includes/Social/ReconnectHandler.php:666
 #, php-format
 msgid "The token service is rate limiting (retry after %s seconds). Will try again later."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:604
+#: includes/Social/ReconnectHandler.php:667
 msgid "The token service is rate limiting. Will try again later."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:752
+#: includes/Social/ReconnectHandler.php:815
 msgid "That authorisation was for a different account. Reconnect the profile with the same account it was added with."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:768
+#: includes/Social/ReconnectHandler.php:831
 msgid "The authorisation returned no usable credentials."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1128
+#: includes/Social/ReconnectHandler.php:1191
 msgid "Invalid profile payload."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1146
+#: includes/Social/ReconnectHandler.php:1209
 msgid "No long-lived access token provided."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1181
+#: includes/Social/ReconnectHandler.php:1244
 msgid "Instagram rejected the reconnect request."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1207
+#: includes/Social/ReconnectHandler.php:1270
 msgid "Access token refreshed successfully."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1216
+#: includes/Social/ReconnectHandler.php:1279
 msgid "Unexpected response from Instagram API."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1236
+#: includes/Social/ReconnectHandler.php:1299
 msgid "No token was supplied to save."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1245
+#: includes/Social/ReconnectHandler.php:1308
 msgid "Plugin settings could not be read."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1256
-#: includes/Social/ReconnectHandler.php:1264
+#: includes/Social/ReconnectHandler.php:1319
+#: includes/Social/ReconnectHandler.php:1327
 msgid "Plugin settings are not in the expected format."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1292
+#: includes/Social/ReconnectHandler.php:1355
 msgid "That profile is no longer in the saved settings."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1302
+#: includes/Social/ReconnectHandler.php:1365
 msgid "Updated settings could not be encoded."
 msgstr ""
 
-#: includes/Social/ReconnectHandler.php:1319
+#: includes/Social/ReconnectHandler.php:1382
 msgid "The refreshed token could not be saved."
 msgstr ""
 
@@ -2908,7 +2912,7 @@ msgstr ""
 msgid "SchedulePress connects one profile per network. Remove the connected profile to add a different one."
 msgstr ""
 
-#: includes/Social/SocialProfile.php:622
+#: includes/Social/SocialProfile.php:626
 msgid "Could not read your X account. Please try again."
 msgstr ""
 
@@ -2945,7 +2949,7 @@ msgid "Threads did not accept the post content. Check the text and that the feat
 msgstr ""
 
 #: includes/Social/Twitter.php:294
-msgid "Twitter Connection Problem. error code: "
+msgid "X (Twitter) Connection Problem. error code: "
 msgstr ""
 
 #: includes/Social/Twitter.php:312
@@ -3857,6 +3861,14 @@ msgstr ""
 msgid "Revoke"
 msgstr ""
 
+#: src/components/common/Footer.js:65
+msgid "Settings could not be saved. Reload this editor and try again."
+msgstr ""
+
+#: src/components/common/Footer.js:116
+msgid "Settings saved, but this editor could not refresh. Reload it before saving the post."
+msgstr ""
+
 #: src/components/Content/ShareNowStatusModal.js:62
 #: src/components/Content/ShareNowStatusModal.js:86
 msgid "Request Sending..."
@@ -4245,6 +4257,14 @@ msgstr ""
 msgid "Manual Schedule"
 msgstr ""
 
+#: src/components/Settings/postStatusSync.js:4
+msgid "Scheduled"
+msgstr ""
+
+#: src/components/Settings/postStatusSync.js:4
+msgid "Published"
+msgstr ""
+
 #: src/components/Settings/PublishImmediately.js:90
 #: src/components/Settings/PublishImmediately.js:93
 msgid "Publishing..."
@@ -4262,35 +4282,35 @@ msgstr ""
 msgid "Turn off & restore schedule"
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:176
+#: src/components/Settings/ScheduleOn.js:188
 msgid "The post was published, but this editor could not refresh its state. Reload this editor before continuing."
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:193
+#: src/components/Settings/ScheduleOn.js:205
 msgid "The schedule was restored, but the server did not return the current post status. Reload this editor before continuing."
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:208
+#: src/components/Settings/ScheduleOn.js:220
 msgid "The schedule was restored, but this editor could not refresh its post status. Reload this editor before continuing."
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:245
+#: src/components/Settings/ScheduleOn.js:257
 msgid "Default Schedule"
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:264
+#: src/components/Settings/ScheduleOn.js:276
 msgid "Set the date and time to publish or schedule this post."
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:277
+#: src/components/Settings/ScheduleOn.js:289
 msgid "Select date & time"
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:291
+#: src/components/Settings/ScheduleOn.js:303
 msgid "Clear date"
 msgstr ""
 
-#: src/components/Settings/ScheduleOn.js:317
+#: src/components/Settings/ScheduleOn.js:329
 msgid "Now"
 msgstr ""
 
