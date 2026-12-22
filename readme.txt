@@ -294,7 +294,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 
 == Changelog ==
 
-= 5.4.2 - 2026-12-21 =
+= 5.4.2 - 2026-12-22 =
 - Improved: "X (Twitter)" name and the X logo everywhere.
 - Improved: Compatibility with WordPress 7.2.
 - Fixed: Facebook link preview could go missing when UTM tags were on.
@@ -586,7 +586,7 @@ Under SchedulePress → Settings → AI (MCP), click "Revoke" next to the app in
 [See changelog for all versions](https://schedulepress.com/changelog)
 
 == Upgrade Notice ==
-= 5.4.2 - 2026-12-21 =
+= 5.4.2 - 2026-12-22 =
 * Update SchedulePress Pro to 5.4.1 along with this release.
 
 = 5.4.1 - 2026-12-01 =
