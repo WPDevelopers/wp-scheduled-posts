@@ -35,7 +35,7 @@ $mcp-warning: #d97706;
   /* ------------------------------------------------------------- cards */
 
   .wpsp-mcp-card {
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     border: 1px solid $mcp-border;
     border-radius: 12px;
     padding: 24px;
@@ -154,7 +154,7 @@ $mcp-warning: #d97706;
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #fff;
+      background: var(--wpsp-l-surface, #fff);
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
       transition: transform 0.18s ease;
     }
@@ -325,7 +325,7 @@ $mcp-warning: #d97706;
     padding: 0 14px;
     border-radius: 8px;
     border: 1px solid $mcp-border;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     color: $mcp-muted;
     font-size: 13px;
     font-weight: 500;
@@ -368,7 +368,7 @@ $mcp-warning: #d97706;
       transition: all 0.15s ease;
 
       &.is-active {
-        background: #fff;
+        background: var(--wpsp-l-surface, #fff);
         color: $mcp-text;
         font-weight: 600;
         box-shadow: 0 1px 3px rgba(27, 27, 80, 0.1);
@@ -388,7 +388,7 @@ $mcp-warning: #d97706;
     border: 1px solid $mcp-border;
     border-radius: 10px;
     padding: 18px;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
 
     &__head {
       display: flex;
@@ -465,7 +465,7 @@ $mcp-warning: #d97706;
     }
 
     &--ghost {
-      background: #fff;
+      background: var(--wpsp-l-surface, #fff);
       border-color: $mcp-border;
       color: $mcp-muted;
 

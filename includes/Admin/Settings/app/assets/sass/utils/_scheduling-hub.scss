@@ -59,7 +59,7 @@
       h2 {
         font-size: 32px;
         line-height: 1.1;
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         font-weight: 600;
         margin: 0;
         @media screen and (max-width: 1439px) {
@@ -101,7 +101,7 @@
         flex-wrap: wrap;
       }
       .single-card {
-        background: #fff;
+        background: var(--wpsp-l-surface, #fff);
         padding: 16px 24px;
         font-size: 16px;
         border-radius: 8px;

@@ -22,14 +22,14 @@ ul {
   margin: 0;
 }
 ::placeholder {
-  color: #a6a6ba;
+  color: var(--wpsp-l-text-2, #a6a6ba);
 }
 
 // garbage from index.scss
 
 .toplevel_page_schedulepress {
   #wpcontent {
-    background-color: #f9fafc !important;
+    background-color: var(--wpsp-l-surface-2, #f9fafc) !important;
     padding-left: 0 !important;
   }
 }
@@ -73,7 +73,7 @@ ul {
     height: 16px !important;
     border-radius: 45px;
     transition: 0.2s;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     box-shadow: 0 0 2px 0 rgba(10, 10, 10, 0.29);
     padding: 0 !important;
   }
@@ -157,7 +157,7 @@ ul {
   li {
     margin-bottom: 0 !important;
     padding: 8px 12px;
-    background: #f3f2ff;
+    background: var(--wpsp-l-primary-soft, #f3f2ff);
     border-radius: 4px;
     display: inline-flex;
     align-items: center;
@@ -170,7 +170,7 @@ ul {
       font-size: 8px;
       border: none;
       background: transparent;
-      color: #6e6e8d;
+      color: var(--wpsp-l-text-2, #6e6e8d);
       cursor: pointer;
       padding: 0;
       margin-top: 1px;
@@ -212,7 +212,7 @@ ul {
   justify-content: space-between;
   align-items: center;
   padding: 14px 32px;
-  background-color: #fff;
+  background-color: var(--wpsp-l-surface, #fff);
   margin-bottom: 20px;
   border-radius: 6px;
 }
@@ -234,7 +234,7 @@ ul {
   position: relative;
   input {
     font-size: 16px;
-    background: #f9fafc;
+    background: var(--wpsp-l-surface-2, #f9fafc);
     border-radius: 6px;
     border: none;
     height: 44px;
@@ -305,7 +305,7 @@ ul {
             justify-content: center;
             content: '';
             font-family: 'wpsp';
-            border: 1px solid #d7dbdf;
+            border: 1px solid var(--wpsp-l-border, #d7dbdf);
             border-radius: 2px;
             color: #fff;
             font-size: 0.625em;

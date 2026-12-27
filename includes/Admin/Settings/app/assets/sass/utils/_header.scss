@@ -1,5 +1,5 @@
 .wpsp-admin-header {
-  background: #fff;
+  background: var(--wpsp-l-surface, #fff);
   padding: 20px 40px;
   @media screen and (max-width: 1439px) {
     padding: 16px 32px;

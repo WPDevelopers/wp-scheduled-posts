@@ -1,4 +1,7 @@
 @import './utils/common';
+@import './shell/tokens';
+@import './shell/shell';
+@import './shell/views';
 
 #wpsp-dashboard-body {
   font-family: 'Inter';
@@ -12,7 +15,10 @@
   @import './utils/socialTemplate';
   @import './utils/license';
   @import './utils/openai';
+  @import './shell/settings';
 }
+
+@import './shell/compact';
 
 @import './utils/modals';
 @import './utils/toggle';

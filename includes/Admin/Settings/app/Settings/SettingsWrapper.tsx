@@ -1,9 +1,7 @@
-import { __ } from '@wordpress/i18n';
 import React from 'react'
 import { BuilderProvider, useBuilder } from 'quickbuilder';
 import "quickbuilder/dist/fields/Section";
 import "quickbuilder/dist/fields/Group";
-import "quickbuilder/dist/fields/Input";
 import "quickbuilder/dist/fields/Input";
 import "quickbuilder/dist/fields/Button";
 import "quickbuilder/dist/fields/Toggle";
@@ -11,21 +9,20 @@ import "quickbuilder/dist/fields/RadioCard";
 
 import SettingsInner from './SettingsInner';
 import 'quickbuilder/dist/index.css';
-import Header from './Header';
 import '../assets/sass/index.scss';
 import { ToastContainer } from "react-toastify";
+import AppShell from '../Shell/AppShell';
 
 const SettingsWrapper = ({wpspObject}) => {
     const builder = useBuilder(wpspObject.settings);
 
     return (
-        <>
-            <Header image_path={wpspObject?.image_path} />
-            <BuilderProvider value={builder}>
+        <BuilderProvider value={builder}>
+            <AppShell wpspObject={wpspObject}>
                 <SettingsInner {...wpspObject} />
-                <ToastContainer />
-            </BuilderProvider>
-        </>
+            </AppShell>
+            <ToastContainer />
+        </BuilderProvider>
     )
 }
 export default SettingsWrapper;

@@ -1,5 +1,5 @@
 .wpsp-admin-content {
-  background: #f9fafc;
+  background: var(--wpsp-l-surface-2, #f9fafc);
   .wprf-tabs-wrapper {
     margin: 0px !important;
     .wprf-tab-menu-wrapper:not(.wprf-tab-menu-sidebar) {
@@ -7,7 +7,7 @@
       .wprf-tab-nav {
         border-width: 0 0 1px 0;
         border-style: solid;
-        border-color: #f0efff !important;
+        border-color: var(--wpsp-l-border, #f0efff) !important;
         flex-wrap: wrap;
         gap: 8px;
         padding: 24px 32px 0;
@@ -28,7 +28,7 @@
           font-weight: 500;
           line-height: 1.2em !important;
           background-color: transparent !important;
-          color: #6e6e8d !important;
+          color: var(--wpsp-l-text-2, #6e6e8d) !important;
           border-top: 0 !important;
           @media screen and (max-width: 1439px) {
             font-size: 14px !important;
@@ -88,10 +88,10 @@
       margin-bottom: 0px !important;
       border-width: 1px;
       border-style: solid;
-      border-color: #ebeef5 !important;
+      border-color: var(--wpsp-l-border, #ebeef5) !important;
       border-radius: 6px;
       padding: 12px;
-      background: #fff !important;
+      background: var(--wpsp-l-surface, #fff) !important;
       .wprf-tab-nav {
         padding: 0 !important;
         border-style: none;
@@ -107,7 +107,7 @@
           font-size: 18px !important;
           line-height: 1.2;
           font-weight: 500 !important;
-          color: #1b1b50 !important;
+          color: var(--wpsp-l-text, #1b1b50) !important;
           padding: 16px 30px 16px 20px !important;
           border-radius: 6px;
           background-color: transparent;
@@ -138,7 +138,7 @@
           @media screen and (max-width: 1439px) {
             flex: 0 0 calc(50% - 3px);
             max-width: calc(50% - 3px);
-            border: 1px solid rgba(#ebeef5, 0.5);
+            border: 1px solid rgba(var(--wpsp-l-border, #ebeef5), 0.5);
           }
           @media screen and (max-width: 1023px) {
             font-size: 14px !important;
@@ -163,7 +163,7 @@
                 content: '\e906';
                 font-size: 24px;
                 line-height: 1;
-                background: #fff;
+                background: var(--wpsp-l-surface, #fff);
                 color: #1877f2;
               }
             }
@@ -349,7 +349,7 @@
           }
         }
         .wprf-active-nav {
-          color: #1b1b50 !important;
+          color: var(--wpsp-l-text, #1b1b50) !important;
           box-shadow: none;
         }
       }
@@ -358,7 +358,7 @@
     .wprf-tabs-wrapper.wprf-tab-menu-as-sidebar {
       border: none !important;
       flex-direction: row;
-      background-color: #fff;
+      background-color: var(--wpsp-l-surface, #fff);
       border-radius: 6px;
       padding-right: 0px;
       padding: 0 !important;
@@ -372,7 +372,7 @@
       }
       .wprf-tab-content-wrapper {
         flex-basis: 80%;
-        background: #f9fafc !important;
+        background: var(--wpsp-l-surface-2, #f9fafc) !important;
         border-radius: 6px;
         padding: 32px !important;
         @media screen and (max-width: 1439px) {
@@ -455,7 +455,7 @@
             .wprf-control-section {
               border: none !important;
               border-radius: 6px;
-              background: #ffffff;
+              background: var(--wpsp-l-surface, #ffffff);
               padding: 32px;
               @media screen and (max-width: 1439px) {
                 padding: 24px;
@@ -493,7 +493,7 @@
                   line-height: 1.2em;
                   letter-spacing: 0px;
                   font-weight: 600;
-                  color: #1b1b50;
+                  color: var(--wpsp-l-text, #1b1b50);
                   text-transform: capitalize;
                   background: transparent;
                   margin: 0px;
@@ -508,10 +508,10 @@
                 p {
                   margin-top: 10px !important;
                   margin-bottom: 0 !important;
-                  color: #6e6e8d;
+                  color: var(--wpsp-l-text-2, #6e6e8d);
                   font-size: 14px;
                   a {
-                    color: #1b1b50;
+                    color: var(--wpsp-l-text, #1b1b50);
                     &:hover {
                       color: #6c62ff;
                     }
@@ -521,7 +521,7 @@
               @import './fields';
 
               &.pro_features_section {
-                background: #f3f2ff;
+                background: var(--wpsp-l-primary-soft, #f3f2ff);
                 .wprf-section-fields {
                   .wprf-pro_features-features {
                     .header {
@@ -602,7 +602,7 @@
                         display: flex;
                         box-sizing: border-box;
                         padding: 20px;
-                        background: #fff;
+                        background: var(--wpsp-l-surface, #fff);
                         border-radius: 8px;
                         text-decoration: none;
                         flex-grow: 1;
@@ -622,7 +622,7 @@
                             font-size: 16px;
                             line-height: 1.3;
                             font-weight: 500;
-                            color: #1b1b50;
+                            color: var(--wpsp-l-text, #1b1b50);
                             margin: 0 !important;
                           }
                         }
@@ -666,9 +666,9 @@
               .wprf-tab-nav {
                 display: inline-flex;
                 padding: 8px;
-                background-color: #fff;
+                background-color: var(--wpsp-l-surface, #fff);
                 border-radius: 6px;
-                border: 1px solid #ebeef5;
+                border: 1px solid var(--wpsp-l-border, #ebeef5);
                 gap: 0!important;
                 .wprf-tab-nav-item {
                   min-height: 48px;
@@ -680,7 +680,7 @@
                   background: transparent;
                   border-radius: 6px;
                   &.wprf-active-nav {
-                    background: #f3f2ff !important;
+                    background: var(--wpsp-l-primary-soft, #f3f2ff) !important;
                     color: #6c62ff;
                   }
                   &.pro_feature {

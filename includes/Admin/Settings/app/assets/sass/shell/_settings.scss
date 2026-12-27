@@ -1,0 +1,131 @@
+// quickbuilder inside the app shell. Imported inside #wpsp-dashboard-body,
+// so these rules outrank the older partials that use the same id.
+
+.wpsp-app__settings {
+  // The sidebar replaces quickbuilder's top-level tab row. Nested tab rows
+  // (Social Profile, Scheduling Hub) are deeper and stay visible.
+  .wpsp-admin-content > .wprf-tabs-wrapper > .wprf-tab-menu-wrapper {
+    display: none !important;
+  }
+  .wpsp-admin-wrapper,
+  .wpsp-admin-content {
+    background: transparent;
+  }
+  .wpsp-admin-content > .wprf-tabs-wrapper > .wprf-tab-content-wrapper {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+}
+
+// Dark mode for the parts of quickbuilder and its fields that carry their
+// own light colours.
+.wpsp-app[data-theme='dark'] .wpsp-app__settings {
+  color: var(--wpsp-text);
+
+  .wprf-control-label label,
+  .wprf-control-label,
+  .wprf-section-title h4,
+  .wprf-section-title,
+  .wprf-help,
+  .wprf-description,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  label {
+    color: var(--wpsp-text);
+  }
+  .wprf-help,
+  .wprf-description,
+  .wprf-control-sublabel,
+  p {
+    color: var(--wpsp-text-2);
+  }
+
+  input[type='text'],
+  input[type='email'],
+  input[type='url'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='date'],
+  input[type='time'],
+  textarea,
+  select {
+    background-color: var(--wpsp-surface-2) !important;
+    border-color: var(--wpsp-border-strong) !important;
+    color: var(--wpsp-text) !important;
+    &::placeholder {
+      color: var(--wpsp-text-3);
+    }
+  }
+
+  // react-select's search input sits over its placeholder; a filled
+  // background there would hide the first letters of "Select...".
+  [class$='-control'] input,
+  [class$='__control'] input {
+    background-color: transparent !important;
+    border: 0 !important;
+  }
+
+  // Social Profile's decorative preview art is drawn for a white page.
+  .social-profile-card .selected-profile .empty-image {
+    filter: invert(0.9) hue-rotate(180deg);
+    opacity: 0.6;
+  }
+
+  // react-select (quickbuilder `select` fields).
+  [class$='-control'],
+  .wprf-select__control {
+    background-color: var(--wpsp-surface-2) !important;
+    border-color: var(--wpsp-border-strong) !important;
+  }
+  [class$='-singleValue'],
+  .wprf-select__single-value,
+  [class$='-Input'] input,
+  .wprf-select__input input {
+    color: var(--wpsp-text) !important;
+  }
+  [class$='-menu'],
+  .wprf-select__menu {
+    background-color: var(--wpsp-surface) !important;
+    border: 1px solid var(--wpsp-border);
+  }
+  [class$='-option'],
+  .wprf-select__option {
+    background-color: transparent;
+    color: var(--wpsp-text);
+    &:hover,
+    &[class*='is-focused'] {
+      background-color: var(--wpsp-surface-3) !important;
+    }
+  }
+  [class$='-multiValue'],
+  .wprf-select__multi-value {
+    background-color: var(--wpsp-surface-3) !important;
+    [class$='-MultiValueLabel'],
+    .wprf-select__multi-value__label {
+      color: var(--wpsp-text) !important;
+    }
+  }
+}
+
+// Portalled modals follow body.wpsp-dark.
+body.wpsp-dark {
+  .swal2-popup {
+    background: var(--wpsp-surface);
+    color: var(--wpsp-text);
+  }
+  .swal2-title,
+  .swal2-html-container,
+  .swal2-content {
+    color: var(--wpsp-text);
+  }
+  .ReactModal__Content {
+    background: var(--wpsp-surface) !important;
+    color: var(--wpsp-text);
+    border-color: var(--wpsp-border) !important;
+  }
+}

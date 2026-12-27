@@ -34,6 +34,7 @@ class Admin
         $this->usage_tracker();
         $this->load_dashboard_widgets();
         new Admin\CronHealth();
+        new Admin\NoticeFilter();
         $this->load_settings();
         $this->load_elementor_panel_icon();
         if (!$this->pro_enabled) {

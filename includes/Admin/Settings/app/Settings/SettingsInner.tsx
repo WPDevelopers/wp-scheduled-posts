@@ -3,6 +3,7 @@ import { FormBuilder, useBuilderContext } from "quickbuilder";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Content from "./Content";
 import { SweetAlertProMsg, SweetAlertToaster } from './ToasterMsg';
+import { emitSaveState } from '../Shell/saveState';
 
 // Ignores key and profile order, so a list a field re-sorts on load is not a change.
 const normalize = (value) => {
@@ -65,12 +66,16 @@ const SettingsInner = (props) => {
       return;
     }
     const timer = setTimeout(() => {
+      emitSaveState('saving');
       apiFetch( {
           path  : 'wp-scheduled-posts/v1/settings',
           method: 'POST',
           data  : changed.reduce((out, key) => ({ ...out, [key]: values[key] }), {}),
       } ).then( () => {
           changed.forEach((key) => { saved.current[key] = current[key]; });
+          emitSaveState('saved');
+      } ).catch( () => {
+          emitSaveState('error');
       } );
     }, 100);
     return () => clearTimeout(timer);
@@ -84,29 +89,7 @@ const SettingsInner = (props) => {
         },
       };
     });
-    // https://schedule.test/wp-admin/admin.php?page=schedulepress-calendar
-    // check if page param = schedulepress-calendar
-    const urlParams = new URLSearchParams(window.location.search);
-    if(urlParams.get('page') === 'schedulepress-calendar') {
-      // set active tab to layout_calendar
-      builderContext.setActiveTab('layout_calendar');
-    }
-    if(urlParams.get('page') === 'schedulepress' && urlParams.get('tab') === 'advanced-schedule') {
-      builderContext.setActiveTab('layout_scheduling_hub');
-    }
-    if(urlParams.get('page') === 'schedulepress' && urlParams.get('tab') === 'license') {
-      // set active tab to layout_calendar
-      builderContext.setActiveTab('layout_license');
-    }
-    if(urlParams.get('page') === 'schedulepress' && urlParams.get('tab') === 'general') {
-      // set active tab to layout_calendar
-      builderContext.setActiveTab('layout_general');
-    }
-    if(urlParams.get('page') === 'schedulepress' && urlParams.get('tab') === 'social-profile') {
-      // set active tab to layout_calendar
-      builderContext.setActiveTab('layout_social_profile');
-    }
-
+    // The app shell (Shell/AppShell) picks the tab from the URL.
   }, [])
 
   return (

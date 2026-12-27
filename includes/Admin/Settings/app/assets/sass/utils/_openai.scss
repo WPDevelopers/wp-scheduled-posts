@@ -4,9 +4,9 @@
     display: flex;
     align-items: center;
     width: 100%;
-    border: 1px solid #ebeef5;
+    border: 1px solid var(--wpsp-l-border, #ebeef5);
     border-radius: 6px;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
     &:focus-within {
@@ -24,7 +24,7 @@
     background: transparent;
     font-size: 15px;
     line-height: 1.4em;
-    color: #1b1b50;
+    color: var(--wpsp-l-text, #1b1b50);
     margin: 0;
     padding: 14px 48px 14px 16px;
     letter-spacing: 0.02em;
@@ -55,13 +55,13 @@
     border: none;
     background: transparent;
     border-radius: 6px;
-    color: #6e6e8d;
+    color: var(--wpsp-l-text-2, #6e6e8d);
     cursor: pointer;
     padding: 0;
     transition: background 0.15s ease, color 0.15s ease;
 
     &:hover {
-      background: #f3f2ff;
+      background: var(--wpsp-l-primary-soft, #f3f2ff);
       color: #6c62ff;
     }
 
@@ -159,7 +159,7 @@
   }
 
   .wprf-openai-btn-clear {
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     color: #d23b53;
     border-color: #f1c6cf;
 
@@ -198,6 +198,6 @@
     margin: 10px 0 0;
     font-size: 13px;
     line-height: 1.6em;
-    color: #6e6e8d;
+    color: var(--wpsp-l-text-2, #6e6e8d);
   }
 }

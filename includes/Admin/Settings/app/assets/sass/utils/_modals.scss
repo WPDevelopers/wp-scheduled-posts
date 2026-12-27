@@ -17,7 +17,7 @@ img {
     padding: 40px 72px;
     border: none;
     border-radius: 8px;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     @media screen and (max-width: 1439px) {
       width: 400px;
       padding: 28px 40px;
@@ -86,7 +86,7 @@ img {
       font-size: 18px;
       font-weight: 600;
       line-height: 1.6em;
-      color: #1b1b50;
+      color: var(--wpsp-l-text, #1b1b50);
       margin: 0 0 32px;
       overflow: hidden;
       @media screen and (max-width: 1439px) {
@@ -97,7 +97,7 @@ img {
         font-size: 22px;
         font-weight: 600;
         line-height: 1em;
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         margin: 0 0 32px;
         overflow: hidden;
         @media screen and (max-width: 1439px) {
@@ -186,7 +186,7 @@ img {
     .wpsp-separator-connect::after {
       content: '';
       flex: 1;
-      border-bottom: 1px solid #d7dbdf;
+      border-bottom: 1px solid var(--wpsp-l-border, #d7dbdf);
     }
     
     .wpsp-separator-connect:not(:empty)::before {
@@ -233,7 +233,7 @@ img {
       h4 {
         font-size: 22px !important;
         margin: 0 !important;
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         line-height: 26px;
         font-weight: 600 !important;
         text-transform: capitalize;
@@ -256,7 +256,7 @@ img {
         order: 1;
       }
       .text {
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         font-size: 16px;
         font-weight: 500;
         line-height: 20px;
@@ -291,12 +291,12 @@ img {
       font-size: 14px;
       line-height: 24px;
       margin: 0;
-      color: #6e6e8d;
+      color: var(--wpsp-l-text-2, #6e6e8d);
       @media screen and (max-width: 1439px) {
         font-size: 12px;
       }
       a {
-        color: #1b1b50 !important;
+        color: var(--wpsp-l-text, #1b1b50) !important;
       }
     }
     .modalbody {
@@ -310,7 +310,7 @@ img {
           font-size: 16px;
           line-height: 1.2;
           font-weight: 500;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           display: block;
           margin-bottom: 16px;
         }
@@ -373,7 +373,7 @@ img {
           }
         }
         h3 {
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           font-size: 16px;
           font-weight: 500;
           line-height: 1.2em;
@@ -386,7 +386,7 @@ img {
       .wpsp-fb-group-warning {
         background: #f0f8ff;
         border-radius: 4px;
-        color: #333333;
+        color: var(--wpsp-l-text, #333333);
         padding: 10px 20px;
         font-size: 15px;
         font-weight: 500;
@@ -400,10 +400,10 @@ img {
       .wpsp-modal-desc {
         margin: 28px 0 0;
         padding: 16px 20px;
-        background: #f9fafc;
-        border: 1px solid #ebeef5;
+        background: var(--wpsp-l-surface-2, #f9fafc);
+        border: 1px solid var(--wpsp-l-border, #ebeef5);
         border-radius: 6px;
-        color: #6e6e8d;
+        color: var(--wpsp-l-text-2, #6e6e8d);
         font-size: 14px;
         font-weight: 400;
         line-height: 1.7;
@@ -413,7 +413,7 @@ img {
           font-size: 13px;
         }
         strong {
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           font-weight: 500;
         }
         a {
@@ -440,7 +440,7 @@ img {
           font-size: 16px;
           line-height: 1.2;
           font-weight: 500;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           display: block;
           margin-bottom: 10px !important;
           @media screen and (max-width: 1439px) {
@@ -453,10 +453,10 @@ img {
           width: 100%;
           font-size: 16px;
           line-height: 1.3em;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           padding: 14px 16px;
           min-height: 44px !important;
-          border: 1px solid #ebeef5;
+          border: 1px solid var(--wpsp-l-border, #ebeef5);
           border-radius: 4px;
           resize: none;
           margin: 0 !important;
@@ -469,7 +469,7 @@ img {
             outline: 0 !important;
           }
           &::placeholder {
-            color: #a6a6ba;
+            color: var(--wpsp-l-text-2, #a6a6ba);
           }
           &[disabled] {
             opacity: 0.5;
@@ -477,7 +477,7 @@ img {
         }
         .redirect-note {
           font-size: 14px;
-          color: #6e6e8d;
+          color: var(--wpsp-l-text-2, #6e6e8d);
           padding-top: 16px;
           display: block;
           @media screen and (max-width: 1439px) {
@@ -487,15 +487,15 @@ img {
         }
         select[multiple] {
           height: auto;
-          background: #fff;
+          background: var(--wpsp-l-surface, #fff);
           width: 100%;
           max-width: 100%;
           font-size: 14px;
           line-height: 1.3em;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           padding: 12px;
           min-height: 44px !important;
-          border: 1px solid #ebeef5;
+          border: 1px solid var(--wpsp-l-border, #ebeef5);
           border-radius: 4px;
           margin: 0 !important;
 
@@ -632,7 +632,7 @@ img {
             line-height: 1.2;
             font-weight: 500;
             text-transform: capitalize;
-            color: #1b1b50;
+            color: var(--wpsp-l-text, #1b1b50);
             margin-bottom: 1em;
           }
           .components-datetime__time-wrapper {
@@ -684,7 +684,7 @@ img {
             }
             h3,
             h4 {
-              color: #1b1b50;
+              color: var(--wpsp-l-text, #1b1b50);
               font-size: 16px;
               line-height: 1.2em;
               font-weight: 500;
@@ -708,7 +708,7 @@ img {
               display: flex;
               align-items: center;
               gap: 16px;
-              border: 1px solid #ebeef5;
+              border: 1px solid var(--wpsp-l-border, #ebeef5);
               padding: 8px 18px;
               border-radius: 4px;
               @media screen and (max-width: 1439px) {
@@ -751,7 +751,7 @@ img {
             }
             h3,
             h4 {
-              color: #1b1b50;
+              color: var(--wpsp-l-text, #1b1b50);
               font-size: 16px;
               line-height: 1.2em;
               font-weight: 500;
@@ -768,7 +768,7 @@ img {
             margin: 12px 0 0;
           }
           .group-title {
-            color: #1b1b50;
+            color: var(--wpsp-l-text, #1b1b50);
             font-size: 16px;
             line-height: 1.2em;
             font-weight: 500;
@@ -784,7 +784,7 @@ img {
               display: flex;
               align-items: center;
               gap: 16px;
-              border: 1px solid #ebeef5;
+              border: 1px solid var(--wpsp-l-border, #ebeef5);
               padding: 8px 18px;
               border-radius: 4px;
               @media screen and (max-width: 1439px) {
@@ -891,16 +891,16 @@ img {
     display: block;
     background: rgba(90, 148, 255, .1);
     border-radius: 4px;
-    color: #333333;
+    color: var(--wpsp-l-text, #333333);
     padding: 10px 20px;
     font-size: 15px;
     font-weight: 500;
     line-height: 1.5;
   }
   input[type=checkbox], input[type=radio] {
-    border: 1px solid #D7DBDF;
+    border: 1px solid var(--wpsp-l-border, #D7DBDF);
     border-radius: 4px;
-    background: #fff;
+    background: var(--wpsp-l-surface, #fff);
     color: #D7DBDF;
     clear: none;
     cursor: pointer;
@@ -920,12 +920,12 @@ img {
   }
   
   input[type=checkbox]:focus, input[type=color]:focus, input[type=date]:focus, input[type=datetime-local]:focus, input[type=datetime]:focus, input[type=email]:focus, input[type=month]:focus, input[type=number]:focus, input[type=password]:focus, input[type=radio]:focus, input[type=search]:focus, input[type=tel]:focus, input[type=text]:focus, input[type=time]:focus, input[type=url]:focus, input[type=week]:focus, select:focus, textarea:focus {
-    border-color: #D7DBDF;
+    border-color: var(--wpsp-l-border, #D7DBDF);
     box-shadow: 0 0 0 1px #2271b1;
     outline: 2px solid transparent;
     outline: none;
     box-shadow: none;
-    border-color: #D7DBDF;
+    border-color: var(--wpsp-l-border, #D7DBDF);
   }
   
   input[type=checkbox]:checked::before {
@@ -945,7 +945,7 @@ img {
 .wpsp-scf-loading-container {
   padding: 20px;
   margin: 20px 0;
-  background: #f8f9fa;
+  background: var(--wpsp-l-surface-2, #f8f9fa);
   border-radius: 8px;
   border: 1px solid #e9ecef;
 
@@ -985,7 +985,7 @@ img {
     .wpsp-scf-loading-text {
       font-size: 16px;
       font-weight: 500;
-      color: #1b1b50;
+      color: var(--wpsp-l-text, #1b1b50);
       margin-bottom: 8px;
       line-height: 1.4;
 
@@ -996,7 +996,7 @@ img {
 
     .wpsp-scf-loading-subtext {
       font-size: 13px;
-      color: #6c757d;
+      color: var(--wpsp-l-text-2, #6c757d);
       line-height: 1.4;
 
       @media screen and (max-width: 1439px) {
@@ -1095,7 +1095,7 @@ img {
     .wpsp-modal-loading-text {
       font-size: 18px;
       font-weight: 600;
-      color: #1b1b50;
+      color: var(--wpsp-l-text, #1b1b50);
       margin-bottom: 12px;
       line-height: 1.4;
 
@@ -1107,7 +1107,7 @@ img {
 
     .wpsp-modal-loading-subtext {
       font-size: 14px;
-      color: #6c757d;
+      color: var(--wpsp-l-text-2, #6c757d);
       line-height: 1.5;
 
       @media screen and (max-width: 1439px) {
@@ -1202,7 +1202,7 @@ img {
     display: block;
     font-size: 14px;
     font-weight: 500;
-    color: #1b1b50;
+    color: var(--wpsp-l-text, #1b1b50);
     margin-bottom: 8px;
     line-height: 1.4;
 
@@ -1218,14 +1218,14 @@ img {
 
   .wpsp-field-description {
     font-size: 12px;
-    color: #6c757d;
+    color: var(--wpsp-l-text-2, #6c757d);
     margin-top: 6px;
     line-height: 1.4;
   }
 
   .wpsp-field-hint {
     font-size: 11px;
-    color: #6c757d;
+    color: var(--wpsp-l-text-2, #6c757d);
     margin-top: 4px;
     font-style: italic;
   }
@@ -1236,12 +1236,12 @@ img {
   .wpsp-text-input, .wpsp-number-input {
     width: 99%;
     padding: 12px 16px;
-    border: 1px solid #e1e5e9;
+    border: 1px solid var(--wpsp-l-border, #e1e5e9);
     border-radius: 6px;
     font-size: 14px;
     line-height: 1.4;
-    color: #1b1b50;
-    background: #fff;
+    color: var(--wpsp-l-text, #1b1b50);
+    background: var(--wpsp-l-surface, #fff);
     transition: all 0.2s ease;
 
     &:focus {
@@ -1255,8 +1255,8 @@ img {
     }
 
     &:disabled {
-      background: #f8f9fa;
-      color: #6c757d;
+      background: var(--wpsp-l-surface-2, #f8f9fa);
+      color: var(--wpsp-l-text-2, #6c757d);
       cursor: not-allowed;
     }
   }
@@ -1267,12 +1267,12 @@ img {
   .wpsp-textarea-input {
     width: 100%;
     padding: 12px 16px;
-    border: 1px solid #e1e5e9;
+    border: 1px solid var(--wpsp-l-border, #e1e5e9);
     border-radius: 6px;
     font-size: 14px;
     line-height: 1.5;
-    color: #1b1b50;
-    background: #fff;
+    color: var(--wpsp-l-text, #1b1b50);
+    background: var(--wpsp-l-surface, #fff);
     transition: all 0.2s ease;
     resize: vertical;
     min-height: 100px;
@@ -1289,8 +1289,8 @@ img {
     }
 
     &:disabled {
-      background: #f8f9fa;
-      color: #6c757d;
+      background: var(--wpsp-l-surface-2, #f8f9fa);
+      color: var(--wpsp-l-text-2, #6c757d);
       cursor: not-allowed;
     }
   }
@@ -1304,12 +1304,12 @@ img {
     .wpsp-select-input {
       width: 100%;
       padding: 12px 40px 12px 16px;
-      border: 1px solid #e1e5e9;
+      border: 1px solid var(--wpsp-l-border, #e1e5e9);
       border-radius: 6px;
       font-size: 14px;
       line-height: 1.4;
-      color: #1b1b50;
-      background: #fff;
+      color: var(--wpsp-l-text, #1b1b50);
+      background: var(--wpsp-l-surface, #fff);
       transition: all 0.2s ease;
       appearance: none;
       cursor: pointer;
@@ -1321,8 +1321,8 @@ img {
       }
 
       &:disabled {
-        background: #f8f9fa;
-        color: #6c757d;
+        background: var(--wpsp-l-surface-2, #f8f9fa);
+        color: var(--wpsp-l-text-2, #6c757d);
         cursor: not-allowed;
       }
 
@@ -1342,7 +1342,7 @@ img {
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
-      color: #6c757d;
+      color: var(--wpsp-l-text-2, #6c757d);
       transition: color 0.2s ease;
     }
 
@@ -1386,9 +1386,9 @@ img {
         flex-shrink: 0;
         width: 18px;
         height: 18px;
-        border: 2px solid #e1e5e9;
+        border: 2px solid var(--wpsp-l-border, #e1e5e9);
         border-radius: 4px;
-        background: #fff;
+        background: var(--wpsp-l-surface, #fff);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1405,7 +1405,7 @@ img {
 
       .wpsp-checkbox-text {
         font-size: 14px;
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         font-weight: 500;
 
         .wpsp-required {
@@ -1434,7 +1434,7 @@ img {
         height: 120px;
         object-fit: cover;
         border-radius: 8px;
-        border: 2px solid #e1e5e9;
+        border: 2px solid var(--wpsp-l-border, #e1e5e9);
         transition: all 0.2s ease;
       }
 
@@ -1475,9 +1475,9 @@ img {
         border: none;
 
         &.wpsp-btn-secondary {
-          background: #f8f9fa;
+          background: var(--wpsp-l-surface-2, #f8f9fa);
           color: #6c62ff;
-          border: 1px solid #e1e5e9;
+          border: 1px solid var(--wpsp-l-border, #e1e5e9);
 
           &:hover {
             background: #e9ecef;
@@ -1490,13 +1490,13 @@ img {
 
   .wpsp-image-upload-area {
     .wpsp-upload-placeholder {
-      border: 2px dashed #e1e5e9;
+      border: 2px dashed var(--wpsp-l-border, #e1e5e9);
       border-radius: 8px;
       padding: 40px 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: #fafbfc;
+      background: var(--wpsp-l-surface-2, #fafbfc);
 
       &:hover {
         border-color: #6c62ff;
@@ -1518,13 +1518,13 @@ img {
         .wpsp-upload-primary {
           font-size: 16px;
           font-weight: 500;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           margin-bottom: 4px;
         }
 
         .wpsp-upload-secondary {
           font-size: 13px;
-          color: #6c757d;
+          color: var(--wpsp-l-text-2, #6c757d);
         }
       }
     }
@@ -1548,7 +1548,7 @@ img {
           height: 80px;
           object-fit: cover;
           border-radius: 6px;
-          border: 2px solid #e1e5e9;
+          border: 2px solid var(--wpsp-l-border, #e1e5e9);
           transition: all 0.2s ease;
 
           &:hover {
@@ -1598,9 +1598,9 @@ img {
         border: none;
 
         &.wpsp-btn-secondary {
-          background: #f8f9fa;
+          background: var(--wpsp-l-surface-2, #f8f9fa);
           color: #6c62ff;
-          border: 1px solid #e1e5e9;
+          border: 1px solid var(--wpsp-l-border, #e1e5e9);
 
           &:hover {
             background: #e9ecef;
@@ -1622,13 +1622,13 @@ img {
 
   .wpsp-gallery-upload-area {
     .wpsp-upload-placeholder {
-      border: 2px dashed #e1e5e9;
+      border: 2px dashed var(--wpsp-l-border, #e1e5e9);
       border-radius: 8px;
       padding: 50px 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.3s ease;
-      background: #fafbfc;
+      background: var(--wpsp-l-surface-2, #fafbfc);
 
       &:hover {
         border-color: #6c62ff;
@@ -1650,13 +1650,13 @@ img {
         .wpsp-upload-primary {
           font-size: 16px;
           font-weight: 500;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           margin-bottom: 4px;
         }
 
         .wpsp-upload-secondary {
           font-size: 13px;
-          color: #6c757d;
+          color: var(--wpsp-l-text-2, #6c757d);
         }
       }
     }

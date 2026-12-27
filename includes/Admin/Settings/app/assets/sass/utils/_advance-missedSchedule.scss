@@ -11,16 +11,16 @@
       border: none !important;
       margin-bottom: 0 !important;
       flex-basis: 50%;
-      background: #fff !important;
+      background: var(--wpsp-l-surface, #fff) !important;
       @media screen and (min-width: 1440px) and (max-width: 1599px) {
         padding: 20px!important;
       }
       &:first-child {
         border-radius: 6px 0 0 6px !important;
-        border-right: 1px solid #ebeef5 !important;
+        border-right: 1px solid var(--wpsp-l-border, #ebeef5) !important;
         @media screen and (max-width: 1439px) {
           border-right: none !important;
-          border-bottom: 1px solid #ebeef5 !important;
+          border-bottom: 1px solid var(--wpsp-l-border, #ebeef5) !important;
           border-radius: 6px 6px 0 0 !important;
         }
       }
@@ -46,7 +46,7 @@
               line-height: 1.2em;
               letter-spacing: 0px;
               font-weight: 600;
-              color: #1b1b50;
+              color: var(--wpsp-l-text, #1b1b50);
               text-transform: capitalize;
               background: transparent;
               margin: 0px;
@@ -60,12 +60,12 @@
             }
             .wprf-help {
               font-size: 14px;
-              color: #6e6e8d;
+              color: var(--wpsp-l-text-2, #6e6e8d);
               margin: 4px 0 0;
               text-align: left;
 
               a {
-                color: #1b1b50;
+                color: var(--wpsp-l-text, #1b1b50);
                 &:hover {
                   color: #6c62ff;
                 }
@@ -124,7 +124,7 @@
         }
         .wprf-section-html {
           font-size: 14px;
-          color: #6e6e8d;
+          color: var(--wpsp-l-text-2, #6e6e8d);
           line-height: 1.6em;
         }
         .wprf-list {
@@ -137,12 +137,12 @@
             li {
               font-size: 14px;
               line-height: 1.5em;
-              color: #6e6e8d;
+              color: var(--wpsp-l-text-2, #6e6e8d);
               list-style: decimal;
               margin-left: 15px !important;
               transition: ease-in-out 0.25s;
               a {
-                color: #6e6e8d;
+                color: var(--wpsp-l-text-2, #6e6e8d);
               }
               &:hover {
                 a {
@@ -160,7 +160,7 @@
           .wpsp-license-key-wrapper {
             position: relative;
             padding: 20px 18px;
-            border: 1px solid #ebeef5;
+            border: 1px solid var(--wpsp-l-border, #ebeef5);
             border-radius: 4px;
             margin-right: 60px;
             input {
@@ -168,7 +168,7 @@
               border: none;
               font-size: 16px;
               line-height: 1.2em;
-              color: #a6a6ba;
+              color: var(--wpsp-l-text-2, #a6a6ba);
               margin: 0;
               padding: 0;
               padding-right: 160px;
@@ -199,7 +199,7 @@
         font-size: 18px !important;
         font-weight: 500;
         line-height: 1.2em;
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         margin-top: 0!important;
         margin-bottom: 24px !important;
       }

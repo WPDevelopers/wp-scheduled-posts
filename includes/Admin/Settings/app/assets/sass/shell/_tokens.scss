@@ -1,0 +1,101 @@
+// Design tokens for the admin app shell.
+//
+// Light is the default. Dark is its own set of steps, not an inversion.
+// `body.wpsp-dark` carries the dark set too, so modals that render outside
+// the app (SweetAlert, react-modal portals) follow the theme.
+//
+// The `--wpsp-l-*` names are read by the older settings partials as
+// `var(--wpsp-l-surface, #fff)`. They are defined only in dark mode, so in
+// light mode every one of those rules falls back to its original colour.
+
+.wpsp-app {
+  --wpsp-bg: #f5f6fb;
+  --wpsp-surface: #ffffff;
+  --wpsp-surface-2: #f9fafd;
+  --wpsp-surface-3: #f1f2f8;
+  --wpsp-border: #e5e7f0;
+  --wpsp-border-strong: #d3d6e4;
+  --wpsp-text: #1b1b50;
+  --wpsp-text-2: #55577a;
+  --wpsp-text-3: #6e7091;
+  --wpsp-primary: #6c62ff;
+  --wpsp-primary-hover: #5a4ff0;
+  --wpsp-primary-ink: #5146e6;
+  --wpsp-primary-soft: #f0efff;
+  --wpsp-on-primary: #ffffff;
+  --wpsp-success: #0c8f59;
+  --wpsp-success-soft: #e6f6ef;
+  --wpsp-warning: #a85b00;
+  --wpsp-warning-soft: #fff3e3;
+  --wpsp-danger: #cf2f40;
+  --wpsp-danger-soft: #fdebed;
+  --wpsp-pro: #b35500; // text on --wpsp-pro-soft
+  --wpsp-pro-strong: #c85d00; // button fill under white text
+  --wpsp-pro-soft: #fff1e3;
+  --wpsp-shadow-sm: 0 1px 2px rgba(27, 27, 80, 0.06);
+  --wpsp-shadow-md: 0 6px 24px rgba(27, 27, 80, 0.1);
+  --wpsp-ring: rgba(108, 98, 255, 0.4);
+  --wpsp-radius: 12px;
+  --wpsp-radius-sm: 8px;
+  --wpsp-chart: #6c62ff;
+  --wpsp-grid: #eceef5;
+  --wpsp-admin-bar: 32px;
+  color-scheme: light;
+}
+
+@mixin wpsp-dark-tokens {
+  --wpsp-bg: #0e0f1d;
+  --wpsp-surface: #16172a;
+  --wpsp-surface-2: #1b1c33;
+  --wpsp-surface-3: #22243d;
+  --wpsp-border: #2a2c48;
+  --wpsp-border-strong: #3a3d5e;
+  --wpsp-text: #ecebff;
+  --wpsp-text-2: #b3b5d3;
+  --wpsp-text-3: #8f91b2;
+  --wpsp-primary: #8b84ff;
+  --wpsp-primary-hover: #a29cff;
+  --wpsp-primary-ink: #a9a3ff;
+  --wpsp-primary-soft: #24224a;
+  --wpsp-on-primary: #0e0f1d;
+  --wpsp-success: #3ccf8e;
+  --wpsp-success-soft: #11291f;
+  --wpsp-warning: #f3a74d;
+  --wpsp-warning-soft: #2d2012;
+  --wpsp-danger: #ff7482;
+  --wpsp-danger-soft: #33161b;
+  --wpsp-pro: #ffa24d;
+  --wpsp-pro-strong: #c85d00;
+  --wpsp-pro-soft: #2e1f10;
+  --wpsp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --wpsp-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --wpsp-ring: rgba(139, 132, 255, 0.5);
+  --wpsp-chart: #8b84ff;
+  --wpsp-grid: #26283f;
+
+  // Bridge for the older settings partials.
+  --wpsp-l-surface: #16172a;
+  --wpsp-l-surface-2: #1b1c33;
+  --wpsp-l-primary-soft: #24224a;
+  --wpsp-l-text: #ecebff;
+  --wpsp-l-text-2: #b3b5d3;
+  --wpsp-l-border: #2a2c48;
+  color-scheme: dark;
+}
+
+.wpsp-app[data-theme='dark'],
+body.wpsp-dark {
+  @include wpsp-dark-tokens;
+}
+
+@media screen and (max-width: 782px) {
+  .wpsp-app {
+    --wpsp-admin-bar: 46px;
+  }
+}
+// Below 600px the admin bar scrolls away with the page.
+@media screen and (max-width: 600px) {
+  .wpsp-app {
+    --wpsp-admin-bar: 0px;
+  }
+}

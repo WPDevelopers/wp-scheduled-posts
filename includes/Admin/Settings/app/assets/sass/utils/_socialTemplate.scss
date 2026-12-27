@@ -11,7 +11,7 @@
             display: block !important;
             .wprf-control-wrapper {
               flex-basis: 100% !important;
-              background: #fff !important;
+              background: var(--wpsp-l-surface, #fff) !important;
             }
           }
         }

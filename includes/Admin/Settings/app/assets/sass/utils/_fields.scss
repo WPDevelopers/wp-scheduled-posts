@@ -8,7 +8,7 @@
     gap: 20px;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #ebeef5 !important;
+    border: 1px solid var(--wpsp-l-border, #ebeef5) !important;
     border-radius: 6px;
     padding: 24px !important;
     margin-bottom: 12px !important;
@@ -26,7 +26,7 @@
       margin-bottom: 20px;
       flex-direction: row !important;
       h4 {
-        color: #1b1b50 !important;
+        color: var(--wpsp-l-text, #1b1b50) !important;
         font-weight: 500 !important;
         line-height: 1.2em;
         text-transform: unset !important;
@@ -71,7 +71,7 @@
     flex-wrap: nowrap;
     gap: 20px;
     justify-content: space-between;
-    border: 1px solid #ebeef5;
+    border: 1px solid var(--wpsp-l-border, #ebeef5);
     border-radius: 6px;
     padding: 24px;
     margin-bottom: 12px;
@@ -189,7 +189,7 @@
       white-space: nowrap;
       flex-grow: 1;
       label {
-        color: #1b1b50;
+        color: var(--wpsp-l-text, #1b1b50);
         font-size: 16px;
         font-weight: 500;
         line-height: 1.2em;
@@ -218,7 +218,7 @@
         li {
           margin-bottom: 0 !important;
           padding: 0.5em 0.75em;
-          background: #f3f2ff;
+          background: var(--wpsp-l-primary-soft, #f3f2ff);
           border-radius: 0.25em;
           display: flex;
           align-items: center;
@@ -237,7 +237,7 @@
             font-size: 0.5em;
             border: none;
             background: transparent;
-            color: #6e6e8d;
+            color: var(--wpsp-l-text-2, #6e6e8d);
             cursor: pointer;
             padding: 0;
             display: inline-flex;
@@ -264,7 +264,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #6e6e8d;
+            color: var(--wpsp-l-text-2, #6e6e8d);
           }
         }
         .wprf-info-text {
@@ -279,8 +279,8 @@
           span {
             border-radius: 3px;
             box-shadow: 0 0 10px rgba(#989fab, 0.25);
-            background: #fff;
-            border: 1px solid #ebeef5;
+            background: var(--wpsp-l-surface, #fff);
+            border: 1px solid var(--wpsp-l-border, #ebeef5);
             width: 100%;
             white-space: pre-wrap;
             padding: 10px;
@@ -319,12 +319,12 @@
       }
       .wprf-help {
         font-size: 12px;
-        color: #6e6e8d;
+        color: var(--wpsp-l-text-2, #6e6e8d);
         margin: 4px 0 0;
         font-style: italic;
         text-align: right;
         a {
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           &:hover {
             color: #6c62ff;
           }
@@ -386,8 +386,8 @@
     padding-top: 8px !important;
     padding-bottom: 8px !important;
     .wprf-select__control {
-      background-color: #f9fafc;
-      border-color: #ebeef5;
+      background-color: var(--wpsp-l-surface-2, #f9fafc);
+      border-color: var(--wpsp-l-border, #ebeef5);
       border-radius: 8px;
       padding: 0 9px;
       min-height: 54px;
@@ -396,7 +396,7 @@
       }
       .css-1wa3eu0-placeholder {
         font-size: 16px;
-        color: #6e6e8d;
+        color: var(--wpsp-l-text-2, #6e6e8d);
         font-weight: 500;
         @media screen and (max-width: 1023px) {
           font-size: 14px;
@@ -415,10 +415,10 @@
   .wprf-type-text {
     input {
       box-shadow: none !important;
-      border: 1px solid #ebeef5;
-      background-color: #f9fafc;
+      border: 1px solid var(--wpsp-l-border, #ebeef5);
+      background-color: var(--wpsp-l-surface-2, #f9fafc);
       font-size: 16px !important;
-      color: #1b1b50 !important;
+      color: var(--wpsp-l-text, #1b1b50) !important;
       padding: 10px 12px !important;
       line-height: 20px !important;
       min-width: 220px;
@@ -455,7 +455,7 @@
               height: auto !important;
               width: auto !important;
               background: transparent !important;
-              color: #1b1b50 !important;
+              color: var(--wpsp-l-text, #1b1b50) !important;
               font-size: 14px;
               border-radius: 0 !important;
               padding: 0 !important;
@@ -472,7 +472,7 @@
                 display: inline-flex;
                 flex-shrink: 0;
                 border: 2px solid #fff;
-                background: #fff;
+                background: var(--wpsp-l-surface, #fff);
               }
             }
             &.wprf-option-selected .wprf-input-label:before {

@@ -31,7 +31,7 @@
           line-height: 1.2em;
           letter-spacing: 0px;
           font-weight: 600;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           text-transform: capitalize;
           background: transparent;
           margin: 0px;
@@ -45,12 +45,12 @@
         }
         .wprf-help {
           font-size: 14px;
-          color: #6e6e8d;
+          color: var(--wpsp-l-text-2, #6e6e8d);
           margin: 4px 0 0;
           text-align: left;
 
           a {
-            color: #1b1b50;
+            color: var(--wpsp-l-text, #1b1b50);
             &:hover {
               color: #6c62ff;
             }
@@ -103,7 +103,7 @@
         justify-content: space-between;
         align-items: center;
         flex-basis: 50%;
-        background: #f3f2ff;
+        background: var(--wpsp-l-primary-soft, #f3f2ff);
         border-radius: 4px;
         padding: 16px 17px;
         @media screen and (min-width: 1440px) and (max-width: 1599px) {
@@ -115,7 +115,7 @@
             margin: 0 0 8px;
           }
           span {
-            color: #6e6e8d;
+            color: var(--wpsp-l-text-2, #6e6e8d);
             font-size: 10px;
             line-height: 1.2em;
           }
@@ -127,7 +127,7 @@
             font-weight: 500;
             color: #6c62ff;
             padding: 11px 25px 11px 12px;
-            border: 1px solid #ebeef5;
+            border: 1px solid var(--wpsp-l-border, #ebeef5);
             border-radius: 4px;
             &:focus {
               box-shadow: none;
@@ -162,8 +162,8 @@
           width: 50px;
           text-align: center;
           margin-bottom: 8px;
-          background-color: #f9fafc;
-          border: 1px solid #ebeef5;
+          background-color: var(--wpsp-l-surface-2, #f9fafc);
+          border: 1px solid var(--wpsp-l-border, #ebeef5);
           border-radius: 4px;
           &:focus {
             border-color: none;
@@ -174,14 +174,14 @@
         span {
           font-size: 10px;
           line-height: 1.2em;
-          color: #6e6e8d;
+          color: var(--wpsp-l-text-2, #6e6e8d);
           margin-bottom: 16px;
           text-align: center;
         }
         h6 {
           font-size: 12px;
           line-height: 1.2em;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           margin: 0;
           text-transform: uppercase;
         }
@@ -205,9 +205,9 @@
       .select-items {
         font-size: 16px;
         line-height: 1.2em;
-        color: #2c3338;
-        border-color: #ebeef5;
-        background-color: #f9fafc;
+        color: var(--wpsp-l-text, #2c3338);
+        border-color: var(--wpsp-l-border, #ebeef5);
+        background-color: var(--wpsp-l-surface-2, #f9fafc);
         background: #fff
           url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23555%22%2F%3E%3C%2Fsvg%3E)
           no-repeat right 20px top 50%;
@@ -273,7 +273,7 @@
           font-size: 12px;
           line-height: 1.2em;
           font-weight: 500;
-          color: #1b1b50;
+          color: var(--wpsp-l-text, #1b1b50);
           text-transform: uppercase;
           text-align: center;
           margin: 0;
@@ -294,10 +294,10 @@
             line-height: 1.6em;
             color: #6c62ff;
             padding: 4px 8px;
-            background: #f3f2ff;
+            background: var(--wpsp-l-primary-soft, #f3f2ff);
             border-radius: 4px;
             i {
-              color: #6e6e8d;
+              color: var(--wpsp-l-text-2, #6e6e8d);
               font-size: 6px;
             }
           }

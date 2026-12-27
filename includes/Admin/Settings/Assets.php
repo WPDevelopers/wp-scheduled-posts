@@ -68,6 +68,7 @@ class Assets
                 'social_profile_limit' => \WPSP\Helper::social_profile_limit(),
                 'social_platforms' => \WPSP\Social\Platforms::for_js(),
                 'locked_platforms' => \WPSP\Social\Platforms::locked_for_js(),
+                'changelog'        => \WPSP\Admin\Changelog::releases(),
             )));
         }
         else if (strpos($hook, '_page_' . WPSP_SETTINGS_SLUG) !== false){
