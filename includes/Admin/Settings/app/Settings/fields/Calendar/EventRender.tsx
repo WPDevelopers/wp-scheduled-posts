@@ -24,7 +24,11 @@ export const getPostFromEvent = (event: EventApi, dateString = false) => {
     href    : href,
     edit    : edit,
     start   : start,
-    end     : end,
+    // `end` carries the post's date. FullCalendar drops it (null) when it
+    // equals `start`, i.e. a post at exactly midnight; `start` is then that
+    // same moment. Without this a moved midnight post was sent with no date
+    // and published at once.
+    end     : end ?? start,
     allDay  : allDay,
   };
   return post;

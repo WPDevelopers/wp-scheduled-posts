@@ -99,6 +99,46 @@ namespace WPSP\Tests\Unit {
 			);
 		}
 
+		/**
+		 * @dataProvider missing_dates
+		 */
+		public function test_move_without_a_date_is_refused_and_leaves_the_post_alone( $date ) {
+			PostStore::get( 7 )->post_type = 'post';
+			PostStore::get( 7 )->post_status = 'future';
+			$params = array( 'type' => 'eventDrop', 'ID' => 7, 'post_type' => 'post', 'post_status' => 'Scheduled' );
+			if ( 'absent' !== $date ) {
+				$params['date'] = $date;
+			}
+
+			$result = $this->calendar->calender_ajax_request_php( new FakeRequest( $params ) );
+
+			$this->assertInstanceOf( \WP_Error::class, $result );
+			$this->assertSame( 'future', PostStore::get( 7 )->post_status );
+			$this->assertSame( '2030-01-01 10:00:00', PostStore::get( 7 )->post_date );
+		}
+
+		public function missing_dates() {
+			return array(
+				'null (FullCalendar end of a midnight post)' => array( null ),
+				'empty string'                               => array( '' ),
+				'not sent'                                   => array( 'absent' ),
+			);
+		}
+
+		public function test_move_with_a_date_still_reschedules() {
+			PostStore::get( 7 )->post_type = 'post';
+			$result = $this->calendar->calender_ajax_request_php( new FakeRequest( array(
+				'type'        => 'eventDrop',
+				'ID'          => 7,
+				'post_type'   => 'post',
+				'post_status' => 'Scheduled',
+				'date'        => '2030-01-03 00:00:00',
+			) ) );
+
+			$this->assertSame( 7, $result );
+			$this->assertSame( 'future', PostStore::get( 7 )->post_status );
+		}
+
 		public function test_post_of_a_type_not_allowed_in_settings_is_refused() {
 			PostStore::get( 7 )->post_type = 'product';
 

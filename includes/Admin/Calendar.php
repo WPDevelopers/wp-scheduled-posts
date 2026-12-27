@@ -674,6 +674,11 @@ class Calendar
 
         $type        = $request->get_param('type');
         $post_type   = $request->get_param('post_type');
+        // A Calendar move must say where it moved to. Falling back to "now"
+        // would publish the post at once (and may share it).
+        if ($type === 'eventDrop' && empty($request->get_param('date'))) {
+            return new WP_Error('rest_post_missing_date', __('The post could not be moved: no date was sent. Reload the Calendar and try again.', 'wp-scheduled-posts'), array('status' => 400));
+        }
         $dateStr     = $request->get_param('date') ?? current_time('mysql');
         $postid      = $request->get_param('ID');
         $postTitle   = $request->get_param('postTitle');
