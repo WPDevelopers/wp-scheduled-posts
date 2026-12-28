@@ -30,32 +30,173 @@ class SocialProfile
         /** @var array */
 		$post_types = (!empty($allow_post_types) ? $allow_post_types : array());
 
+		// Legacy "Publish future post immediately". The share follows the same
+		// rules as every other publish: see share_legacy_immediate_publish().
+		add_action('transition_post_status', [ $this, 'track_post_went_live' ], 1, 3);
+
 		foreach ($post_types as $key => $post_type) {
-            add_action("rest_after_insert_$post_type", function($post, $request){
-                $post = $request->get_json_params();
-                if(!empty($post['meta']['publishImmediately'])){
-                    do_action('wpsp_publish_future_post', (object) [
-                        'ID'          => $post['id'],
-                        'post_status' => $post['status'],
-                    ]);
-                }
-            }, 10, 3);
+            add_action("rest_after_insert_$post_type", [ $this, 'queue_rest_immediate_publish' ], 10, 2);
         }
+        add_filter('rest_request_after_callbacks', [ $this, 'share_rest_immediate_publish' ], 10, 3);
 
         add_action('post_updated', function ($post_ID, $post_after, $post_before) use($post_types) {
             $type = get_post_type($post_after);
-            if(in_array($type, $post_types) && !empty($_POST['prevent_future_post']) && $_POST['prevent_future_post'] === "yes"){
-                do_action('wpsp_publish_future_post', (object) [
-                    'ID'          => $post_ID,
-                    'post_status' => $post_after->post_status,
-                ]);
+            if(!in_array($type, $post_types, true) || empty($_POST['prevent_future_post']) || $_POST['prevent_future_post'] !== "yes"){
+                return;
             }
-
+            // The form's choice belongs to the edited post only, not to other posts saved in this request.
+            if (!isset($_POST['post_ID']) || (int) $_POST['post_ID'] !== (int) $post_ID) {
+                return;
+            }
+            // Only a post this save took live. Saving a live post again does not share it.
+            if ('publish' === $post_before->post_status || 'publish' !== $post_after->post_status) {
+                return;
+            }
+            $this->share_legacy_immediate_publish($post_ID);
         }, 10, 3);
         // add profile id to linkedin page
         add_filter('wpsp_filter_linkedin_pages', [ $this, 'filter_linkedin_page_data' ], 10, 2);
 
         add_action('admin_init', [ $this, 'store_social_code_to_transient' ], -1 );
+    }
+
+    /**
+     * Posts that went from another status to `publish` in this request, keyed by post ID.
+     *
+     * @var array<int, true>
+     */
+    private $went_live = [];
+
+    /**
+     * Posts saved over REST with `meta.publishImmediately`, waiting for the request to finish.
+     *
+     * @var array<int, true>
+     */
+    private $rest_immediate_publish = [];
+
+    /**
+     * transition_post_status callback: remember a post that has just gone live.
+     *
+     * @param string   $new_status
+     * @param string   $old_status
+     * @param \WP_Post $post
+     */
+    public function track_post_went_live($new_status, $old_status, $post)
+    {
+        if ('publish' === $new_status && 'publish' !== $old_status && $post instanceof \WP_Post) {
+            $this->went_live[(int) $post->ID] = true;
+        }
+    }
+
+    /**
+     * rest_after_insert_{post_type} callback for the legacy `meta.publishImmediately` flag.
+     *
+     * Uses the post the route saved, never an ID or a status from the request
+     * body. The share waits for share_rest_immediate_publish(), because the
+     * post can still be published later in the same request.
+     *
+     * @param \WP_Post         $post
+     * @param \WP_REST_Request $request
+     */
+    public function queue_rest_immediate_publish($post, $request)
+    {
+        if (!$post instanceof \WP_Post || !$request instanceof \WP_REST_Request) {
+            return;
+        }
+        $meta = $request->get_param('meta');
+        if (is_array($meta) && !empty($meta['publishImmediately'])) {
+            $this->rest_immediate_publish[(int) $post->ID] = true;
+        }
+    }
+
+    /**
+     * Share the posts queued by queue_rest_immediate_publish() once the route has finished.
+     *
+     * @param mixed            $response
+     * @param array            $handler
+     * @param \WP_REST_Request $request
+     * @return mixed The response, unchanged.
+     */
+    public function share_rest_immediate_publish($response, $handler, $request)
+    {
+        if (empty($this->rest_immediate_publish)) {
+            return $response;
+        }
+        $post_ids = array_keys($this->rest_immediate_publish);
+        $this->rest_immediate_publish = [];
+
+        if (is_wp_error($response) || ($response instanceof \WP_HTTP_Response && $response->get_status() >= 400)) {
+            return $response;
+        }
+
+        foreach ($post_ids as $post_id) {
+            // Only a post this request took live. Saving a live post again does not share it.
+            if (empty($this->went_live[$post_id]) || 'publish' !== get_post_status($post_id)) {
+                continue;
+            }
+            $this->share_legacy_immediate_publish($post_id);
+        }
+        return $response;
+    }
+
+    /**
+     * Auto-share a post that the legacy "Publish future post immediately" option has just published.
+     *
+     * With Pro active, it follows Pro's "Auto-Share upon Publishing" option and
+     * its post type list, as the Calendar does. Without Pro that option does
+     * not exist, so the post is shared as before. Either way it goes through
+     * Social::dispatch_auto_share(), and Pro's share marker stops Pro from
+     * sharing the same post again on this save.
+     *
+     * @param int $post_id
+     * @return bool True when the share was started.
+     */
+    protected function share_legacy_immediate_publish($post_id)
+    {
+        $post_id = (int) $post_id;
+        if (!$post_id || 'publish' !== get_post_status($post_id)) {
+            return false;
+        }
+
+        // Pro's "share on post publish" has already shared it.
+        if (get_post_meta($post_id, 'wpsp_post_share_on_publish', true)) {
+            return false;
+        }
+
+        $share = true;
+        if (defined('WPSP_PRO_VERSION')) {
+            $post_types = Helper::get_settings('allow_post_type_for_future_date_and_published_share');
+            $post_types = is_array($post_types) || is_object($post_types) ? array_values((array) $post_types) : array();
+            $share      = Helper::get_settings('is_share_on_post_publish') && in_array(get_post_type($post_id), $post_types, true);
+        }
+
+        /**
+         * Whether a post published with the legacy "Publish future post immediately" option is auto-shared.
+         *
+         * @param bool $share
+         * @param int  $post_id
+         */
+        if (!apply_filters('wpsp_share_on_legacy_immediate_publish', $share, $post_id)) {
+            return false;
+        }
+
+        if (!class_exists('\WPSP\Social')) {
+            return false;
+        }
+
+        // The post is already published. A failing social API must not break the save.
+        try {
+            if (\WPSP\Social::dispatch_auto_share($post_id)) {
+                // Same marker Pro sets, so Pro and a later save do not share it again.
+                update_post_meta($post_id, 'wpsp_post_share_on_publish', true);
+                return true;
+            }
+        } catch (\Throwable $e) {
+            if (defined('WP_DEBUG') && WP_DEBUG) {
+                error_log(sprintf('SchedulePress: legacy immediate publish share failed for post %d: %s', $post_id, $e->getMessage()));
+            }
+        }
+        return false;
     }
 
     public function store_social_code_to_transient()
