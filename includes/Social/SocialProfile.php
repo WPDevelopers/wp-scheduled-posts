@@ -145,8 +145,13 @@ class SocialProfile
      * With Pro active, it follows Pro's "Auto-Share upon Publishing" option and
      * its post type list, as the Calendar does. Without Pro that option does
      * not exist, so the post is shared as before. Either way it goes through
-     * Social::dispatch_auto_share(), and Pro's share marker stops Pro from
-     * sharing the same post again on this save.
+     * Social::dispatch_auto_share().
+     *
+     * Pro's share marker (`wpsp_post_share_on_publish`) is read and written
+     * only with Pro, as the Calendar does. Pro shares a post once, so with Pro
+     * a marked post is skipped. Without Pro every immediate publish is shared,
+     * as before: a post published again later is shared again, while saving a
+     * live post is not, because only a post this request took live gets here.
      *
      * @param int $post_id
      * @return bool True when the share was started.
@@ -158,13 +163,15 @@ class SocialProfile
             return false;
         }
 
+        $is_pro = defined('WPSP_PRO_VERSION');
+
         // Pro's "share on post publish" has already shared it.
-        if (get_post_meta($post_id, 'wpsp_post_share_on_publish', true)) {
+        if ($is_pro && get_post_meta($post_id, 'wpsp_post_share_on_publish', true)) {
             return false;
         }
 
         $share = true;
-        if (defined('WPSP_PRO_VERSION')) {
+        if ($is_pro) {
             $post_types = Helper::get_settings('allow_post_type_for_future_date_and_published_share');
             $post_types = is_array($post_types) || is_object($post_types) ? array_values((array) $post_types) : array();
             $share      = Helper::get_settings('is_share_on_post_publish') && in_array(get_post_type($post_id), $post_types, true);
@@ -187,8 +194,10 @@ class SocialProfile
         // The post is already published. A failing social API must not break the save.
         try {
             if (\WPSP\Social::dispatch_auto_share($post_id)) {
-                // Same marker Pro sets, so Pro and a later save do not share it again.
-                update_post_meta($post_id, 'wpsp_post_share_on_publish', true);
+                if ($is_pro) {
+                    // Same marker Pro sets, so Pro and a later save do not share it again.
+                    update_post_meta($post_id, 'wpsp_post_share_on_publish', true);
+                }
                 return true;
             }
         } catch (\Throwable $e) {
