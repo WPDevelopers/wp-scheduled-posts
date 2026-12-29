@@ -121,6 +121,13 @@ class Social
             return false;
         }
 
+        // Only a published post is shared; the platforms skip any other status.
+        // Refuse it here, before the lock below is taken, so a draft or a
+        // scheduled post does not block the share when it is published.
+        if ( 'publish' !== get_post_status($post_id) ) {
+            return false;
+        }
+
         // A share is already queued for this post — let that event do the sharing
         // rather than firing a second time here.
         if ( wp_next_scheduled('wpsp_publish_future_post', array($post_id)) || wp_next_scheduled('wpsp_custom_social_template', array($post_id))) {
