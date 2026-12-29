@@ -236,6 +236,15 @@ class CustomSocialTemplates
             return;
         }
 
+        // The share platforms only share a published post. When the share time
+        // passes while the post is a draft, or is still scheduled, nothing went
+        // out, so neither the marker nor the disarm below may be applied. The
+        // marker would make Social::dispatch_auto_share() refuse the post when it
+        // is published, and it would never be shared.
+        if ('publish' !== get_post_status($post_id)) {
+            return;
+        }
+
         // Another share event for this post is still queued, so Social::publish_future_post()
         // deliberately skipped this run and left the sharing to that event. Nothing went out
         // here, so neither the marker nor the disarm below may be applied — writing the
